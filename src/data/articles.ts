@@ -1806,4 +1806,400 @@ export const INITIAL_ARTICLES: Article[] = [
       },
     },
   },
+  {
+    id: 'article-45',
+    slug: 'targul-de-craciun-chisinau-2026',
+    title: 'Різдвяний ярмарок у Кишиневі 2026: коли відкривається і що там буде',
+    seoTitle: 'Різдвяний ярмарок у Кишиневі',
+    excerpt:
+      'Ярмарок на PMAN працює з 5 грудня до 17 січня: ковзанка, будиночок Святого Миколая, графік роботи й програма відкриття.',
+    body: [
+      'Різдвяний ярмарок у Кишиневі відкривається 5 грудня 2026 року на Площі Великих національних зборів (PMAN) і працює до 17 січня 2027 року. Графік — з 11:00 до 22:00 у робочі дні і з 10:00 до 22:00 у вихідні. Вхід на ярмарок вільний, окремо платиш лише за ковзанку, їжу й атракціони. Організатор — примарія Кишинева.',
+      'Програма відкриття 5 грудня починається о 17:00 парадом Святих Миколаїв, який вирушає від Академії наук Молдови. О 17:15 запалюють вогні на головній ялинці міста, далі до 21:30 ідуть концерти — від оркестрів і хорів у програмі «Pastel de iarnă» до музичної частини «Chișinăul de iarnă» і діджей-сету ближче до ночі.',
+      'Що працює на ярмарку весь місяць: будиночок Святого Миколая — з 11:00 до 17:00 там майстерні святкових листівок, а з 17:00 до 21:30 можна сфотографуватися з Мошулом; ковзанка — сесії приблизно по 40 хвилин, перша починається о 10:10, останні закінчуються о 22:00; намети ремісників із рукодільними прикрасами та подарунками; традиційна їжа й гарячі напої. Повний графік і новини — на офіційному сайті craciun.chisinau.md.',
+      'Ярмарок стоїть у самому центрі, тож його легко поєднати з прогулянкою: поруч Публічний сад «Штефан чел Маре» і Соборний парк із кафедральним собором і дзвіницею, а до найближчих кафе й кондитерських — кілька хвилин пішки. Якщо хочеш спланувати весь місяць, подивись добірку «Куди піти в грудні».',
+    ],
+    category: 'activities',
+    placeSlugs: ['gradina-publica-stefan-cel-mare', 'gradina-catedralei', 'la-placinte-chisinau'],
+    eventSlug: 'targul-de-craciun-chisinau-2026',
+    keywords: [
+      'різдвяний ярмарок Кишинів',
+      'Târgul de Crăciun Chișinău 2026',
+      'ковзанка Кишинів PMAN',
+      'ялинка Кишинів 2026',
+      'новорічний Кишинів',
+    ],
+    publishedAt: '2026-12-01',
+    i18n: {
+      ru: {
+        title: 'Рождественская ярмарка в Кишинёве 2026: когда открывается и что там будет',
+        seoTitle: 'Рождественская ярмарка в Кишинёве',
+        excerpt:
+          'Ярмарка на PMAN работает с 5 декабря до 17 января: каток, домик Святого Николая, график работы и программа открытия.',
+        body: [
+          'Рождественская ярмарка в Кишинёве открывается 5 декабря 2026 года на Площади Великого национального собрания (PMAN) и работает до 17 января 2027 года. График — с 11:00 до 22:00 в рабочие дни и с 10:00 до 22:00 в выходные. Вход на ярмарку свободный, платить нужно только за каток, еду и аттракционы. Организатор — примэрия Кишинёва.',
+          'Программа открытия 5 декабря начинается в 17:00 парадом Санта-Клаусов, который стартует от Академии наук Молдовы. В 17:15 зажигают огни на главной ёлке города, дальше до 21:30 идут концерты — от оркестров и хоров в программе «Pastel de iarnă» до музыкальной части «Chișinăul de iarnă» и диджей-сета ближе к ночи.',
+          'Что работает на ярмарке весь месяц: домик Святого Николая — с 11:00 до 17:00 там мастерские праздничных открыток, а с 17:00 до 21:30 можно сфотографироваться с Мошулом; каток — сеансы примерно по 40 минут, первый начинается в 10:10, последние заканчиваются в 22:00; шатры ремесленников с рукодельными украшениями и подарками; традиционная еда и горячие напитки. Полный график и новости — на официальном сайте craciun.chisinau.md.',
+          'Ярмарка стоит в самом центре, так что её легко совместить с прогулкой: рядом Публичный сад «Штефан чел Маре» и Соборный парк с кафедральным собором и колокольней, а до ближайших кафе и кондитерских — несколько минут пешком. Если хочется спланировать весь месяц, посмотрите подборку «Куда пойти в декабре».',
+        ],
+      },
+      ro: {
+        title: 'Târgul de Crăciun din Chișinău 2026: când se deschide și ce găsești acolo',
+        seoTitle: 'Târgul de Crăciun din Chișinău',
+        excerpt:
+          'Târgul din PMAN funcționează de pe 5 decembrie până pe 17 ianuarie: patinoar, casa lui Moș Crăciun, orarul și programul inaugurării.',
+        body: [
+          'Târgul de Crăciun din Chișinău se deschide pe 5 decembrie 2026 în Piața Marii Adunări Naționale (PMAN) și funcționează până pe 17 ianuarie 2027. Orarul este 11:00–22:00 în zilele lucrătoare și 10:00–22:00 în weekend. Intrarea în târg este liberă — se plătește doar pentru patinoar, mâncare și atracții. Organizator este Primăria Chișinău.',
+          'Programul inaugurării din 5 decembrie începe la ora 17:00 cu parada Moșilor Crăciun, care pornește de la Academia de Științe a Moldovei. La 17:15 se aprind luminile pomului principal al orașului, iar până la 21:30 urmează concertele — de la orchestre și coruri în programul „Pastel de iarnă” până la partea muzicală „Chișinăul de iarnă” și un set de DJ spre finalul serii.',
+          'Ce funcționează în târg toată luna: casa lui Moș Crăciun — între 11:00 și 17:00 are ateliere de felicitări, iar între 17:00 și 21:30 te poți fotografia cu Moșul; patinoarul — sesiuni de circa 40 de minute, prima începe la 10:10, ultimele se încheie la 22:00; corturile meșterilor populari cu decorațiuni și cadouri lucrate manual; bucate tradiționale și băuturi calde. Orarul complet și noutățile — pe site-ul oficial craciun.chisinau.md.',
+          'Târgul este chiar în centru, așa că se combină ușor cu o plimbare: alături se află Grădina Publică „Ștefan cel Mare” și Grădina Catedralei cu catedrala și clopotnița, iar până la cele mai apropiate cafenele și cofetării sunt câteva minute de mers. Dacă vrei să-ți planifici toată luna, vezi selecția „Unde să mergi în decembrie”.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-46',
+    slug: 'december-chisinau-2026',
+    title: 'Куди піти в Кишиневі в грудні 2026: головні події місяця',
+    seoTitle: 'Куди піти в грудні в Кишиневі',
+    excerpt:
+      'Різдвяний ярмарок, концерти на Chișinău Arena, колядки, балет і безкоштовний спорт — календар грудня з датами й цінами.',
+    body: [
+      'Грудень — найщільніший місяць в афіші Кишинева: святковий ярмарок на PMAN працює весь місяць, а великі зали дають по кілька концертів на тиждень. Якщо планувати один-два виходи, орієнтуйся на три опори місяця: ярмарок у центрі, Chișinău Arena й Палац Націонал із зимовими концертами.',
+      'Безкоштовно й без квитків: Різдвяний ярмарок на Площі Великих національних зборів відкривається 5 грудня і працює до 17 січня — ковзанка, будиночок Святого Миколая, намети ремісників. Того ж тижня, 6 грудня, на Малій арені Chișinău Arena проходить чемпіонат Європи з боротьби тринте з вільним входом на трибуни — 19 команд з Європи. 13 грудня в місті біжать Різдвяний марафон.',
+      'Концерти й вистави за квитками: K-POP FOREVER 3 грудня і NAVAI 8 грудня на Chișinău Arena; «Ріголетто» в Національній опері 4 грудня, «Лебедине озеро» — 19 грудня; Ion Paladi з колядками 12 грудня; Святослав Вакарчук 15 грудня; Spirit of Smokie в опері 16 грудня; Paula Seling 17 грудня і Lupii lui Calancea 18–19 грудня в Палаці Націонал; китайський цирк ZENsation 22 грудня і «Нервы» 25 грудня на Chișinău Arena. Ціни починаються від 100–200 лей на театральні вистави і від 350–900 лей на великі концерти.',
+      'Якщо надворі мороз або дощ, у місті є варіанти під дахом: імерсивні виставки SENSORICA на вулиці Тирасполь працюють до 20 грудня, у Національному музеї історії відкриті «Кукутень–Трипілля» й виставка монет. Детальні добірки — «Куда пойти в плохую погоду» і «Зимові прогулянки Кишиневом», а повний календар із квитковими посиланнями — у розділі «Події».',
+    ],
+    category: 'activities',
+    placeSlugs: ['gradina-publica-stefan-cel-mare', 'malldova-shopping-center', 'teatrul-opera-balet'],
+    keywords: [
+      'куди піти в грудні Кишинів',
+      'афіша Кишинів грудень 2026',
+      'новорічний Кишинів',
+      'події Кишинів грудень',
+      'що робити в Кишиневі взимку',
+    ],
+    publishedAt: '2026-12-01',
+    i18n: {
+      ru: {
+        title: 'Куда пойти в Кишинёве в декабре 2026: главные события месяца',
+        seoTitle: 'Куда пойти в декабре в Кишинёве',
+        excerpt:
+          'Рождественская ярмарка, концерты на Chișinău Arena, колядки, балет и бесплатный спорт — календарь декабря с датами и ценами.',
+        body: [
+          'Декабрь — самый плотный месяц в афише Кишинёва: праздничная ярмарка на PMAN работает весь месяц, а большие залы дают по несколько концертов в неделю. Если планируете один-два выхода, ориентируйтесь на три опоры месяца: ярмарку в центре, Chișinău Arena и Национальный дворец с зимними концертами.',
+          'Бесплатно и без билетов: Рождественская ярмарка на Площади Великого национального собрания открывается 5 декабря и работает до 17 января — каток, домик Святого Николая, шатры ремесленников. На той же неделе, 6 декабря, на Малой арене Chișinău Arena проходит чемпионат Европы по борьбе трынта со свободным входом на трибуны — 19 команд из Европы. 13 декабря в городе бегут Рождественский марафон.',
+          'Концерты и спектакли по билетам: K-POP FOREVER 3 декабря и NAVAI 8 декабря на Chișinău Arena; «Риголетто» в Национальной опере 4 декабря, «Лебединое озеро» — 19 декабря; Ion Paladi с колядками 12 декабря; Святослав Вакарчук 15 декабря; Spirit of Smokie в опере 16 декабря; Paula Seling 17 декабря и Lupii lui Calancea 18–19 декабря в Национальном дворце; китайский цирк ZENsation 22 декабря и «Нервы» 25 декабря на Chișinău Arena. Цены начинаются от 100–200 леев на театральные спектакли и от 350–900 леев на крупные концерты.',
+          'Если на улице мороз или дождь, в городе есть варианты под крышей: иммерсивные выставки SENSORICA на улице Тирасполь работают до 20 декабря, в Национальном музее истории открыты «Кукутень–Триполье» и выставка монет. Подробные подборки — «Куда пойти в плохую погоду» и «Зимние прогулки по Кишинёву», а полный календарь со ссылками на билеты — в разделе «События».',
+        ],
+      },
+      ro: {
+        title: 'Unde să mergi la Chișinău în decembrie 2026: evenimentele lunii',
+        seoTitle: 'Unde să mergi în decembrie la Chișinău',
+        excerpt:
+          'Târgul de Crăciun, concerte la Chișinău Arena, colinde, balet și sport cu intrare liberă — calendarul lunii decembrie cu date și prețuri.',
+        body: [
+          'Decembrie este luna cea mai încărcată din afișul Chișinăului: târgul de sărbători din PMAN funcționează toată luna, iar sălile mari dau câte câteva concerte pe săptămână. Dacă planifici una-două ieșiri, ține-te de cei trei piloni ai lunii: târgul din centru, Chișinău Arena și Palatul Național cu concertele de iarnă.',
+          'Gratuit și fără bilete: Târgul de Crăciun din Piața Marii Adunări Naționale se deschide pe 5 decembrie și funcționează până pe 17 ianuarie — patinoar, casa lui Moș Crăciun, corturile meșterilor. În aceeași săptămână, pe 6 decembrie, în Arena Mică a Chișinău Arena are loc Campionatul European la trântă, cu intrare liberă în tribune — 19 echipe din Europa. Pe 13 decembrie orașul aleargă Maratonul de Crăciun.',
+          'Concerte și spectacole cu bilet: K-POP FOREVER pe 3 decembrie și NAVAI pe 8 decembrie la Chișinău Arena; „Rigoletto” la Opera Națională pe 4 decembrie, „Lacul lebedelor” pe 19 decembrie; Ion Paladi cu colinde pe 12 decembrie; Sviatoslav Vakarciuk pe 15 decembrie; Spirit of Smokie la operă pe 16 decembrie; Paula Seling pe 17 decembrie și Lupii lui Calancea pe 18–19 decembrie la Palatul Național; circul chinezesc ZENsation pe 22 decembrie și „Nervy” pe 25 decembrie la Chișinău Arena. Prețurile pornesc de la 100–200 de lei pentru spectacolele de teatru și de la 350–900 de lei pentru concertele mari.',
+          'Dacă afară e ger sau ploaie, orașul are variante la interior: expozițiile imersive SENSORICA din strada Tiraspol sunt deschise până pe 20 decembrie, iar la Muzeul Național de Istorie se pot vedea „Cucuteni–Tripolie” și expoziția de monede. Selecțiile detaliate — „Unde mergi pe vreme rea” și „Plimbări de iarnă prin Chișinău”, iar calendarul complet cu linkuri către bilete — în secțiunea „Evenimente”.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-47',
+    slug: 'navai-chisinau-2026',
+    title: 'Концерт NAVAI у Кишиневі 8 грудня',
+    seoTitle: 'NAVAI у Кишиневі',
+    excerpt:
+      'Сольний концерт на Chișinău Arena: дата, час початку, ціни на квитки й правила для дітей.',
+    body: [
+      'NAVAI виступає в Кишиневі 8 грудня 2026 року на Chișinău Arena (Каля Орхеюлуй, 130, Стеучень). Квиткова платформа LiveTickets вказує початок о 20:00, тоді як на сайті самої арени стоїть 18:00 — найімовірніше, це час відкриття дверей, тож приїжджати варто завчасно.',
+      'Концерт спершу мав відбутися 16 жовтня, але його перенесли з технічних причин. Організатори повідомили, що раніше куплені квитки залишаються дійсними на нову дату й обмінювати їх не потрібно — якщо ти брав квиток на жовтень, він працює 8 грудня.',
+      'Квитки починаються від 400 лей; найдорожчі категорії — це VIP-пакети, тому верхня межа ціни на арені виглядає дуже високою. Правила для дітей на Chișinău Arena такі: до 6 років — безкоштовно на руках у дорослого, 7–12 років — за квитком і лише на трибуни в супроводі дорослого, 12–14 років — у всі зони за квитком, але теж із дорослим.',
+      'Chișinău Arena стоїть за межами центру, у Стеучень: громадським транспортом це приблизно 30–40 хвилин, ходять тролейбус 32 і автобуси 2, 37, 47, 48, 52. Повечеряти краще в місті до виїзду. У грудні на цій же сцені — Ion Paladi з колядками 12 грудня, цирк ZENsation 22 грудня і «Нервы» 25 грудня.',
+    ],
+    category: 'activities',
+    placeSlugs: ['andys-pizza-moscova', 'oliva-moscova', 'malldova-shopping-center'],
+    eventSlug: 'navai-chisinau-2026',
+    keywords: ['NAVAI Кишинів', 'NAVAI концерт квитки', 'Chișinău Arena грудень', 'концерт Кишинів 8 грудня'],
+    publishedAt: '2026-12-01',
+    i18n: {
+      ru: {
+        title: 'Концерт NAVAI в Кишинёве 8 декабря',
+        seoTitle: 'NAVAI в Кишинёве',
+        excerpt:
+          'Сольный концерт на Chișinău Arena: дата, время начала, цены на билеты и правила для детей.',
+        body: [
+          'NAVAI выступает в Кишинёве 8 декабря 2026 года на Chișinău Arena (Каля Орхеюлуй, 130, Стэучень). Билетная платформа LiveTickets указывает начало в 20:00, тогда как на сайте самой арены стоит 18:00 — скорее всего, это время открытия дверей, так что приезжать стоит заранее.',
+          'Концерт сначала должен был пройти 16 октября, но его перенесли по техническим причинам. Организаторы сообщили, что купленные ранее билеты остаются действительными на новую дату и обменивать их не нужно — если вы брали билет на октябрь, он работает 8 декабря.',
+          'Билеты начинаются от 400 леев; самые дорогие категории — это VIP-пакеты, поэтому верхняя граница цены на арене выглядит очень высокой. Правила для детей на Chișinău Arena такие: до 6 лет — бесплатно на руках у взрослого, 7–12 лет — по билету и только на трибуны в сопровождении взрослого, 12–14 лет — во все зоны по билету, но тоже со взрослым.',
+          'Chișinău Arena находится за пределами центра, в Стэучень: общественным транспортом это примерно 30–40 минут, ходят троллейбус 32 и автобусы 2, 37, 47, 48, 52. Поужинать лучше в городе до выезда. В декабре на этой же сцене — Ion Paladi с колядками 12 декабря, цирк ZENsation 22 декабря и «Нервы» 25 декабря.',
+        ],
+      },
+      ro: {
+        title: 'Concert NAVAI la Chișinău pe 8 decembrie',
+        seoTitle: 'NAVAI la Chișinău',
+        excerpt:
+          'Concert solo la Chișinău Arena: data, ora începerii, prețurile biletelor și regulile pentru copii.',
+        body: [
+          'NAVAI cântă la Chișinău pe 8 decembrie 2026, la Chișinău Arena (Calea Orheiului 130, Stăuceni). Platforma de bilete LiveTickets indică ora 20:00 pentru începutul concertului, în timp ce pe site-ul arenei apare ora 18:00 — cel mai probabil ora deschiderii ușilor, așa că merită să ajungi mai devreme.',
+          'Concertul trebuia să aibă loc inițial pe 16 octombrie, dar a fost amânat din motive tehnice. Organizatorii au anunțat că biletele cumpărate anterior rămân valabile pentru noua dată și nu trebuie schimbate — dacă ai luat bilet pentru octombrie, el funcționează pe 8 decembrie.',
+          'Biletele pornesc de la 400 de lei; categoriile cele mai scumpe sunt pachete VIP, de aceea limita superioară anunțată de arenă pare foarte mare. Regulile pentru copii la Chișinău Arena: până la 6 ani — gratuit, în brațele unui adult; 7–12 ani — cu bilet și doar în tribune, însoțiți de un adult; 12–14 ani — în toate zonele cu bilet, dar tot însoțiți.',
+          'Chișinău Arena se află în afara centrului, la Stăuceni: cu transportul public înseamnă circa 30–40 de minute, circulă troleibuzul 32 și autobuzele 2, 37, 47, 48, 52. Cina e mai simplă în oraș, înainte de plecare. În decembrie, pe aceeași scenă — Ion Paladi cu colinde pe 12 decembrie, circul ZENsation pe 22 decembrie și „Nervy” pe 25 decembrie.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-48',
+    slug: 'campionatul-european-tranta-chisinau-2026',
+    title: 'Чемпіонат Європи з боротьби тринте в Кишиневі 6 грудня — вхід вільний',
+    seoTitle: 'Чемпіонат Європи з тринте',
+    excerpt:
+      '19 команд з Європи на Малій арені Chișinău Arena. Що таке тринте, коли дивитися і чому це безкоштовно.',
+    body: [
+      '6 грудня 2026 року на Малій арені Chișinău Arena (Каля Орхеюлуй, 130, Стеучень) проходить чемпіонат Європи з боротьби тринте серед дорослих. Вхід на трибуни вільний — це одна з небагатьох великих спортивних подій у місті, за яку не потрібно платити.',
+      'Тринте — традиційна молдовська боротьба: суперники беруться за пояс і намагаються покласти один одного на землю, не відпускаючи захвату. Схема нагадує інші національні види боротьби регіону, а в Молдові тринте має статус традиційного спорту, тож чемпіонат Європи тут — подія не лише спортивна, а й етнографічна.',
+      'На килим виходять 19 команд: Молдова, Румунія, Латвія, Литва, Монако, Греція, Туреччина, Італія, Північна Македонія, Сербія, Естонія, Болгарія, Австрія, Португалія, Велика Британія, Бельгія, Польща, Україна та Угорщина. Точний час початку сутичок на момент публікації організатори не оголосили — розклад варто перевірити на arenachisinau.md перед виїздом.',
+      'Мала арена — окремий зал у комплексі Chișinău Arena, дорога туди з центру займає 30–40 хвилин громадським транспортом (тролейбус 32, автобуси 2, 37, 47, 48, 52). Того ж тижня в місті відкривається Різдвяний ярмарок на PMAN, тож день можна скласти з обох подій.',
+    ],
+    category: 'activities',
+    placeSlugs: ['chisinau-bouldering-project', 'global-fitness-mircea', 'andys-pizza-moscova'],
+    eventSlug: 'campionatul-european-tranta-2026',
+    keywords: [
+      'тринте Кишинів',
+      'чемпіонат Європи боротьба Кишинів',
+      'безкоштовний спорт Кишинів',
+      'Chișinău Arena спорт',
+    ],
+    publishedAt: '2026-12-01',
+    i18n: {
+      ru: {
+        title: 'Чемпионат Европы по борьбе трынта в Кишинёве 6 декабря — вход свободный',
+        seoTitle: 'Чемпионат Европы по трынте',
+        excerpt:
+          '19 команд из Европы на Малой арене Chișinău Arena. Что такое трынта, когда смотреть и почему это бесплатно.',
+        body: [
+          '6 декабря 2026 года на Малой арене Chișinău Arena (Каля Орхеюлуй, 130, Стэучень) проходит чемпионат Европы по борьбе трынта среди взрослых. Вход на трибуны свободный — это одно из немногих крупных спортивных событий в городе, за которое не нужно платить.',
+          'Трынта — традиционная молдавская борьба: соперники берутся за пояс и пытаются положить друг друга на землю, не отпуская захвата. Схема напоминает другие национальные виды борьбы региона, а в Молдове трынта имеет статус традиционного спорта, так что чемпионат Европы здесь — событие не только спортивное, но и этнографическое.',
+          'На ковёр выходят 19 команд: Молдова, Румыния, Латвия, Литва, Монако, Греция, Турция, Италия, Северная Македония, Сербия, Эстония, Болгария, Австрия, Португалия, Великобритания, Бельгия, Польша, Украина и Венгрия. Точное время начала схваток на момент публикации организаторы не объявили — расписание стоит проверить на arenachisinau.md перед выездом.',
+          'Малая арена — отдельный зал в комплексе Chișinău Arena, дорога туда из центра занимает 30–40 минут общественным транспортом (троллейбус 32, автобусы 2, 37, 47, 48, 52). На той же неделе в городе открывается Рождественская ярмарка на PMAN, так что день можно собрать из обоих событий.',
+        ],
+      },
+      ro: {
+        title: 'Campionatul European la trântă la Chișinău pe 6 decembrie — intrare liberă',
+        seoTitle: 'Campionatul European la trântă',
+        excerpt:
+          '19 echipe din Europa în Arena Mică a Chișinău Arena. Ce este trânta, când se vede și de ce intrarea e gratuită.',
+        body: [
+          'Pe 6 decembrie 2026, în Arena Mică a Chișinău Arena (Calea Orheiului 130, Stăuceni) are loc Campionatul European la trântă, categoria seniori. Intrarea în tribune este liberă — unul dintre puținele evenimente sportive mari din oraș pentru care nu trebuie să plătești.',
+          'Trânta este lupta tradițională moldovenească: adversarii se prind de cingătoare și încearcă să se doboare la pământ fără a slăbi priza. Schema seamănă cu alte lupte naționale din regiune, iar în Moldova trânta are statut de sport tradițional, așa că un campionat european aici este un eveniment nu doar sportiv, ci și etnografic.',
+          'Pe covor intră 19 echipe: Republica Moldova, România, Letonia, Lituania, Monaco, Grecia, Turcia, Italia, Macedonia de Nord, Serbia, Estonia, Bulgaria, Austria, Portugalia, Marea Britanie, Belgia, Polonia, Ucraina și Ungaria. Ora exactă de început a întâlnirilor nu a fost anunțată de organizatori la momentul publicării — merită verificat programul pe arenachisinau.md înainte de a porni.',
+          'Arena Mică este o sală separată din complexul Chișinău Arena, iar drumul din centru durează 30–40 de minute cu transportul public (troleibuzul 32, autobuzele 2, 37, 47, 48, 52). În aceeași săptămână se deschide Târgul de Crăciun din PMAN, așa că ziua poate fi construită din ambele evenimente.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-49',
+    slug: 'spirit-of-smokie-chisinau-2026',
+    title: 'Spirit of Smokie в Кишиневі 16 грудня: хіти Smokie в Національній опері',
+    seoTitle: 'Spirit of Smokie в Кишиневі',
+    excerpt:
+      'Дін Бартон і проєкт Spirit of Smokie на сцені опери: дата, час, ціни й що це за склад.',
+    body: [
+      '16 грудня 2026 року о 19:00 на сцені Національного театру опери та балету ім. Марії Бієшу (бул. Штефан чел Маре, 152) виступає Spirit of Smokie. Квитки коштують від 500 до 900 лей і продаються на LiveTickets.',
+      'Солістом проєкту є Дін Бартон — син Алана Бартона, одного з вокалістів Smokie. У програмі головні пісні гурту: «Living Next Door to Alice», «Needles and Pins», «Oh Carol» та інші. Важливо розуміти, що це не оригінальний склад Smokie, а проєкт, який зберігає звучання гурту — купуючи квиток, варто очікувати саме цього формату.',
+      'Для концерту в опері зал працює на користь матеріалу: акустика розрахована на живий звук без надмірного підсилення, а крісла з нумерацією означають, що місце визначає ціну квитка. Якщо хочеш бачити солістів зблизька, бери партер; верхні яруси дешевші й цілком пристойно звучать.',
+      'Театр стоїть просто на бульварі Штефан чел Маре, у центрі, тож повечеряти можна за кілька хвилин пішки, а після концерту легко дійти до Різдвяного ярмарку на PMAN, який у грудні працює до 22:00. Того ж тижня в місті — Святослав Вакарчук 15 грудня і Paula Seling з колядками 17 грудня.',
+    ],
+    category: 'activities',
+    placeSlugs: ['teatrul-opera-balet', 'fuior-gourmet-chisinau', 'bouchee-stefan-cel-mare'],
+    eventSlug: 'spirit-of-smokie-chisinau-2026',
+    keywords: [
+      'Spirit of Smokie Кишинів',
+      'Smokie концерт Кишинів',
+      'опера Кишинів концерт',
+      'квитки Spirit of Smokie',
+    ],
+    publishedAt: '2026-12-01',
+    i18n: {
+      ru: {
+        title: 'Spirit of Smokie в Кишинёве 16 декабря: хиты Smokie в Национальной опере',
+        seoTitle: 'Spirit of Smokie в Кишинёве',
+        excerpt:
+          'Дин Бартон и проект Spirit of Smokie на сцене оперы: дата, время, цены и что это за состав.',
+        body: [
+          '16 декабря 2026 года в 19:00 на сцене Национального театра оперы и балета им. Марии Биешу (бул. Штефан чел Маре, 152) выступает Spirit of Smokie. Билеты стоят от 500 до 900 леев и продаются на LiveTickets.',
+          'Солист проекта — Дин Бартон, сын Алана Бартона, одного из вокалистов Smokie. В программе главные песни группы: «Living Next Door to Alice», «Needles and Pins», «Oh Carol» и другие. Важно понимать, что это не оригинальный состав Smokie, а проект, сохраняющий звучание группы — покупая билет, стоит ожидать именно такого формата.',
+          'Для такого концерта зал оперы работает в плюс: акустика рассчитана на живой звук без избыточного усиления, а нумерованные кресла означают, что место определяет цену билета. Если хочется видеть солистов вблизи, берите партер; верхние ярусы дешевле и звучат вполне достойно.',
+          'Театр стоит прямо на бульваре Штефан чел Маре, в центре, так что поужинать можно в нескольких минутах пешком, а после концерта легко дойти до Рождественской ярмарки на PMAN, которая в декабре работает до 22:00. На той же неделе в городе — Святослав Вакарчук 15 декабря и Paula Seling с колядками 17 декабря.',
+        ],
+      },
+      ro: {
+        title: 'Spirit of Smokie la Chișinău pe 16 decembrie: hiturile Smokie la Opera Națională',
+        seoTitle: 'Spirit of Smokie la Chișinău',
+        excerpt:
+          'Dean Barton și proiectul Spirit of Smokie pe scena operei: data, ora, prețurile și ce componență urcă pe scenă.',
+        body: [
+          'Pe 16 decembrie 2026, de la ora 19:00, pe scena Teatrului Național de Operă și Balet „Maria Bieșu” (bd. Ștefan cel Mare 152) cântă Spirit of Smokie. Biletele costă între 500 și 900 de lei și se vând pe LiveTickets.',
+          'Solistul proiectului este Dean Barton — fiul lui Alan Barton, una dintre vocile trupei Smokie. În program intră piesele principale ale trupei: „Living Next Door to Alice”, „Needles and Pins”, „Oh Carol” și altele. De știut: nu este componența originală Smokie, ci un proiect care păstrează sonoritatea trupei — merită să cumperi biletul cu această așteptare.',
+          'Pentru un astfel de concert, sala operei lucrează în favoarea muzicii: acustica e făcută pentru sunet live, fără amplificare excesivă, iar locurile numerotate înseamnă că poziția în sală determină prețul biletului. Dacă vrei să vezi soliștii de aproape, ia parter; balcoanele sunt mai ieftine și sună în continuare bine.',
+          'Teatrul se află chiar pe bulevardul Ștefan cel Mare, în centru, așa că poți cina la câteva minute de mers, iar după concert ajungi ușor la Târgul de Crăciun din PMAN, deschis în decembrie până la 22:00. În aceeași săptămână, în oraș — Sviatoslav Vakarciuk pe 15 decembrie și Paula Seling cu colinde pe 17 decembrie.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-50',
+    slug: 'lupii-lui-calancea-concert-de-iarna-chisinau-2026',
+    title: 'Lupii lui Calancea: зимовий концерт у Кишиневі 18 і 19 грудня',
+    seoTitle: 'Lupii lui Calancea в Кишиневі',
+    excerpt:
+      'Два вечори в Палаці Націонал разом із Taraful Haitei: дати, час, ціни й правила для дітей.',
+    body: [
+      'Lupii lui Calancea дають зимовий концерт у Палаці Націонал «Ніколае Сулак» (вул. Пушкіна, 21) двічі — 18 і 19 грудня 2026 року, обидва вечори о 19:00. Квитки коштують 350–800 лей і продаються на iTicket.',
+      'Гурт грає фолк у сучасному обробленні, і зимова програма побудована на колядках і традиціях сезону. На сцені разом із Lupii lui Calancea — Taraful Haitei та запрошені гості, тож це радше велика святкова програма, ніж звичайний клубний концерт.',
+      'Практичне: діти до 6 років включно проходять безкоштовно на руках у дорослого з квитком, з 7 років потрібен окремий квиток. Два вечори поспіль означають, що на один із них квитки зазвичай лишаються довше — якщо на 18-те все розкупили, варто перевірити 19-те.',
+      'Палац Націонал стоїть на вулиці Пушкіна в центрі, за кілька хвилин від бульвару Штефан чел Маре — після концерту можна дійти до Різдвяного ярмарку на PMAN. У грудні на цій же сцені виступають Paula Seling 17 грудня, а тижнем раніше — Plăieșii з колядками.',
+    ],
+    category: 'activities',
+    placeSlugs: ['torro-burgers-puskin', 'wine-gogh-puskin', 'gradina-publica-stefan-cel-mare'],
+    eventSlug: 'lupii-lui-calancea-concert-de-iarna-2026',
+    keywords: [
+      'Lupii lui Calancea Кишинів',
+      'зимовий концерт Кишинів',
+      'колядки Кишинів 2026',
+      'Палац Націонал концерт',
+    ],
+    publishedAt: '2026-12-01',
+    i18n: {
+      ru: {
+        title: 'Lupii lui Calancea: зимний концерт в Кишинёве 18 и 19 декабря',
+        seoTitle: 'Lupii lui Calancea в Кишинёве',
+        excerpt:
+          'Два вечера в Национальном дворце вместе с Taraful Haitei: даты, время, цены и правила для детей.',
+        body: [
+          'Lupii lui Calancea дают зимний концерт в Национальном дворце «Николае Сулак» (ул. Пушкина, 21) дважды — 18 и 19 декабря 2026 года, оба вечера в 19:00. Билеты стоят 350–800 леев и продаются на iTicket.',
+          'Группа играет фолк в современной обработке, и зимняя программа построена на колядках и традициях сезона. На сцене вместе с Lupii lui Calancea — Taraful Haitei и приглашённые гости, так что это скорее большая праздничная программа, чем обычный клубный концерт.',
+          'Практическое: дети до 6 лет включительно проходят бесплатно на руках у взрослого с билетом, с 7 лет нужен отдельный билет. Два вечера подряд означают, что на один из них билеты обычно остаются дольше — если на 18-е всё раскупили, стоит проверить 19-е.',
+          'Национальный дворец стоит на улице Пушкина в центре, в нескольких минутах от бульвара Штефан чел Маре — после концерта можно дойти до Рождественской ярмарки на PMAN. В декабре на этой же сцене выступают Paula Seling 17 декабря, а неделей раньше — Plăieșii с колядками.',
+        ],
+      },
+      ro: {
+        title: 'Lupii lui Calancea: concert de iarnă la Chișinău pe 18 și 19 decembrie',
+        seoTitle: 'Lupii lui Calancea la Chișinău',
+        excerpt:
+          'Două seri la Palatul Național împreună cu Taraful Haitei: datele, ora, prețurile și regulile pentru copii.',
+        body: [
+          'Lupii lui Calancea susțin concertul de iarnă la Palatul Național „Nicolae Sulac” (str. Pușkin 21) de două ori — pe 18 și 19 decembrie 2026, ambele seri de la ora 19:00. Biletele costă 350–800 de lei și se vând pe iTicket.',
+          'Trupa cântă folk în aranjamente contemporane, iar programul de iarnă este construit pe colinde și pe tradițiile sezonului. Pe scenă, alături de Lupii lui Calancea — Taraful Haitei și invitați speciali, așa că este mai degrabă un spectacol mare de sărbători decât un concert obișnuit de club.',
+          'Partea practică: copiii până la 6 ani inclusiv intră gratuit, în brațele unui adult cu bilet, iar de la 7 ani este nevoie de bilet separat. Două seri consecutive înseamnă că la una dintre ele biletele se găsesc de obicei mai mult timp — dacă pe 18 s-a vândut tot, merită verificată seara de 19.',
+          'Palatul Național se află pe strada Pușkin, în centru, la câteva minute de bulevardul Ștefan cel Mare — după concert poți ajunge pe jos la Târgul de Crăciun din PMAN. În decembrie, pe aceeași scenă cântă Paula Seling pe 17 decembrie, iar cu o săptămână mai devreme — Plăieșii cu colinde.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-51',
+    slug: 'sensorica-origins-japan-dreams-chisinau-2026',
+    title: 'SENSORICA в Кишиневі: дві імерсивні виставки до 20 грудня',
+    seoTitle: 'Виставка SENSORICA в Кишиневі',
+    excerpt:
+      '«Origins» і «Japan Dreams» в одному квитку: графік роботи, ціни й чому це вдалий варіант у погану погоду.',
+    body: [
+      'Простір Sensorica на вулиці Тирасполь, 5 показує дві імерсивні виставки, які входять в одне відвідування: «Origins» і «Japan Dreams». Обидві працюють до 20 грудня 2026 року, квитки — 140–660 лей залежно від категорії, продаються на iTicket.',
+      '«Origins» — це інтерактивні інсталяції, що реагують на рух і дотик: зображення й звук змінюються залежно від того, що робить відвідувач. «Japan Dreams» побудована на японській естетиці — укійо-е, сакура, йокаї та традиційні ритуали на інтерактивних екранах. Формат підходить і дорослим, і дітям: тут не потрібно нічого читати, щоб щось відчути.',
+      'Графік: з вівторка по пʼятницю з 13:00 до 20:00, у суботу й неділю з 11:00 до 20:00, понеділок — вихідний. Корисна деталь: квиток не привʼязаний до конкретного дня чи години — він дійсний у будь-який робочий день виставки, поки не просканований. Тож можна купити заздалегідь і піти тоді, коли зручно.',
+      'Для грудня це один із найкращих варіантів «під дахом»: виставка закривається 20 грудня, тож тягнути до свят не варто. Інші ідеї на холодну погоду — у добірці «Куда пойти в плохую погоду», а ще в Національному музеї історії зараз відкриті «Кукутень–Трипілля» й виставка монет.',
+    ],
+    category: 'activities',
+    placeSlugs: ['the-box-tighina', 'nest-specialty-coffee-tighina', 'covrigo-zelinski'],
+    eventSlug: 'sensorica-origins-japan-dreams-2026',
+    keywords: [
+      'SENSORICA Кишинів',
+      'імерсивна виставка Кишинів',
+      'Japan Dreams Chișinău',
+      'виставки Кишинів грудень',
+    ],
+    publishedAt: '2026-12-01',
+    i18n: {
+      ru: {
+        title: 'SENSORICA в Кишинёве: две иммерсивные выставки до 20 декабря',
+        seoTitle: 'Выставка SENSORICA в Кишинёве',
+        excerpt:
+          '«Origins» и «Japan Dreams» в одном билете: график работы, цены и почему это удачный вариант в плохую погоду.',
+        body: [
+          'Пространство Sensorica на улице Тирасполь, 5 показывает две иммерсивные выставки, которые входят в одно посещение: «Origins» и «Japan Dreams». Обе работают до 20 декабря 2026 года, билеты — 140–660 леев в зависимости от категории, продаются на iTicket.',
+          '«Origins» — это интерактивные инсталляции, реагирующие на движение и прикосновение: изображение и звук меняются в зависимости от того, что делает посетитель. «Japan Dreams» построена на японской эстетике — укиё-э, сакура, ёкаи и традиционные ритуалы на интерактивных экранах. Формат подходит и взрослым, и детям: здесь не нужно ничего читать, чтобы что-то почувствовать.',
+          'График: со вторника по пятницу с 13:00 до 20:00, в субботу и воскресенье с 11:00 до 20:00, понедельник — выходной. Полезная деталь: билет не привязан к конкретному дню или часу — он действителен в любой рабочий день выставки, пока не просканирован. Так что можно купить заранее и пойти тогда, когда удобно.',
+          'Для декабря это один из лучших вариантов «под крышей»: выставка закрывается 20 декабря, так что тянуть до праздников не стоит. Другие идеи на холодную погоду — в подборке «Куда пойти в плохую погоду», а ещё в Национальном музее истории сейчас открыты «Кукутень–Триполье» и выставка монет.',
+        ],
+      },
+      ro: {
+        title: 'SENSORICA la Chișinău: două expoziții imersive până pe 20 decembrie',
+        seoTitle: 'Expoziția SENSORICA la Chișinău',
+        excerpt:
+          '„Origins” și „Japan Dreams” cu un singur bilet: orarul, prețurile și de ce e o variantă bună pe vreme rea.',
+        body: [
+          'Spațiul Sensorica din strada Tiraspol 5 găzduiește două expoziții imersive incluse într-o singură vizită: „Origins” și „Japan Dreams”. Ambele sunt deschise până pe 20 decembrie 2026, iar biletele costă 140–660 de lei în funcție de categorie și se vând pe iTicket.',
+          '„Origins” sunt instalații interactive care reacționează la mișcare și atingere: imaginea și sunetul se schimbă în funcție de ce face vizitatorul. „Japan Dreams” pornește de la estetica japoneză — ukiyo-e, sakura, yōkai și ritualuri tradiționale pe ecrane interactive. Formatul merge atât pentru adulți, cât și pentru copii: nu trebuie să citești nimic ca să simți ceva.',
+          'Orarul: de marți până vineri între 13:00 și 20:00, sâmbătă și duminică între 11:00 și 20:00, luni — zi liberă. Un detaliu util: biletul nu este legat de o zi sau o oră anume — rămâne valabil în orice zi de expoziție, atât timp cât nu a fost scanat. Deci îl poți cumpăra din timp și merge când îți convine.',
+          'Pentru decembrie este una dintre cele mai bune variante „la interior”: expoziția se închide pe 20 decembrie, așa că nu merită amânată până la sărbători. Alte idei pentru vremea rece — în selecția „Unde mergi pe vreme rea”, iar la Muzeul Național de Istorie sunt deschise acum „Cucuteni–Tripolie” și expoziția de monede.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-52',
+    slug: 'nervy-chisinau-2026',
+    title: '«Нервы» в Кишиневі 25 грудня: концерт на Chișinău Arena',
+    seoTitle: '«Нервы» в Кишиневі',
+    excerpt:
+      'Дата, час, шість категорій квитків і як дістатися до арени — усе про концерт 25 грудня.',
+    body: [
+      'Гурт «Нервы» виступає в Кишиневі 25 грудня 2026 року на Chișinău Arena (Каля Орхеюлуй, 130, Стеучень). Двері відкриваються о 18:00, початок концерту — о 20:00. Квитки продаються на LiveTickets, ціни починаються від 400 лей.',
+      'Кишинів — частина європейського туру гурту, який включає також Іспанію, Португалію, Ірландію, Велику Британію та Сербію. Тобто до Молдови колектив приїжджає з уже відпрацьованою програмою, а не з першим концертом туру.',
+      'Квитки поділені на шість категорій — від загального входу й фан-зони до преміальних варіантів, які включають підписаний постер і зустріч із музикантами після концерту. Якщо хочеш бути близько до сцени, дивись саме на фан-зону: на великій арені різниця між секторами відчутна.',
+      'Дорога: до Chișinău Arena ходять тролейбус 32 і автобуси 2, 37, 47, 48, 52, з центру це приблизно 30–40 хвилин. 25 грудня — католицьке Різдво й вихідний, тож транспорт може ходити за святковим графіком; зворотну дорогу краще продумати заздалегідь. У ці ж дні в центрі працює Різдвяний ярмарок на PMAN.',
+    ],
+    category: 'activities',
+    placeSlugs: ['torro-burgers-puskin', 'andys-pizza-moscova', 'oliva-moscova'],
+    eventSlug: 'nervy-chisinau-2026',
+    keywords: [
+      'Нервы Кишинів',
+      'NERVY концерт Кишинів',
+      'Chișinău Arena 25 грудня',
+      'квитки Нервы Кишинів',
+    ],
+    publishedAt: '2026-12-01',
+    i18n: {
+      ru: {
+        title: '«Нервы» в Кишинёве 25 декабря: концерт на Chișinău Arena',
+        seoTitle: '«Нервы» в Кишинёве',
+        excerpt:
+          'Дата, время, шесть категорий билетов и как добраться до арены — всё о концерте 25 декабря.',
+        body: [
+          'Группа «Нервы» выступает в Кишинёве 25 декабря 2026 года на Chișinău Arena (Каля Орхеюлуй, 130, Стэучень). Двери открываются в 18:00, начало концерта — в 20:00. Билеты продаются на LiveTickets, цены начинаются от 400 леев.',
+          'Кишинёв — часть европейского тура группы, который включает также Испанию, Португалию, Ирландию, Великобританию и Сербию. То есть в Молдову коллектив приезжает с уже обкатанной программой, а не с первым концертом тура.',
+          'Билеты поделены на шесть категорий — от общего входа и фан-зоны до премиальных вариантов, которые включают подписанный постер и встречу с музыкантами после концерта. Если хочется быть близко к сцене, смотрите именно на фан-зону: на большой арене разница между секторами ощутима.',
+          'Дорога: до Chișinău Arena ходят троллейбус 32 и автобусы 2, 37, 47, 48, 52, из центра это примерно 30–40 минут. 25 декабря — католическое Рождество и выходной, так что транспорт может ходить по праздничному графику; обратную дорогу лучше продумать заранее. В эти же дни в центре работает Рождественская ярмарка на PMAN.',
+        ],
+      },
+      ro: {
+        title: '„Nervy” la Chișinău pe 25 decembrie: concert la Chișinău Arena',
+        seoTitle: '„Nervy” la Chișinău',
+        excerpt:
+          'Data, ora, cele șase categorii de bilete și cum ajungi la arenă — tot despre concertul din 25 decembrie.',
+        body: [
+          'Trupa „Nervy” cântă la Chișinău pe 25 decembrie 2026, la Chișinău Arena (Calea Orheiului 130, Stăuceni). Ușile se deschid la 18:00, iar concertul începe la 20:00. Biletele se vând pe LiveTickets, cu prețuri de la 400 de lei.',
+          'Chișinăul face parte din turneul european al trupei, care include și Spania, Portugalia, Irlanda, Marea Britanie și Serbia. Altfel spus, trupa ajunge în Moldova cu un program deja rodat, nu cu primul concert al turneului.',
+          'Biletele sunt împărțite în șase categorii — de la accesul general și fan-zone până la variante premium, care includ un poster semnat și o întâlnire cu muzicienii după concert. Dacă vrei să fii aproape de scenă, uită-te la fan-zone: într-o arenă mare, diferența dintre sectoare se simte.',
+          'Drumul: până la Chișinău Arena circulă troleibuzul 32 și autobuzele 2, 37, 47, 48, 52, iar din centru durează circa 30–40 de minute. Pe 25 decembrie este Crăciunul pe stil nou și zi liberă, deci transportul poate circula după un program de sărbătoare; merită să-ți planifici din timp întoarcerea. În aceleași zile, în centru funcționează Târgul de Crăciun din PMAN.',
+        ],
+      },
+    },
+  },
 ];
