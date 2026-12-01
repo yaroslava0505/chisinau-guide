@@ -301,7 +301,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['torro-burgers-puskin', 'fuior-gourmet-chisinau', 'bellucci-cafe-kogalniceanu'],
-    eventSlug: '3-sud-est-chisinau-2026',
     image: '/images/articles/palatul-national-chisinau.jpg',
     imageCredit: {
       author: 'Tomasz Bladyniec',
@@ -408,7 +407,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['teatrul-opera-balet', 'sala-cu-orga', 'teatrul-national-mihai-eminescu', 'teatrul-satiricus', 'palatul-republicii', 'muzeul-national-de-istorie-chisinau'],
-    eventSlug: 'bach-festival-liebermann-2026',
     image: '/images/articles/sala-cu-orga-chisinau.jpg',
     imageCredit: {
       author: 'Pelin Oleg',
