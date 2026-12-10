@@ -6,14 +6,17 @@ import { useLocale } from '../../i18n';
 /**
  * The single ad slot on the site.
  *
- * With `VITE_ADSENSE_CLIENT` (and a slot id) set, it renders a Google AdSense
- * unit. Without them — which is the case until AdSense approves the site — it
- * renders the guide's own "this space is for rent" card pointing at /business,
- * so the slot is never an empty hole and never a third-party script we don't
- * need. Either way the block is labelled, and its height is reserved up front
- * so nothing below it jumps when the ad loads.
+ * Renders the AdSense unit when a publisher and slot id are known, and the
+ * guide's own "this space is for rent" card pointing at /business when they
+ * are not — so the slot is never an empty hole. Either way the block is
+ * labelled, and its height is reserved up front so nothing below it jumps
+ * when the ad loads.
  */
-const CLIENT = import.meta.env?.VITE_ADSENSE_CLIENT as string | undefined;
+// Both are public values that ship in the bundle anyway (the loader for the
+// same publisher id sits in index.html), so they are defaults rather than
+// required configuration; the env vars stay as an override.
+const CLIENT = (import.meta.env?.VITE_ADSENSE_CLIENT as string | undefined) ?? 'ca-pub-4826700990844211';
+const DEFAULT_SLOT = (import.meta.env?.VITE_ADSENSE_SLOT_ARTICLE as string | undefined) ?? '1225107166';
 
 interface AdSlotProps {
   /** AdSense slot id for this placement; falls back to the in-house card. */
@@ -21,7 +24,7 @@ interface AdSlotProps {
   className?: string;
 }
 
-export const AdSlot: React.FC<AdSlotProps> = ({ slot, className = '' }) => {
+export const AdSlot: React.FC<AdSlotProps> = ({ slot = DEFAULT_SLOT, className = '' }) => {
   const { locale, t } = useLocale();
   const insRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);

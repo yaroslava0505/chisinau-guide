@@ -153,7 +153,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
         ))}
       </div>
 
-      <AdSlot slot={import.meta.env?.VITE_ADSENSE_SLOT_ARTICLE} />
+      <AdSlot />
 
       {relatedPlaces.length > 0 && (
         <section className="space-y-5 pt-2">
