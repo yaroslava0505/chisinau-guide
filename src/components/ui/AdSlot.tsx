@@ -18,6 +18,13 @@ import { useLocale } from '../../i18n';
 const CLIENT = (import.meta.env?.VITE_ADSENSE_CLIENT as string | undefined) ?? 'ca-pub-4826700990844211';
 const DEFAULT_SLOT = (import.meta.env?.VITE_ADSENSE_SLOT_ARTICLE as string | undefined) ?? '1225107166';
 
+/** One unit per placement, so AdSense reports which one actually earns. */
+export const AD_SLOTS = {
+  article: DEFAULT_SLOT,
+  events: '4627672267',
+  home: '6605426352',
+} as const;
+
 interface AdSlotProps {
   /** AdSense slot id for this placement; falls back to the in-house card. */
   slot?: string;

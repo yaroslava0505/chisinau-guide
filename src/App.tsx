@@ -70,6 +70,7 @@ import { AddPlaceForm } from './components/AddPlaceForm';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { ContactsPage } from './components/ContactsPage';
 import { BusinessPage } from './components/BusinessPage';
+import { AdSlot, AD_SLOTS } from './components/ui/AdSlot';
 import { DatePage } from './components/DatePage';
 import { ArticlesSection } from './components/ArticlesSection';
 import { ArticleDetailPage } from './components/ArticleDetailPage';
@@ -666,8 +667,9 @@ function Guide() {
           </main>
         )
       ) : route.view === 'events' ? (
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 flex-1">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 flex-1 space-y-10">
           <EventsSection events={events} onSelectEvent={selectEvent} variant="page" />
+          <AdSlot slot={AD_SLOTS.events} className="max-w-3xl mx-auto" />
         </main>
       ) : route.view === 'notfound' ? (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 py-20 text-center">
@@ -732,6 +734,8 @@ function Guide() {
                 }}
               />
             )}
+
+            {isBrowsingHome && <AdSlot slot={AD_SLOTS.home} className="max-w-3xl" />}
 
             {!isHome && copy && (
               <header className="max-w-3xl">
