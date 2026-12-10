@@ -203,7 +203,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['la-mamuca-stefan-cel-mare', 'bouchee-stefan-cel-mare', 'poetry-coffeeshop-julius-meinl'],
-    eventSlug: 'rammstein-symphonic-experience-2026',
     publishedAt: '2026-10-26',
     i18n: {
       ru: {
@@ -1144,7 +1143,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['odeon-eminescu', 'poetry-coffeeshop-julius-meinl', 'la-mamuca-stefan-cel-mare'],
-    eventSlug: 'moldox-2026',
     keywords: ['MOLDOX 2026', 'документальне кіно Кишинів', 'фестиваль кіно', 'Cineplex Loteanu'],
     publishedAt: '2026-11-25',
     i18n: {
@@ -1234,7 +1232,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['fuior-gourmet-chisinau', 'oliva-moscova', 'tiflis-studentilor'],
-    eventSlug: 'chefs-forum-moldova-2026',
     keywords: ['Chefs Forum Moldova', 'гастрономічний форум Кишинів', 'HoReCa Молдова', 'подія для рестораторів'],
     publishedAt: '2026-11-25',
     i18n: {
@@ -1279,7 +1276,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['malldova-shopping-center', 'oliva-moscova', 'andys-pizza-moscova'],
-    eventSlug: 'k-pop-forever-chisinau-2026',
     keywords: ['K-POP Кишинів', 'K-POP FOREVER', 'концерт Chișinău Arena', 'корейська музика'],
     publishedAt: '2026-11-25',
     i18n: {
@@ -1324,7 +1320,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['teatrul-opera-balet', 'la-mamuca-stefan-cel-mare', 'poetry-coffeeshop-julius-meinl'],
-    eventSlug: 'rigoletto-tnob-2026',
     keywords: ['Ріголетто Кишинів', 'опера Кишинів', 'TNOB афіша', 'Верді', 'квитки в оперу'],
     publishedAt: '2026-11-25',
     i18n: {
@@ -1369,7 +1364,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['malldova-shopping-center', 'la-placinte-chisinau', 'gradina-publica-stefan-cel-mare'],
-    eventSlug: 'targul-internatinal-de-caritate-2026',
     keywords: ['благодійний ярмарок Кишинів', 'Moldexpo', 'різдвяний ярмарок', 'куди піти з дітьми', 'IWCM'],
     publishedAt: '2026-11-25',
     i18n: {
@@ -1414,7 +1408,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['chisinau-bouldering-project', 'global-fitness-mircea', 'energy-fitness-dacia'],
-    eventSlug: 'chisinau-boxing-night-iv-2026',
     keywords: ['бокс Кишинів', 'Chisinau Boxing Night', 'WBF титул', 'спортивні події Кишинева'],
     publishedAt: '2026-11-25',
     i18n: {
@@ -1459,7 +1452,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['teatrul-opera-balet', 'la-mamuca-stefan-cel-mare', 'fuior-gourmet-chisinau'],
-    eventSlug: 'concert-coregrafic-joc-2026',
     keywords: ['ансамбль JOC', 'народний танець Молдови', 'концерт Кишинів', 'опера афіша'],
     publishedAt: '2026-11-25',
     i18n: {
@@ -1920,7 +1912,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['andys-pizza-moscova', 'oliva-moscova', 'malldova-shopping-center'],
-    eventSlug: 'navai-chisinau-2026',
     keywords: ['NAVAI Кишинів', 'NAVAI концерт квитки', 'Chișinău Arena грудень', 'концерт Кишинів 8 грудня'],
     publishedAt: '2026-12-01',
     i18n: {
@@ -1965,7 +1956,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['chisinau-bouldering-project', 'global-fitness-mircea', 'andys-pizza-moscova'],
-    eventSlug: 'campionatul-european-tranta-2026',
     keywords: [
       'тринте Кишинів',
       'чемпіонат Європи боротьба Кишинів',
