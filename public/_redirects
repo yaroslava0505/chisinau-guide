@@ -15,13 +15,6 @@
 /ru/admin        /   200
 /ro/admin        /   200
 
-# An event that has finished is deleted from the catalogue, so its page stops
-# existing. Those URLs were noindex while the event ran, but an old link from
-# a chat or a bookmark should land on the current listing rather than a 404.
-/events/*        /events     301
-/ru/events/*     /ru/events  301
-/ro/events/*     /ro/events  301
-
 # Anything else has no matching page: a real 404, not a 200 with the home
 # page's content (a "soft 404" — confuses search engines about which URLs are
 # real). The SPA still mounts and shows its own not-found message.
