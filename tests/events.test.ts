@@ -1,4 +1,5 @@
-import { matchesWhen, nextOccurrence, weekendRange, occurrenceLabel } from '../src/utils/events';
+import { isPastEvent, matchesWhen, nextOccurrence, weekendRange, occurrenceLabel } from '../src/utils/events';
+import { INITIAL_EVENTS } from '../src/data/chisinauPlaces';
 import { uk } from '../src/i18n/dictionaries/uk';
 import type { CityEvent } from '../src/types';
 
@@ -33,5 +34,14 @@ t('label for today', occurrenceLabel(ev({date_iso:'2026-09-09'}), uk, now), 'С�
 t('label for tomorrow', occurrenceLabel(ev({date_iso:'2026-09-10'}), uk, now), 'Завтра');
 t('label for later date', occurrenceLabel(ev({date_iso:'2026-09-26'}), uk, now), '26 вересня');
 t('label for weekly', occurrenceLabel(ev({date_iso:'2026-09-05', recurring_weekly:true}), uk, now), 'Щосуботи · найближче 12 вересня');
+
+// A finished event must never reach the listing. The catalogue is tidied
+// weekly, but events end every day — so this is what keeps the afisha honest
+// between cleanups.
+t(
+  'афіша не містить подій, що минули',
+  INITIAL_EVENTS.filter((event) => !event.recurring_weekly && isPastEvent(event)).map((e) => e.slug),
+  [],
+);
 
 console.log(failed === 0 ? '\nAll event-date cases pass.' : `\n${failed} failing case(s).`);

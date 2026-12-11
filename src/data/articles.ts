@@ -1496,7 +1496,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['teatrul-cehov', 'bellucci-cafe-kogalniceanu', 'coffee-molka-chisinau'],
-    eventSlug: 'ultimul-avertisment-cehov-2026',
     keywords: ['театр Чехова Кишинів', 'Ultimul avertisment', 'вистава Кишинів', 'Cooltura'],
     publishedAt: '2026-11-25',
     i18n: {

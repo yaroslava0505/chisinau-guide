@@ -339,6 +339,8 @@ function pagesForLocale(locale: Locale): PageContent[] {
   });
 
   const eventsCopy = categoryCopy(t, 'events')!;
+  // Only events still ahead belong in the listing a crawler sees.
+  const upcoming = events.filter((event) => !isPastEvent(event));
   pages.push({
     path: '/events',
     title: eventsCopy.seoTitle,
@@ -348,13 +350,13 @@ function pagesForLocale(locale: Locale): PageContent[] {
     // An empty catalogue renders the same "nothing scheduled" line the app
     // shows. Inventing an afisha to fill the page is not an option.
     body:
-      events.length > 0
-        ? `<ul>\n      ${events.map((event) => eventItem(event, locale)).join('\n      ')}\n    </ul>`
+      upcoming.length > 0
+        ? `<ul>\n      ${upcoming.map((event) => eventItem(event, locale)).join('\n      ')}\n    </ul>`
         : `<p>${esc(t.events.emptyTitle)}. ${esc(t.events.emptyText)}</p>`,
-    jsonLd: events.map((event) =>
+    jsonLd: upcoming.map((event) =>
       eventJsonLd(event, absoluteUrl(withLocale('/events', locale)), locale),
     ),
-    image: events[0] ? getEventImage(events[0]) : undefined,
+    image: upcoming[0] ? getEventImage(upcoming[0]) : undefined,
   });
 
   pages.push({

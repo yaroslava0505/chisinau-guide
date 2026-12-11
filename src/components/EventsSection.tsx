@@ -147,7 +147,9 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
   const [type, setType] = useState<EventType | 'all'>('all');
 
   const visible = useMemo(() => {
-    const sorted = sortEvents(events);
+    // A finished event is never shown: the data is cleaned up weekly, but
+    // events end every day, so the listing cannot depend on that having run.
+    const sorted = sortEvents(events.filter((event) => !isPastEvent(event)));
     if (variant === 'home') return sorted.slice(0, limit);
 
     return sorted.filter(
