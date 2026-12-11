@@ -1,4 +1,6 @@
 import type { CityEvent, Place, PlaceCategoryId } from '../types';
+import { INITIAL_ARTICLES } from '../data/articles';
+import { INITIAL_EVENTS } from '../data/chisinauPlaces';
 
 /**
  * Thematic illustrations.
@@ -126,15 +128,50 @@ const BY_EVENT_TYPE: Record<string, string[]> = {
   ],
 };
 
-/** Fallback pools when nothing more specific is known. */
+const unique = (urls: string[]) => [...new Set(urls)];
+
+/**
+ * Fallback pools when nothing more specific is known — also what an article
+ * gets, since an article covers a whole category. They are built from the
+ * subtype and event pools above rather than two images each: with dozens of
+ * articles in one category, a short pool puts the same picture on cards
+ * sitting next to each other.
+ */
 const BY_CATEGORY: Record<PlaceCategoryId, string[]> = {
-  remote_work: [U('1497215728101-856f4ea42174'), U('1442512595331-e89e73853f31')],
-  quiet_places: [U('1521587760476-6c12a4b040da'), U('1448375240586-882707db888b')],
-  cafes: [U('1554118811-1e0d58224f24'), U('1442512595331-e89e73853f31')],
-  food: [U('1517248135467-4c7edcad34c4'), U('1555939594-58d7cb561ad1')],
-  walks: [U('1519331379826-f10be5486c6f'), U('1441974231531-c6227db76b6e')],
-  activities: [U('1518998053901-5348d3961a04'), U('1507924538820-ede94a04019d')],
-  shopping_centers: [U('1758448501002-8c7bb7a7d9ff'), U('1761333482894-700fc6aebd47')],
+  remote_work: unique([
+    U('1497215728101-856f4ea42174'), U('1442512595331-e89e73853f31'),
+    U('1524178232363-1fb2b075b655'), U('1540575467063-178a50c2df87'),
+    ...BY_SUBTYPE.library,
+  ]),
+  quiet_places: unique([
+    ...BY_SUBTYPE.library, ...BY_SUBTYPE.park, ...BY_SUBTYPE.nature,
+    U('1587825140708-dfaf72ae4b04'),
+  ]),
+  cafes: unique([
+    U('1554118811-1e0d58224f24'), U('1442512595331-e89e73853f31'),
+    ...BY_SUBTYPE.bakery, ...BY_SUBTYPE.desserts, ...BY_SUBTYPE.healthy,
+  ]),
+  food: unique([
+    U('1517248135467-4c7edcad34c4'),
+    ...BY_SUBTYPE.moldovan, ...BY_SUBTYPE.italian, ...BY_SUBTYPE.meat,
+    ...BY_SUBTYPE.sushi, ...BY_SUBTYPE.pizza, ...BY_SUBTYPE.burgers,
+    ...BY_SUBTYPE.street_food, ...BY_SUBTYPE.vegetarian,
+  ]),
+  walks: unique([
+    ...BY_SUBTYPE.park, ...BY_SUBTYPE.nature, ...BY_SUBTYPE.scenic,
+    ...BY_SUBTYPE.sunset, ...BY_SUBTYPE.route, ...BY_SUBTYPE.photo,
+  ]),
+  activities: unique([
+    ...BY_EVENT_TYPE.concert, ...BY_EVENT_TYPE.theatre, ...BY_EVENT_TYPE.exhibition,
+    ...BY_EVENT_TYPE.cinema, ...BY_EVENT_TYPE.festival, ...BY_EVENT_TYPE.kids,
+    ...BY_EVENT_TYPE.sport, ...BY_EVENT_TYPE.workshop, ...BY_EVENT_TYPE.lecture,
+    ...BY_SUBTYPE.museum, ...BY_SUBTYPE.creative, ...BY_SUBTYPE.entertainment,
+  ]),
+  shopping_centers: unique([
+    U('1758448501002-8c7bb7a7d9ff'), U('1761333482894-700fc6aebd47'),
+    U('1555529669-e69e7aa0ba9a'), U('1441986300917-64674bd600d8'),
+    U('1472851294608-062f824d29cc'), U('1519415510236-718bdfcd89c8'),
+  ]),
 };
 
 /** Small stable hash so a place always gets the same image from its pool. */
@@ -174,9 +211,59 @@ export function getPlaceImage(place: Place): string {
  * article covers a whole category, not one specific subtype. `seed` (the
  * article's slug) keeps the pick stable between renders, same as `getIllustration`.
  */
+/**
+ * Walks a list in the order it is displayed and hands out pool images one
+ * after another, so neighbouring cards never share a picture. Hashing alone
+ * cannot promise that: two slugs can land on the same index and the repeat
+ * then sits in plain sight, side by side.
+ */
+function spread(slugs: string[], pool: string[]): Map<string, string> {
+  return new Map(slugs.map((slug, index) => [slug, pool[index % pool.length]]));
+}
+
+/** Articles, in the order they are listed: newest first, slug to break ties. */
+const ARTICLE_IMAGES = (() => {
+  const byCategory = new Map<PlaceCategoryId, string[]>();
+  for (const article of INITIAL_ARTICLES) {
+    const list = byCategory.get(article.category) ?? [];
+    list.push(article.slug);
+    byCategory.set(article.category, list);
+  }
+
+  const assigned = new Map<string, string>();
+  for (const [category, slugs] of byCategory) {
+    const order = [...slugs].sort((a, b) => {
+      const byDate = (INITIAL_ARTICLES.find((x) => x.slug === b)?.publishedAt ?? '').localeCompare(
+        INITIAL_ARTICLES.find((x) => x.slug === a)?.publishedAt ?? '',
+      );
+      return byDate !== 0 ? byDate : a.localeCompare(b);
+    });
+    for (const [slug, image] of spread(order, BY_CATEGORY[category])) assigned.set(slug, image);
+  }
+  return assigned;
+})();
+
+/** Events, in the order the listing shows them: soonest first. */
+const EVENT_IMAGES = (() => {
+  const byType = new Map<string, string[]>();
+  const order = [...INITIAL_EVENTS].sort((a, b) => a.date_iso.localeCompare(b.date_iso));
+  for (const event of order) {
+    const list = byType.get(event.event_type) ?? [];
+    list.push(event.slug);
+    byType.set(event.event_type, list);
+  }
+
+  const assigned = new Map<string, string>();
+  for (const [type, slugs] of byType) {
+    const pool = BY_EVENT_TYPE[type] ?? BY_CATEGORY.activities;
+    for (const [slug, image] of spread(slugs, pool)) assigned.set(slug, image);
+  }
+  return assigned;
+})();
+
 export function getCategoryIllustration(category: PlaceCategoryId, seed: string): string {
   const pool = BY_CATEGORY[category];
-  return pool[hash(seed) % pool.length];
+  return ARTICLE_IMAGES.get(seed) ?? pool[hash(seed) % pool.length];
 }
 
 /**
@@ -189,5 +276,5 @@ export function getEventImage(event: CityEvent): string {
   if (event.image_credit) return event.image;
 
   const pool = BY_EVENT_TYPE[event.event_type] ?? BY_CATEGORY.activities;
-  return pool[hash(event.slug) % pool.length];
+  return EVENT_IMAGES.get(event.slug) ?? pool[hash(event.slug) % pool.length];
 }
