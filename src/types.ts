@@ -307,6 +307,12 @@ export interface ArticleTranslation {
   seoTitle?: string;
   excerpt?: string;
   body?: string[];
+  /**
+   * Search terms in this language. Readers of each locale type different
+   * words, so Ukrainian keywords on the Russian page help nobody; without
+   * this the uk list is reused as a fallback.
+   */
+  keywords?: string[];
 }
 
 export type ArticleI18n = Partial<Record<Exclude<Locale, 'uk'>, ArticleTranslation>>;
