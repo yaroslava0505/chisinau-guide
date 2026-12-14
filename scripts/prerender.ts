@@ -86,6 +86,8 @@ const CATEGORIES: CategoryId[] = [
 const placePath = (place: Place): string =>
   `/${place.category.replace('_', '-')}/${place.slug}`;
 
+const eventPath = (event: CityEvent): string => `/events/${event.slug}`;
+
 interface PageContent {
   path: string;
   title: string;
@@ -180,12 +182,13 @@ function articleDetail(article: Article, locale: Locale): string {
 
 function eventItem(event: CityEvent, locale: Locale): string {
   const t = getDictionary(locale);
+  const href = withLocale(eventPath(event), locale);
   const facts = [event.date, event.location_name, event.address, event.price].filter(Boolean);
   const tickets = event.ticket_url
     ? `\n        <p><a href="${esc(event.ticket_url)}" rel="noopener">${esc(t.events.tickets)}</a></p>`
     : '';
   return `<li>
-        <h3>${esc(event.title)}</h3>
+        <h3><a href="${esc(href)}">${esc(event.title)}</a></h3>
         <p>${esc(facts.join(' · '))}</p>
         <p>${esc(event.description)}</p>${tickets}
       </li>`;
@@ -481,7 +484,7 @@ function pagesForLocale(locale: Locale): PageContent[] {
   // cross-references don't 404) but goes noindex — the sitemap already
   // leaves it out for the same reason (see generate-seo-files.ts).
   events.forEach((event) => {
-    const path = `/events/${event.slug}`;
+    const path = eventPath(event);
     pages.push({
       path,
       title: event.title,
