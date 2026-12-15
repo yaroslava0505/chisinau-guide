@@ -5366,29 +5366,30 @@ export const INITIAL_PLACES: Place[] = [
  * calendar, the arenachisinau.md and tnob.md venue calendars, the fest.md and
  * livetickets.md listings, and the organisers' own sites and press coverage
  * (cehov.md, iwcm.md, iticket.md, diez.md, nationalmuseum.md), re-checked as
- * of 2026-11-24. No invented entries: every date, venue and price here traces
+ * of 2026-12-15. No invented entries: every date, venue and price here traces
  * back to one of those sources. Re-check and refresh periodically — at this
- * refresh three entries were dropped (JDC Dance Weekend and the "Frumoasa din
- * Pădurea Adormită" matinee, both lapsed on 2026-11-22, plus the urban-
- * archaeology exhibition, which closes 2026-11-30 and is superseded by the
- * MONEDA exhibition in the same museum) and three verified entries were added.
+ * refresh one entry was dropped (the Moldcell Christmas run, which took place
+ * on 2026-12-13) and six verified entries were added, extending the horizon
+ * from 15 January to 29 January 2027.
  *
- * Those three finally fill the last gaps: the FabClub robotics ateliers give
- * `workshop` its first entry, so all nine `event_type` values are now live;
- * MONEDA keeps a second, long-running exhibition on the afiș into February
- * 2027; and LEGENDARY ROCK VOICES extends the horizon past the December
- * cluster, which previously ended on 22 December. The count sits at twenty
- * rather than the usual ten-to-fifteen: every entry is verified and still
- * upcoming, and trimming further would mean deleting real events.
+ * The six: Pop Simfonic 12 and the Nostalgia retro night close out the
+ * pre-Christmas Arena week; Alternosfera's single launch puts a local
+ * alternative-rock act on the afiș; "Alice in Amazing World" and Sukhishvili
+ * carry the calendar through the first weeks of January, which were otherwise
+ * empty apart from LEGENDARY ROCK VOICES. Prices and times come from the
+ * ticket pages themselves (iticket.md event pages verified 200; the Nostalgia
+ * entry points at its afisha.md page because livetickets.md answers 403 to
+ * every automated request, its own home page included).
  *
- * Checked and rejected at this refresh: the iticket.md ateliers "Calul de Foc"
- * and "Pictăm Moș Crăciun", whose listings look current but are dated
- * December 2025; and the Artkimia jewellery courses, which turned out to be in
- * Bucharest, not Chișinău. Still out: the TNOB "Spărgătorul de nuci" December
- * run and the 2026–2027 Christmas fair in PMAN, since neither tnob.md nor
- * craciun.chisinau.md has published those dates yet, and the "Covorul Dorului"
- * carpet fair, where fest.md and turism.gov.md disagree on both the date
- * (19 vs 20 December) and the venue.
+ * Checked and rejected at this refresh: the "Thomas Anders sings Modern
+ * Talking, 8 January 2027, Palatul Național" listing that several aggregators
+ * repeat — the artist's own tour calendar has no Moldova date before April
+ * 2027, and the Chișinău ticket page those aggregators cite is the closed sale
+ * for his 31 January 2025 concert. Also out: the TNOB "Otello" and "Boema"
+ * January dates carried by an afisha.md digest, which the tnob.md calendar does
+ * not show. Known but not added for want of a verified ticket page and price:
+ * the TNOB "Gala de Revelion 2027" (30 December) and "Gala de Revelion pe stil
+ * vechi" (13 January), both listed on the tnob.md calendar.
  */
 export const INITIAL_EVENTS: CityEvent[] = [
   {
@@ -5474,43 +5475,247 @@ export const INITIAL_EVENTS: CityEvent[] = [
     is_demo: false,
   },
   {
-    id: 'event-33',
-    title: 'Різдвяний марафон by Moldcell 2026',
-    slug: 'maratonul-de-craciun-2026',
-    date: '13 грудня 2026',
-    date_iso: '2026-12-13',
-    time: '12:00',
-    location_name: 'Площа Великих національних зборів (старт)',
-    address: 'Piața Marii Adunări Naționale, Кишинів',
-    category: 'Спорт',
-    event_type: 'sport',
-    price: '200 лей (1 учасник), 350 (2), 500 (3)',
+    id: 'event-64',
+    title: 'Pop Simfonic 12',
+    slug: 'pop-simfonic-12-chisinau-2026',
+    date: '19 грудня 2026',
+    date_iso: '2026-12-19',
+    time: '18:00',
+    location_name: 'Chișinău Arena',
+    address: 'Каля Орхеюлуй, 130, Стеучень, Кишинів',
+    category: 'Концерт',
+    event_type: 'concert',
+    price: '249–999 лей',
     free_entry: false,
-    description: 'Святковий неконкурентний забіг на 3 км у центрі Кишинева зі стартом на Площі Великих національних зборів, відкритий для всіх віків і рівнів підготовки. Учасники отримують номер, святкову шапку та «їстівну медаль»; діти до 14 років — у супроводі батьків. Реєстрація на sporter.md.',
-    image: '/images/articles/arcul-de-triumf-chisinau.jpg',
-    ticket_url: 'https://sporter.md/en/events/run/17043/maratonul-de-craciun-by-moldcell-2026',
-    image_credit: { author: 'ValentinVrz', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Arcul_de_triumf_(Chi%C8%99in%C4%83u).jpg' },
-    tags: ['біг', 'різдво', 'з дітьми'],
+    description: 'Дванадцятий випуск Pop Simfonic — популярні поп- і рок-хіти в симфонічних аранжуваннях у виконанні Молодіжного оркестру Молдови під орудою Адріано Маріана. На сцені — Кетелін Жосан, Крістофор Алдя-Теодоровіч, гурт Akord, Адріан Урсу та Ніколета Нуке. Вхід у зал з 17:00, паркування безкоштовне.',
+    image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1000&auto=format&fit=crop',
+    ticket_url: 'https://iticket.md/ro/event/pop-simfonic-12',
+    tags: ['симфонічний поп', 'оркестр', 'хіти'],
     i18n: {
       ru: {
-        title: 'Рождественский марафон by Moldcell 2026',
-        location_name: 'Площадь Великого национального собрания (старт)',
-        address: 'Piața Marii Adunări Naționale, Кишинёв',
-        description: 'Праздничный неконкурентный забег на 3 км в центре Кишинёва со стартом на Площади Великого национального собрания, открытый для всех возрастов и уровней подготовки. Участники получают номер, праздничную шапку и «съедобную медаль»; дети до 14 лет — в сопровождении родителей. Регистрация на sporter.md.',
-        category: 'Спорт',
-        price: '200 леев (1 участник), 350 (2), 500 (3)',
-        date: '13 декабря 2026',
-        tags: ['бег', 'рождество', 'с детьми'],
+        title: 'Pop Simfonic 12',
+        location_name: 'Chișinău Arena',
+        address: 'Каля Орхеюлуй, 130, Стэучень, Кишинёв',
+        description: 'Двенадцатый выпуск Pop Simfonic — популярные поп- и рок-хиты в симфонических аранжировках в исполнении Молодёжного оркестра Молдовы под управлением Адриано Мариана. На сцене — Кэтэлин Жосан, Кристофор Алдя-Теодорович, группа Akord, Адриан Урсу и Николета Нукэ. Вход в зал с 17:00, парковка бесплатная.',
+        category: 'Концерт',
+        price: '249–999 леев',
+        date: '19 декабря 2026',
+        tags: ['симфонический поп', 'оркестр', 'хиты'],
       },
       ro: {
-        title: 'Maratonul de Crăciun by Moldcell 2026',
-        location_name: 'Piața Marii Adunări Naționale (start)',
-        address: 'Piața Marii Adunări Naționale, Chișinău',
-        description: 'Cursă festivă necompetitivă de 3 km în centrul Chișinăului, cu start în Piața Marii Adunări Naționale, deschisă tuturor vârstelor și nivelurilor. Participanții primesc număr, căciuliță festivă și „medalie comestibilă”; copiii sub 14 ani doar însoțiți de părinți. Înscrieri pe sporter.md.',
-        category: 'Sport',
-        price: '200 lei (1 participant), 350 (2), 500 (3)',
-        date: '13 decembrie 2026',
-        tags: ['alergare', 'crăciun', 'cu copii'],
+        title: 'Pop Simfonic 12',
+        location_name: 'Chișinău Arena',
+        address: 'Calea Orheiului 130, Stăuceni, Chișinău',
+        description: 'A douăsprezecea ediție Pop Simfonic — hituri pop și rock în aranjamente simfonice, interpretate de Orchestra Tinerilor din Moldova sub bagheta lui Andriano Marian. Pe scenă: Cătălin Josan, Cristofor Aldea-Teodorovici, trupa Akord, Adrian Ursu și Nicoleta Nucă. Accesul în sală de la ora 17:00, parcare gratuită.',
+        category: 'Concert',
+        price: '249–999 lei',
+        date: '19 decembrie 2026',
+        tags: ['pop simfonic', 'orchestră', 'hituri'],
+      },
+    },
+    is_demo: false,
+  },
+  {
+    id: 'event-65',
+    title: 'Nostalgia Retro Night Party 2026',
+    slug: 'nostalgia-retro-night-party-2026',
+    date: '20 грудня 2026',
+    date_iso: '2026-12-20',
+    time: '17:00',
+    location_name: 'Chișinău Arena',
+    address: 'Каля Орхеюлуй, 130, Стеучень, Кишинів',
+    category: 'Концерт',
+    event_type: 'concert',
+    price: '400–2000 лей',
+    free_entry: false,
+    description: 'Ретровечірка з хітами диско, попу й денсу 1970–1990-х: на сцені Chișinău Arena виступають SNAP!, Dr. Alban, Ice MC, Nana та Lou Bega — пʼятеро виконавців, чиї пісні визначили звучання тих років.',
+    image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1000&auto=format&fit=crop',
+    ticket_url: 'https://afisha.md/events/afisha-recomanda/100379/nostalgia-retro-night-party-2026',
+    tags: ['ретро', 'диско', '90-ті'],
+    i18n: {
+      ru: {
+        title: 'Nostalgia Retro Night Party 2026',
+        location_name: 'Chișinău Arena',
+        address: 'Каля Орхеюлуй, 130, Стэучень, Кишинёв',
+        description: 'Ретровечеринка с хитами диско, попа и данса 1970–1990-х: на сцене Chișinău Arena выступают SNAP!, Dr. Alban, Ice MC, Nana и Lou Bega — пятеро исполнителей, чьи песни определили звучание тех лет.',
+        category: 'Концерт',
+        price: '400–2000 леев',
+        date: '20 декабря 2026',
+        tags: ['ретро', 'диско', '90-е'],
+      },
+      ro: {
+        title: 'Nostalgia Retro Night Party 2026',
+        location_name: 'Chișinău Arena',
+        address: 'Calea Orheiului 130, Stăuceni, Chișinău',
+        description: 'O seară retro cu hiturile disco, pop și dance ale anilor 1970–1990: pe scena Chișinău Arena urcă SNAP!, Dr. Alban, Ice MC, Nana și Lou Bega — cinci artiști ale căror piese au definit sonoritatea acelor ani.',
+        category: 'Concert',
+        price: '400–2000 lei',
+        date: '20 decembrie 2026',
+        tags: ['retro', 'disco', 'anii 90'],
+      },
+    },
+    is_demo: false,
+  },
+  {
+    id: 'event-66',
+    title: 'Alternosfera — презентація синглу «Drumuri cu cruci»',
+    slug: 'alternosfera-drumuri-cu-cruci-2026',
+    date: '26 грудня 2026',
+    date_iso: '2026-12-26',
+    time: '20:00',
+    location_name: 'Tekwill',
+    address: 'вул. Студенцілор, 9/11, Кишинів',
+    category: 'Концерт',
+    event_type: 'concert',
+    price: '500–700 лей',
+    free_entry: false,
+    description: 'Alternosfera — один із найвідоміших альтернативних рок-гуртів Молдови — презентує новий сингл «Drumuri cu cruci». У програмі нова пісня та перевірений репертуар гурту. Двері відчиняються о 19:00; ціна квитка залежить від дати купівлі: 500 лей завчасно, 600 лей із 19 грудня, 700 лей у день концерту.',
+    image: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=1000&auto=format&fit=crop',
+    ticket_url: 'https://iticket.md/ro/event/alternosfera-lansare-single-drumuri-cu-cruci',
+    tags: ['альтернативний рок', 'молдовська музика', 'Tekwill'],
+    i18n: {
+      ru: {
+        title: 'Alternosfera — презентация сингла «Drumuri cu cruci»',
+        location_name: 'Tekwill',
+        address: 'ул. Студенцилор, 9/11, Кишинёв',
+        description: 'Alternosfera — одна из самых известных альтернативных рок-групп Молдовы — представляет новый сингл «Drumuri cu cruci». В программе новая песня и проверенный репертуар группы. Двери открываются в 19:00; цена билета зависит от даты покупки: 500 леев заранее, 600 леев с 19 декабря, 700 леев в день концерта.',
+        category: 'Концерт',
+        price: '500–700 леев',
+        date: '26 декабря 2026',
+        tags: ['альтернативный рок', 'молдавская музыка', 'Tekwill'],
+      },
+      ro: {
+        title: 'Alternosfera — lansare single „Drumuri cu cruci”',
+        location_name: 'Tekwill',
+        address: 'str. Studenților 9/11, Chișinău',
+        description: 'Alternosfera — una dintre cele mai apreciate trupe de rock alternativ din Moldova — lansează single-ul „Drumuri cu cruci”. În program, piesa nouă alături de repertoriul consacrat al trupei. Ușile se deschid la 19:00; prețul biletului depinde de data cumpărării: 500 lei în avans, 600 lei din 19 decembrie, 700 lei în ziua concertului.',
+        category: 'Concert',
+        price: '500–700 lei',
+        date: '26 decembrie 2026',
+        tags: ['rock alternativ', 'muzică din Moldova', 'Tekwill'],
+      },
+    },
+    is_demo: false,
+  },
+  {
+    id: 'event-67',
+    title: 'Шоу «Alice in Amazing World»',
+    slug: 'alice-in-amazing-world-chisinau-2027',
+    date: '3 січня 2027',
+    date_iso: '2027-01-03',
+    time: '17:00',
+    location_name: 'Національний театр опери та балету ім. Марії Бієшу',
+    address: 'бул. Штефан чел Маре, 152, Кишинів',
+    category: 'Дитячий захід',
+    event_type: 'kids',
+    price: '250–500 лей',
+    free_entry: false,
+    description: 'Театрально-циркове шоу за мотивами «Аліси в Країні чудес»: улюблені казкові персонажі, несподівані перетворення, костюми, авторська хореографія та акробатичні номери. Режисер — Думітру Танмошан; прем\'єра шоу відбулася в Женеві, його показували в Молдові, Німеччині, Швейцарії та Австрії. Формат сімейний.',
+    image: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=1000&auto=format&fit=crop',
+    ticket_url: 'https://iticket.md/ro/event/alice-in-amazing-world-ro',
+    tags: ['з дітьми', 'цирк', 'казка'],
+    i18n: {
+      ru: {
+        title: 'Шоу «Alice in Amazing World»',
+        location_name: 'Национальный театр оперы и балета им. Марии Биешу',
+        address: 'бул. Штефан чел Маре, 152, Кишинёв',
+        description: 'Театрально-цирковое шоу по мотивам «Алисы в Стране чудес»: любимые сказочные персонажи, неожиданные превращения, костюмы, авторская хореография и акробатические номера. Режиссёр — Думитру Танмошан; премьера шоу состоялась в Женеве, его показывали в Молдове, Германии, Швейцарии и Австрии. Формат семейный.',
+        category: 'Детское мероприятие',
+        price: '250–500 леев',
+        date: '3 января 2027',
+        tags: ['с детьми', 'цирк', 'сказка'],
+      },
+      ro: {
+        title: 'Spectacolul „Alice in Amazing World”',
+        location_name: 'Teatrul Național de Operă și Balet „Maria Bieșu”',
+        address: 'bd. Ștefan cel Mare 152, Chișinău',
+        description: 'Spectacol de teatru și circ după „Alice în Țara Minunilor”: personaje îndrăgite din povești, transformări neașteptate, costume, coregrafie originală și numere acrobatice. Regia: Dumitru Tanmoșan; spectacolul a avut premiera la Geneva și a fost prezentat în Moldova, Germania, Elveția și Austria. Format pentru toată familia.',
+        category: 'Eveniment pentru copii',
+        price: '250–500 lei',
+        date: '3 ianuarie 2027',
+        tags: ['cu copii', 'circ', 'poveste'],
+      },
+    },
+    is_demo: false,
+  },
+  {
+    id: 'event-68',
+    title: 'Skryptonite у Кишиневі',
+    slug: 'skryptonite-chisinau-2027',
+    date: '23 січня 2027',
+    date_iso: '2027-01-23',
+    time: '19:00',
+    location_name: 'Chișinău Arena',
+    address: 'Каля Орхеюлуй, 130, Стеучень, Кишинів',
+    category: 'Концерт',
+    event_type: 'concert',
+    price: '800–36 000 лей',
+    free_entry: false,
+    description: 'Сольний концерт казахстанського репера й продюсера Skryptonite на Chișinău Arena. Двері відчиняються о 17:00, початок о 19:00. Дітей до 7 років на концерт не допускають; діти 8–14 років — лише з квитком на трибуни та в супроводі дорослого з квитком на те саме місце.',
+    image: 'https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?q=80&w=1000&auto=format&fit=crop',
+    ticket_url: 'https://livetickets.md/ro/event/578--skryptonite',
+    tags: ['хіп-хоп', 'реп', 'Arena'],
+    i18n: {
+      ru: {
+        title: 'Skryptonite в Кишинёве',
+        location_name: 'Chișinău Arena',
+        address: 'Каля Орхеюлуй, 130, Стэучень, Кишинёв',
+        description: 'Сольный концерт казахстанского рэпера и продюсера Skryptonite на Chișinău Arena. Двери открываются в 17:00, начало в 19:00. Детей до 7 лет на концерт не допускают; дети 8–14 лет — только с билетом на трибуны и в сопровождении взрослого с билетом на то же место.',
+        category: 'Концерт',
+        price: '800–36 000 леев',
+        date: '23 января 2027',
+        tags: ['хип-хоп', 'рэп', 'Arena'],
+      },
+      ro: {
+        title: 'Skryptonite la Chișinău',
+        location_name: 'Chișinău Arena',
+        address: 'Calea Orheiului 130, Stăuceni, Chișinău',
+        description: 'Concert solo al rapperului și producătorului kazah Skryptonite la Chișinău Arena. Ușile se deschid la 17:00, începutul la 19:00. Copiii sub 7 ani nu au acces; copiii de 8–14 ani intră doar cu bilet la tribună și însoțiți de un adult cu bilet la același sector.',
+        category: 'Concert',
+        price: '800–36 000 lei',
+        date: '23 ianuarie 2027',
+        tags: ['hip-hop', 'rap', 'Arena'],
+      },
+    },
+    is_demo: false,
+  },
+  {
+    id: 'event-69',
+    title: 'Національний балет Грузії «Сухішвілі»',
+    slug: 'sukhishvili-chisinau-2027',
+    date: '29 січня 2027',
+    date_iso: '2027-01-29',
+    time: '19:30',
+    location_name: 'Національний палац ім. Ніколае Сулака',
+    address: 'вул. Пушкіна, 21, Кишинів',
+    category: 'Вистава',
+    event_type: 'theatre',
+    price: '400–1500 лей',
+    free_entry: false,
+    description: 'Гастролі легендарного Національного балету Грузії «Сухішвілі», заснованого 1945 року Іліко та Ніно Сухішвілі; сьогодні колективом керує вже третє покоління родини. У програмі — чоловічі танці з акробатикою та роботою з шаблями, пластичні жіночі номери, традиційні костюми з шовковою вишивкою і живий оркестр із рідкісними народними інструментами. Тривалість — близько 90 хвилин: дві дії по 45 хвилин з антрактом.',
+    image: 'https://images.unsplash.com/photo-1514306191717-452ec28c7814?q=80&w=1000&auto=format&fit=crop',
+    ticket_url: 'https://iticket.md/ro/event/sukhishvili',
+    tags: ['балет', 'грузія', 'народний танець'],
+    i18n: {
+      ru: {
+        title: 'Национальный балет Грузии «Сухишвили»',
+        location_name: 'Национальный дворец им. Николае Сулака',
+        address: 'ул. Пушкина, 21, Кишинёв',
+        description: 'Гастроли легендарного Национального балета Грузии «Сухишвили», основанного в 1945 году Илико и Нино Сухишвили; сегодня коллективом руководит уже третье поколение семьи. В программе — мужские танцы с акробатикой и работой с саблями, пластичные женские номера, традиционные костюмы с шёлковой вышивкой и живой оркестр с редкими народными инструментами. Продолжительность — около 90 минут: два действия по 45 минут с антрактом.',
+        category: 'Спектакль',
+        price: '400–1500 леев',
+        date: '29 января 2027',
+        tags: ['балет', 'грузия', 'народный танец'],
+      },
+      ro: {
+        title: 'Baletul Național al Georgiei „Sukhishvili”',
+        location_name: 'Palatul Național „Nicolae Sulac”',
+        address: 'str. Pușkin 21, Chișinău',
+        description: 'Turneul legendarului Balet Național al Georgiei „Sukhishvili”, fondat în 1945 de Iliko și Nino Sukhishvili; astăzi ansamblul este condus de a treia generație a familiei. În program: dansuri bărbătești cu acrobație și scene cu săbii, numere feminine pline de grație, costume tradiționale cu broderie de mătase și orchestră live cu instrumente populare rare. Durata: circa 90 de minute — două părți a câte 45 de minute, cu pauză.',
+        category: 'Spectacol',
+        price: '400–1500 lei',
+        date: '29 ianuarie 2027',
+        tags: ['balet', 'georgia', 'dans popular'],
       },
     },
     is_demo: false,

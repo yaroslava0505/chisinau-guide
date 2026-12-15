@@ -352,7 +352,6 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'activities',
     placeSlugs: ['coffee-molka-chisinau', 'la-placinte-chisinau', 'bouchee-stefan-cel-mare'],
-    eventSlug: 'maratonul-de-craciun-2026',
     image: '/images/articles/arcul-de-triumf-chisinau.jpg',
     imageCredit: {
       author: 'ValentinVrz',
@@ -2268,6 +2267,356 @@ export const INITIAL_ARTICLES: Article[] = [
           'Soroca — 160 de kilometri spre nord, punctul cel mai îndepărtat și singurul pentru care merită să pleci devreme. Cetatea din secolul al XV-lea de pe malul Nistrului primește din nou vizitatori după reînnoirea expozițiilor. Programul este de miercuri până duminică, între 9:00 și 18:00, cu pauză de masă între 13:00 și 14:00; luni și marți sunt zile de odihnă. Telefonul muzeului este +373 230 22264, iar ghidajul se comandă mai bine din timp la numărul 069 745 369. Presa din Moldova a scris despre 30 de lei pentru adulți și 10 lei pentru copiii de 7–17 ani, însă pe pagina oficială a muzeului prețurile nu apar, așa că suma merită confirmată telefonic.',
           'Acum partea cea mai practică — cum ajungi acolo. Până la Orheiul Vechi circulă transport public din Chișinău, iar rezervația indică 55 de lei de persoană. La crame, cu transportul public practic nu ajungi: se află la distanță de sate, iar excursia este fixată la o oră anume, și o întârziere înseamnă că grupul pleacă fără tine. Rămân trei variante: să mergi cu un grup organizat, să iei o mașină sau să te înțelegi cu un șofer. Și o atenționare care în Moldova costă foarte scump: degustarea și volanul nu merg împreună — dacă în program există vin, la volan trebuie să fie cineva care nu bea.',
           'Dacă de data asta nu ai reușit să pleci, vinul moldovenesc se poate încerca pe bune și în Chișinău — în catalog sunt localuri care tratează lista de vinuri cu seriozitate.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-54',
+    slug: 'pop-simfonic-12-chisinau-2026',
+    title: 'Pop Simfonic 12 у Кишиневі 19 грудня: хіти з симфонічним оркестром на Arena',
+    seoTitle: 'Pop Simfonic 12 у Кишиневі',
+    excerpt:
+      'Дванадцятий випуск Pop Simfonic на Chișinău Arena: хто співає, коли починається і скільки коштують квитки.',
+    body: [
+      '19 грудня 2026 року о 18:00 на Chișinău Arena (Каля Орхеюлуй, 130, Стеучень) відбудеться Pop Simfonic 12 — дванадцятий випуск концертної серії, у якій знайомі поп- і рок-пісні звучать у симфонічних аранжуваннях. Вхід у зал відкривають за годину до початку, о 17:00.',
+      'Акомпанує Молодіжний оркестр Молдови під орудою Адріано Маріана, а вокальну частину беруть на себе Кетелін Жосан, Крістофор Алдя-Теодоровіч, гурт Akord, Адріан Урсу та Ніколета Нуке. Для тих, хто стежить за молдовською естрадою, це фактично збірна сцена: артисти, яких зазвичай слухаєш окремо, тут виходять з тим самим оркестром.',
+      'Квитки коштують від 249 до 999 лей і продаються на iTicket. Нижня межа — це дальші сектори трибун, верхня — місця біля сцени; на великій арені різниця між ними відчутна саме у видимості, бо звук підсилений і рівний по всьому залу. Паркування біля Arena безкоштовне, що для концерту за містом важливіше, ніж здається.',
+      'Arena стоїть за межами центру, тож вечеряти логічно до виїзду: Andy’s Pizza і Oliva на Московському проспекті працюють по дорозі, а в Malldova можна зайти заздалегідь. Наступного вечора, 20 грудня, на тій самій сцені — ретровечірка Nostalgia Retro Night Party, а 22 грудня — Китайський національний цирк.',
+    ],
+    category: 'activities',
+    placeSlugs: ['andys-pizza-moscova', 'oliva-moscova', 'malldova-shopping-center'],
+    eventSlug: 'pop-simfonic-12-chisinau-2026',
+    keywords: [
+      'Pop Simfonic 12 Кишинів',
+      'Pop Simfonic квитки',
+      'концерт Chișinău Arena грудень',
+      'симфонічний концерт Кишинів',
+    ],
+    publishedAt: '2026-12-15',
+    i18n: {
+      ru: {
+        title: 'Pop Simfonic 12 в Кишинёве 19 декабря: хиты с симфоническим оркестром на Arena',
+        seoTitle: 'Pop Simfonic 12 в Кишинёве',
+        excerpt:
+          'Двенадцатый выпуск Pop Simfonic на Chișinău Arena: кто поёт, когда начинается и сколько стоят билеты.',
+        body: [
+          '19 декабря 2026 года в 18:00 на Chișinău Arena (Каля Орхеюлуй, 130, Стэучень) пройдёт Pop Simfonic 12 — двенадцатый выпуск концертной серии, в которой знакомые поп- и рок-песни звучат в симфонических аранжировках. Вход в зал открывают за час до начала, в 17:00.',
+          'Аккомпанирует Молодёжный оркестр Молдовы под управлением Адриано Мариана, а вокальную часть берут на себя Кэтэлин Жосан, Кристофор Алдя-Теодорович, группа Akord, Адриан Урсу и Николета Нукэ. Для тех, кто следит за молдавской эстрадой, это фактически сборная сцена: артисты, которых обычно слушаешь по отдельности, здесь выходят с одним оркестром.',
+          'Билеты стоят от 249 до 999 леев и продаются на iTicket. Нижняя граница — дальние секторы трибун, верхняя — места у сцены; на большой арене разница между ними ощущается именно в видимости, потому что звук усиленный и ровный по всему залу. Парковка у Arena бесплатная, что для концерта за городом важнее, чем кажется.',
+          'Arena стоит за пределами центра, поэтому ужинать логично до выезда: Andy’s Pizza и Oliva на Московском проспекте работают по дороге, а в Malldova можно зайти заранее. На следующий вечер, 20 декабря, на той же сцене — ретровечеринка Nostalgia Retro Night Party, а 22 декабря — Китайский национальный цирк.',
+        ],
+      },
+      ro: {
+        title: 'Pop Simfonic 12 la Chișinău pe 19 decembrie: hituri cu orchestră simfonică la Arena',
+        seoTitle: 'Pop Simfonic 12 la Chișinău',
+        excerpt:
+          'A douăsprezecea ediție Pop Simfonic la Chișinău Arena: cine cântă, când începe și cât costă biletele.',
+        body: [
+          'Pe 19 decembrie 2026, de la ora 18:00, la Chișinău Arena (Calea Orheiului 130, Stăuceni) are loc Pop Simfonic 12 — a douăsprezecea ediție a seriei în care piese pop și rock cunoscute sună în aranjamente simfonice. Accesul în sală se deschide cu o oră înainte, la 17:00.',
+          'Acompaniază Orchestra Tinerilor din Moldova sub bagheta lui Andriano Marian, iar partea vocală este susținută de Cătălin Josan, Cristofor Aldea-Teodorovici, trupa Akord, Adrian Ursu și Nicoleta Nucă. Pentru cine urmărește muzica ușoară din Moldova, e practic o scenă comună: artiști pe care de obicei îi asculți separat urcă aici cu aceeași orchestră.',
+          'Biletele costă între 249 și 999 de lei și se vând pe iTicket. Limita de jos înseamnă sectoarele îndepărtate din tribune, cea de sus — locurile de lângă scenă; într-o arenă mare, diferența se simte mai ales la vizibilitate, fiindcă sunetul e amplificat și uniform în toată sala. Parcarea la Arena este gratuită, ceea ce contează mai mult decât pare pentru un concert la marginea orașului.',
+          'Arena se află în afara centrului, așa că e logic să cinezi înainte de plecare: Andy’s Pizza și Oliva de pe bulevardul Moscova sunt în drum, iar la Malldova poți intra din timp. În seara următoare, pe 20 decembrie, pe aceeași scenă — seara retro Nostalgia Retro Night Party, iar pe 22 decembrie — Circul Național Chinez.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-55',
+    slug: 'nostalgia-retro-night-party-chisinau-2026',
+    title: 'Nostalgia Retro Night Party 2026: SNAP!, Dr. Alban та Ice MC у Кишиневі 20 грудня',
+    seoTitle: 'Nostalgia Retro Night у Кишиневі',
+    excerpt:
+      'Пʼятеро виконавців 1990-х на одній сцені Chișinău Arena: склад, час початку й ціни на квитки.',
+    body: [
+      '20 грудня 2026 року о 17:00 на Chișinău Arena (Каля Орхеюлуй, 130, Стеучень) відбудеться Nostalgia Retro Night Party 2026 — вечірка, присвячена хітам диско, попу й денсу 1970–1990-х років.',
+      'На сцену виходять пʼятеро виконавців: SNAP!, Dr. Alban, Ice MC, Nana та Lou Bega. Це той склад, на якому тримається більшість ретроміксів: «Rhythm Is a Dancer», «It’s My Life», «Think About the Way», «Lonely» і «Mambo No. 5» — пісні, які впізнають навіть ті, хто ніколи не цікавився євроденсом. Формат вечірній і танцювальний, а не концерт у кріслах, тож варто розраховувати на кілька годин на ногах.',
+      'Квитки коштують від 400 до 2000 лей, продаж — на Afisha.md. Початок о 17:00 ранній для вечірки, зате зручний, якщо повертатися в центр громадським транспортом: Arena розташована у Стеучень, за межами міста.',
+      'Напередодні, 19 грудня, на тій самій арені грає Pop Simfonic 12, а 22 грудня там же виступає Китайський національний цирк — за бажання вихідні можна скласти з трьох вечорів поспіль. Повечеряти по дорозі зручно на Московському проспекті: Andy’s Pizza або Oliva.',
+    ],
+    category: 'activities',
+    placeSlugs: ['andys-pizza-moscova', 'oliva-moscova', 'torro-burgers-puskin'],
+    eventSlug: 'nostalgia-retro-night-party-2026',
+    keywords: [
+      'Nostalgia Retro Night Кишинів',
+      'Dr. Alban Кишинів',
+      'SNAP Кишинів концерт',
+      'ретро вечірка Кишинів квитки',
+    ],
+    publishedAt: '2026-12-15',
+    i18n: {
+      ru: {
+        title: 'Nostalgia Retro Night Party 2026: SNAP!, Dr. Alban и Ice MC в Кишинёве 20 декабря',
+        seoTitle: 'Nostalgia Retro Night в Кишинёве',
+        excerpt:
+          'Пятеро исполнителей 1990-х на одной сцене Chișinău Arena: состав, время начала и цены на билеты.',
+        body: [
+          '20 декабря 2026 года в 17:00 на Chișinău Arena (Каля Орхеюлуй, 130, Стэучень) пройдёт Nostalgia Retro Night Party 2026 — вечеринка, посвящённая хитам диско, попа и данса 1970–1990-х годов.',
+          'На сцену выходят пятеро исполнителей: SNAP!, Dr. Alban, Ice MC, Nana и Lou Bega. Это тот состав, на котором держится большинство ретромиксов: «Rhythm Is a Dancer», «It’s My Life», «Think About the Way», «Lonely» и «Mambo No. 5» — песни, которые узнают даже те, кто никогда не интересовался евродансом. Формат вечерний и танцевальный, а не концерт в креслах, так что стоит рассчитывать на несколько часов на ногах.',
+          'Билеты стоят от 400 до 2000 леев, продажа — на Afisha.md. Начало в 17:00 раннее для вечеринки, зато удобное, если возвращаться в центр общественным транспортом: Arena находится в Стэучень, за пределами города.',
+          'Накануне, 19 декабря, на той же арене играет Pop Simfonic 12, а 22 декабря там же выступает Китайский национальный цирк — при желании выходные можно собрать из трёх вечеров подряд. Поужинать по дороге удобно на Московском проспекте: Andy’s Pizza или Oliva.',
+        ],
+      },
+      ro: {
+        title: 'Nostalgia Retro Night Party 2026: SNAP!, Dr. Alban și Ice MC la Chișinău pe 20 decembrie',
+        seoTitle: 'Nostalgia Retro Night la Chișinău',
+        excerpt:
+          'Cinci artiști ai anilor ’90 pe aceeași scenă la Chișinău Arena: componența, ora de început și prețurile biletelor.',
+        body: [
+          'Pe 20 decembrie 2026, de la ora 17:00, la Chișinău Arena (Calea Orheiului 130, Stăuceni) are loc Nostalgia Retro Night Party 2026 — o seară dedicată hiturilor disco, pop și dance ale anilor 1970–1990.',
+          'Pe scenă urcă cinci artiști: SNAP!, Dr. Alban, Ice MC, Nana și Lou Bega. Este exact componența pe care se sprijină majoritatea mixurilor retro: „Rhythm Is a Dancer”, „It’s My Life”, „Think About the Way”, „Lonely” și „Mambo No. 5” — piese recunoscute chiar și de cei care nu au ascultat niciodată eurodance. Formatul e de petrecere, nu de concert în fotolii, așa că merită să te aștepți la câteva ore în picioare.',
+          'Biletele costă între 400 și 2000 de lei și se vând pe Afisha.md. Ora 17:00 e devreme pentru o petrecere, în schimb e comodă dacă te întorci în centru cu transportul public: Arena se află în Stăuceni, în afara orașului.',
+          'Cu o seară înainte, pe 19 decembrie, pe aceeași arenă cântă Pop Simfonic 12, iar pe 22 decembrie tot acolo vine Circul Național Chinez — dacă vrei, weekendul se poate construi din trei seri la rând. Pentru cină pe drum, bulevardul Moscova e comod: Andy’s Pizza sau Oliva.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-56',
+    slug: 'alternosfera-drumuri-cu-cruci-chisinau-2026',
+    title: 'Alternosfera презентує «Drumuri cu cruci» у Tekwill 26 грудня',
+    seoTitle: 'Alternosfera у Кишиневі',
+    excerpt:
+      'Новий сингл гурту й концерт у Tekwill: дата, час, ціни, які ростуть ближче до дати, і як дістатися.',
+    body: [
+      '26 грудня 2026 року о 20:00 у Tekwill (вул. Студенцілор, 9/11) Alternosfera презентує новий сингл «Drumuri cu cruci». Двері відчиняють о 19:00, тож година до початку — на те, щоб зайняти місце біля сцени.',
+      'Alternosfera — один із найвпізнаваніших альтернативних рок-гуртів Молдови: поетичні тексти про внутрішні й зовнішні конфлікти, щільне гітарне звучання і репутація гурту, який на концертах грає голосніше й жорсткіше, ніж на записі. Новий сингл продовжує цю ж лінію, а решта вечора — перевірений репертуар, тож це не той випадок, коли на презентації чуєш лише незнайомий матеріал.',
+      'Квиток коштує 500 лей за ранньої купівлі, 600 лей — із 19 грудня і 700 лей — у день концерту. Тобто зволікати тут буквально дорожче: різниця між найранішим і найпізнішим квитком — 200 лей. Продаж іде на iTicket.',
+      'Tekwill стоїть на вулиці Студенцілор поруч із Технічним університетом; це не центр, але дістатися легко, а на самій вулиці є Coffee Drive і Tiflis, щоб зігрітися до концерту. Того ж тижня в місті — Різдвяний концерт 25 грудня і концерт Nervy на Chișinău Arena того ж вечора, 25 грудня.',
+    ],
+    category: 'activities',
+    placeSlugs: ['tekwill-studentilor', 'coffee-drive-studentilor', 'tiflis-studentilor'],
+    eventSlug: 'alternosfera-drumuri-cu-cruci-2026',
+    keywords: [
+      'Alternosfera концерт Кишинів',
+      'Alternosfera Drumuri cu cruci',
+      'концерт Tekwill Кишинів',
+      'Alternosfera квитки',
+    ],
+    publishedAt: '2026-12-15',
+    i18n: {
+      ru: {
+        title: 'Alternosfera представляет «Drumuri cu cruci» в Tekwill 26 декабря',
+        seoTitle: 'Alternosfera в Кишинёве',
+        excerpt:
+          'Новый сингл группы и концерт в Tekwill: дата, время, цены, растущие ближе к дате, и как добраться.',
+        body: [
+          '26 декабря 2026 года в 20:00 в Tekwill (ул. Студенцилор, 9/11) Alternosfera представляет новый сингл «Drumuri cu cruci». Двери открывают в 19:00, так что час до начала — на то, чтобы занять место у сцены.',
+          'Alternosfera — одна из самых узнаваемых альтернативных рок-групп Молдовы: поэтичные тексты о внутренних и внешних конфликтах, плотное гитарное звучание и репутация группы, которая на концертах играет громче и жёстче, чем на записи. Новый сингл продолжает ту же линию, а остальная часть вечера — проверенный репертуар, так что это не тот случай, когда на презентации слышишь только незнакомый материал.',
+          'Билет стоит 500 леев при ранней покупке, 600 леев — с 19 декабря и 700 леев — в день концерта. То есть тянуть здесь буквально дороже: разница между самым ранним и самым поздним билетом — 200 леев. Продажа идёт на iTicket.',
+          'Tekwill стоит на улице Студенцилор рядом с Техническим университетом; это не центр, но добраться легко, а на самой улице есть Coffee Drive и Tiflis, чтобы согреться до концерта. На той же неделе в городе — Рождественский концерт 25 декабря и концерт Nervy на Chișinău Arena в тот же вечер, 25 декабря.',
+        ],
+      },
+      ro: {
+        title: 'Alternosfera lansează „Drumuri cu cruci” la Tekwill pe 26 decembrie',
+        seoTitle: 'Alternosfera la Chișinău',
+        excerpt:
+          'Single nou și concert la Tekwill: data, ora, prețurile care cresc pe măsură ce se apropie data și cum ajungi acolo.',
+        body: [
+          'Pe 26 decembrie 2026, de la ora 20:00, la Tekwill (str. Studenților 9/11), Alternosfera lansează single-ul „Drumuri cu cruci”. Ușile se deschid la 19:00, așa că ora de dinainte e exact pentru a prinde un loc bun lângă scenă.',
+          'Alternosfera este una dintre cele mai recognoscibile trupe de rock alternativ din Moldova: texte poetice despre conflicte interioare și exterioare, un sunet de chitară dens și reputația unei trupe care live cântă mai tare și mai aspru decât pe disc. Single-ul nou continuă aceeași linie, iar restul serii înseamnă repertoriul consacrat — deci nu e cazul în care la o lansare auzi doar material necunoscut.',
+          'Biletul costă 500 de lei la cumpărare timpurie, 600 de lei din 19 decembrie și 700 de lei în ziua concertului. Amânarea costă, la propriu: între cel mai devreme și cel mai târziu bilet sunt 200 de lei diferență. Vânzarea se face pe iTicket.',
+          'Tekwill se află pe strada Studenților, lângă Universitatea Tehnică; nu e centrul, dar ajungi ușor, iar pe aceeași stradă sunt Coffee Drive și Tiflis, unde te poți încălzi înainte de concert. În aceeași săptămână, în oraș — Christmas Concert pe 25 decembrie și concertul Nervy la Chișinău Arena în aceeași seară, 25 decembrie.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-57',
+    slug: 'alice-in-amazing-world-chisinau-2027',
+    title: '«Alice in Amazing World» в опері 3 січня: театрально-циркове шоу для родини',
+    seoTitle: 'Alice in Amazing World у Кишиневі',
+    excerpt:
+      'Куди піти з дітьми на новорічних канікулах: шоу за «Алісою» на сцені Національної опери, 3 січня о 17:00.',
+    body: [
+      '3 січня 2027 року о 17:00 на сцені Національного театру опери та балету ім. Марії Бієшу (бул. Штефан чел Маре, 152) показують «Alice in Amazing World» — театрально-циркове шоу за мотивами «Аліси в Країні чудес». Для новорічних канікул це вдала дата: перші числа січня в Кишиневі зазвичай порожні на афіші.',
+      'Шоу поставив Думітру Танмошан; прем’єра відбулася в Женеві, після чого його показували в Молдові, Німеччині, Швейцарії та Австрії. Формат — не класична вистава, а суміш театру й цирку: улюблені казкові персонажі, несподівані перетворення, костюми, авторська хореографія та акробатичні номери. Саме через акробатику шоу тримає увагу дітей, яким складно висидіти звичайну драматичну постановку.',
+      'Квитки коштують від 250 до 500 лей і продаються на iTicket. Шоу заявлене як сімейне, без вікового обмеження, але варто памʼятати загальне правило театру: на вечірні вистави TNOB дітей до 7 років зазвичай не пускають, тож на дитячі покази квитки краще брати завчасно.',
+      'Театр стоїть у центрі, просто на бульварі Штефан чел Маре — після шоу можна дійти пішки до La Plăcinte на Дософтей, 100 з дитячою ігровою зоною, або прогулятися Громадським садом «Штефан чел Маре». До 17 січня на площі Великих національних зборів ще працює Різдвяний ярмарок.',
+    ],
+    category: 'activities',
+    placeSlugs: ['teatrul-opera-balet', 'la-placinte-chisinau', 'gradina-publica-stefan-cel-mare'],
+    eventSlug: 'alice-in-amazing-world-chisinau-2027',
+    keywords: [
+      'Alice in Amazing World Кишинів',
+      'вистава для дітей Кишинів січень',
+      'куди піти з дітьми Кишинів канікули',
+      'опера Кишинів дитяче шоу',
+    ],
+    publishedAt: '2026-12-15',
+    i18n: {
+      ru: {
+        title: '«Alice in Amazing World» в опере 3 января: театрально-цирковое шоу для семьи',
+        seoTitle: 'Alice in Amazing World в Кишинёве',
+        excerpt:
+          'Куда пойти с детьми на новогодних каникулах: шоу по «Алисе» на сцене Национальной оперы, 3 января в 17:00.',
+        body: [
+          '3 января 2027 года в 17:00 на сцене Национального театра оперы и балета им. Марии Биешу (бул. Штефан чел Маре, 152) показывают «Alice in Amazing World» — театрально-цирковое шоу по мотивам «Алисы в Стране чудес». Для новогодних каникул это удачная дата: первые числа января в Кишинёве обычно пустые на афише.',
+          'Шоу поставил Думитру Танмошан; премьера состоялась в Женеве, после чего его показывали в Молдове, Германии, Швейцарии и Австрии. Формат — не классический спектакль, а смесь театра и цирка: любимые сказочные персонажи, неожиданные превращения, костюмы, авторская хореография и акробатические номера. Именно из-за акробатики шоу удерживает внимание детей, которым сложно высидеть обычную драматическую постановку.',
+          'Билеты стоят от 250 до 500 леев и продаются на iTicket. Шоу заявлено как семейное, без возрастного ограничения, но стоит помнить общее правило театра: на вечерние спектакли TNOB детей до 7 лет обычно не пускают, поэтому на детские показы билеты лучше брать заранее.',
+          'Театр стоит в центре, прямо на бульваре Штефан чел Маре — после шоу можно дойти пешком до La Plăcinte на Дософтей, 100 с детской игровой зоной или прогуляться по Общественному саду «Штефан чел Маре». До 17 января на Площади Великого национального собрания ещё работает Рождественская ярмарка.',
+        ],
+      },
+      ro: {
+        title: '„Alice in Amazing World” la Operă pe 3 ianuarie: spectacol de teatru și circ pentru familie',
+        seoTitle: 'Alice in Amazing World la Chișinău',
+        excerpt:
+          'Unde mergi cu copiii în vacanța de iarnă: spectacolul după „Alice”, pe scena Operei Naționale, 3 ianuarie, ora 17:00.',
+        body: [
+          'Pe 3 ianuarie 2027, de la ora 17:00, pe scena Teatrului Național de Operă și Balet „Maria Bieșu” (bd. Ștefan cel Mare 152) se joacă „Alice in Amazing World” — un spectacol de teatru și circ după „Alice în Țara Minunilor”. Pentru vacanța de iarnă e o dată bună: primele zile din ianuarie sunt de obicei goale pe afișul Chișinăului.',
+          'Spectacolul este semnat de Dumitru Tanmoșan; premiera a avut loc la Geneva, apoi a fost prezentat în Moldova, Germania, Elveția și Austria. Formatul nu este de piesă clasică, ci un amestec de teatru și circ: personaje îndrăgite din povești, transformări neașteptate, costume, coregrafie originală și numere acrobatice. Tocmai acrobația ține atenția copiilor cărora le vine greu să stea la o montare dramatică obișnuită.',
+          'Biletele costă între 250 și 500 de lei și se vând pe iTicket. Spectacolul e anunțat ca fiind pentru toată familia, fără limită de vârstă, dar merită reținută regula generală a teatrului: la spectacolele de seară ale TNOB copiii sub 7 ani de obicei nu au acces, așa că la reprezentațiile pentru copii biletele se iau din timp.',
+          'Teatrul se află în centru, chiar pe bulevardul Ștefan cel Mare — după spectacol poți merge pe jos la La Plăcinte de pe Dosoftei 100, cu zonă de joacă pentru copii, sau te poți plimba prin Grădina Publică „Ștefan cel Mare”. Până pe 17 ianuarie, în Piața Marii Adunări Naționale încă funcționează Târgul de Crăciun.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-58',
+    slug: 'skryptonite-chisinau-2027',
+    title: 'Skryptonite у Кишиневі 23 січня: концерт на Chișinău Arena',
+    seoTitle: 'Skryptonite у Кишиневі',
+    excerpt:
+      'Дата, час, ціни й вікові обмеження концерту Skryptonite на Chișinău Arena в січні 2027 року.',
+    body: [
+      '23 січня 2027 року о 19:00 на Chișinău Arena (Каля Орхеюлуй, 130, Стеучень) відбудеться сольний концерт Skryptonite. Двері відчиняють за дві години до початку, о 17:00 — це багато, але для великої арени з перевіркою на вході нормально.',
+      'Skryptonite — казахстанський репер і продюсер, один із найвпливовіших авторів російськомовного хіп-хопу останнього десятиліття; його впізнають і за власними альбомами, і за продюсерською роботою для інших виконавців. Для Кишинева це рідкісний формат: концерт такого масштабу в місті проходить переважно на Arena, бо інші майданчики просто менші.',
+      'Квитки коштують від 800 лей; верхня межа сягає 36 000 лей за преміальні пакети. Є вікові обмеження, і вони суворіші, ніж на більшості концертів: дітей до 7 років на захід не допускають зовсім, а діти 8–14 років проходять лише з квитком на трибуни та в супроводі дорослого, у якого квиток на те саме місце. Якщо берете квиток у фан-зону, дитину з собою взяти не вийде.',
+      'Arena розташована за межами центру, у Стеучень, тож варто закласти час на дорогу в обидва боки й подумати, як повертатися після 22:00. Того ж місяця на тій самій сцені — LEGENDARY ROCK VOICES 15 січня, а 29 січня в Національному палаці виступає грузинський балет «Сухішвілі».',
+    ],
+    category: 'activities',
+    placeSlugs: ['torro-burgers-puskin', 'andys-pizza-moscova', 'oliva-moscova'],
+    eventSlug: 'skryptonite-chisinau-2027',
+    keywords: [
+      'Skryptonite Кишинів',
+      'Скриптонит Кишинів концерт',
+      'Skryptonite квитки Arena',
+      'концерт Chișinău Arena січень 2027',
+    ],
+    publishedAt: '2026-12-15',
+    i18n: {
+      ru: {
+        title: 'Skryptonite в Кишинёве 23 января: концерт на Chișinău Arena',
+        seoTitle: 'Skryptonite в Кишинёве',
+        excerpt:
+          'Дата, время, цены и возрастные ограничения концерта Skryptonite на Chișinău Arena в январе 2027 года.',
+        body: [
+          '23 января 2027 года в 19:00 на Chișinău Arena (Каля Орхеюлуй, 130, Стэучень) пройдёт сольный концерт Skryptonite. Двери открывают за два часа до начала, в 17:00 — это много, но для большой арены с проверкой на входе нормально.',
+          'Skryptonite — казахстанский рэпер и продюсер, один из самых влиятельных авторов русскоязычного хип-хопа последнего десятилетия; его узнают и по собственным альбомам, и по продюсерской работе для других исполнителей. Для Кишинёва это редкий формат: концерт такого масштаба в городе проходит преимущественно на Arena, потому что другие площадки просто меньше.',
+          'Билеты стоят от 800 леев; верхняя граница доходит до 36 000 леев за премиальные пакеты. Есть возрастные ограничения, и они строже, чем на большинстве концертов: детей до 7 лет на мероприятие не допускают вовсе, а дети 8–14 лет проходят только с билетом на трибуны и в сопровождении взрослого, у которого билет на то же место. Если берёте билет в фан-зону, взять ребёнка с собой не получится.',
+          'Arena расположена за пределами центра, в Стэучень, поэтому стоит заложить время на дорогу в обе стороны и подумать, как возвращаться после 22:00. В том же месяце на той же сцене — LEGENDARY ROCK VOICES 15 января, а 29 января в Национальном дворце выступает грузинский балет «Сухишвили».',
+        ],
+      },
+      ro: {
+        title: 'Skryptonite la Chișinău pe 23 ianuarie: concert la Chișinău Arena',
+        seoTitle: 'Skryptonite la Chișinău',
+        excerpt:
+          'Data, ora, prețurile și restricțiile de vârstă pentru concertul Skryptonite de la Chișinău Arena, ianuarie 2027.',
+        body: [
+          'Pe 23 ianuarie 2027, de la ora 19:00, la Chișinău Arena (Calea Orheiului 130, Stăuceni) are loc concertul solo Skryptonite. Ușile se deschid cu două ore înainte, la 17:00 — pare mult, dar pentru o arenă mare, cu control la intrare, este normal.',
+          'Skryptonite este un rapper și producător din Kazahstan, unul dintre cei mai influenți autori ai hip-hopului de limbă rusă din ultimul deceniu; e cunoscut atât pentru albumele proprii, cât și pentru munca de producție pentru alți artiști. Pentru Chișinău e un format rar: concertele de această anvergură au loc aproape exclusiv la Arena, fiindcă celelalte săli sunt pur și simplu mai mici.',
+          'Biletele pornesc de la 800 de lei, iar limita de sus ajunge la 36 000 de lei pentru pachetele premium. Există restricții de vârstă, mai stricte decât la majoritatea concertelor: copiii sub 7 ani nu au deloc acces, iar cei de 8–14 ani intră doar cu bilet la tribună și însoțiți de un adult care are bilet la același sector. Dacă iei bilet în fan-zonă, nu poți veni cu copilul.',
+          'Arena se află în afara centrului, în Stăuceni, așa că merită să calculezi timpul de drum în ambele sensuri și să te gândești din timp cum te întorci după ora 22:00. În aceeași lună, pe aceeași scenă — LEGENDARY ROCK VOICES pe 15 ianuarie, iar pe 29 ianuarie, la Palatul Național, vine baletul georgian „Sukhishvili”.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-59',
+    slug: 'sukhishvili-chisinau-2027',
+    title: 'Балет «Сухішвілі» у Кишиневі 29 січня: грузинський танець у Національному палаці',
+    seoTitle: 'Балет «Сухішвілі» у Кишиневі',
+    excerpt:
+      'Легендарний Національний балет Грузії приїздить до Кишинева: дата, час, тривалість і ціни на квитки.',
+    body: [
+      '29 січня 2027 року о 19:30 у Національному палаці ім. Ніколае Сулака (вул. Пушкіна, 21) виступає Національний балет Грузії «Сухішвілі». Вистава триває близько 90 хвилин: дві дії по 45 хвилин з пʼятнадцятихвилинним антрактом.',
+      'Колектив заснували 1945 року Іліко та Ніно Сухішвілі, і сьогодні ним керує вже третє покоління родини — тобто за ансамблем стоїть понад 80 років безперервної традиції. Програма побудована на контрасті: чоловічі танці з акробатикою й роботою з шаблями проти пластичних жіночих номерів, де танцівниці ніби ковзають сценою. Костюми — традиційні, з шовковою вишивкою, а акомпанує живий оркестр, у якому є рідкісні народні інструменти.',
+      'Квитки коштують від 400 до 1500 лей і продаються на iTicket. Для вистави, де багато залежить від деталей — роботи ніг, синхронності лінії, — місця ближче до сцени справді дають більше, ніж на звичайному концерті, тож різниця в ціні тут виправдана.',
+      'Національний палац стоїть на Пушкіна, у центрі: повечеряти перед виставою можна за кілька хвилин пішки — Torro Burgers і Wine Gogh на тій же вулиці, а Coffee Monkey підходить для кави до початку. Того ж місяця в місті — LEGENDARY ROCK VOICES 15 січня та Skryptonite 23 січня на Chișinău Arena.',
+    ],
+    category: 'activities',
+    placeSlugs: ['torro-burgers-puskin', 'wine-gogh-puskin', 'coffee-monkey-pushkin'],
+    eventSlug: 'sukhishvili-chisinau-2027',
+    keywords: [
+      'Сухішвілі Кишинів',
+      'Sukhishvili Chisinau квитки',
+      'грузинський балет Кишинів',
+      'Національний палац Кишинів вистава',
+    ],
+    publishedAt: '2026-12-15',
+    i18n: {
+      ru: {
+        title: 'Балет «Сухишвили» в Кишинёве 29 января: грузинский танец в Национальном дворце',
+        seoTitle: 'Балет «Сухишвили» в Кишинёве',
+        excerpt:
+          'Легендарный Национальный балет Грузии приезжает в Кишинёв: дата, время, продолжительность и цены на билеты.',
+        body: [
+          '29 января 2027 года в 19:30 в Национальном дворце им. Николае Сулака (ул. Пушкина, 21) выступает Национальный балет Грузии «Сухишвили». Спектакль длится около 90 минут: два действия по 45 минут с пятнадцатиминутным антрактом.',
+          'Коллектив основали в 1945 году Илико и Нино Сухишвили, и сегодня им руководит уже третье поколение семьи — то есть за ансамблем стоит более 80 лет непрерывной традиции. Программа построена на контрасте: мужские танцы с акробатикой и работой с саблями против пластичных женских номеров, где танцовщицы словно скользят по сцене. Костюмы — традиционные, с шёлковой вышивкой, а аккомпанирует живой оркестр, в котором есть редкие народные инструменты.',
+          'Билеты стоят от 400 до 1500 леев и продаются на iTicket. Для спектакля, где многое зависит от деталей — работы ног, синхронности линии, — места ближе к сцене действительно дают больше, чем на обычном концерте, так что разница в цене здесь оправдана.',
+          'Национальный дворец стоит на Пушкина, в центре: поужинать перед спектаклем можно в нескольких минутах пешком — Torro Burgers и Wine Gogh на той же улице, а Coffee Monkey подходит для кофе до начала. В том же месяце в городе — LEGENDARY ROCK VOICES 15 января и Skryptonite 23 января на Chișinău Arena.',
+        ],
+      },
+      ro: {
+        title: 'Baletul „Sukhishvili” la Chișinău pe 29 ianuarie: dans georgian la Palatul Național',
+        seoTitle: 'Baletul „Sukhishvili” la Chișinău',
+        excerpt:
+          'Legendarul Balet Național al Georgiei vine la Chișinău: data, ora, durata și prețurile biletelor.',
+        body: [
+          'Pe 29 ianuarie 2027, de la ora 19:30, la Palatul Național „Nicolae Sulac” (str. Pușkin 21) evoluează Baletul Național al Georgiei „Sukhishvili”. Spectacolul durează circa 90 de minute: două părți a câte 45 de minute, cu o pauză de cincisprezece minute.',
+          'Ansamblul a fost fondat în 1945 de Iliko și Nino Sukhishvili, iar astăzi este condus de a treia generație a familiei — în spatele lui stau, așadar, peste 80 de ani de tradiție neîntreruptă. Programul e construit pe contrast: dansuri bărbătești cu acrobație și scene cu săbii, față în față cu numere feminine pline de grație, în care dansatoarele par să alunece pe scenă. Costumele sunt tradiționale, cu broderie de mătase, iar acompaniamentul este live, cu o orchestră care folosește instrumente populare rare.',
+          'Biletele costă între 400 și 1500 de lei și se vând pe iTicket. Pentru un spectacol în care contează detaliile — lucrul picioarelor, sincronizarea liniei — locurile mai aproape de scenă chiar aduc mai mult decât la un concert obișnuit, așa că diferența de preț se justifică.',
+          'Palatul Național se află pe Pușkin, în centru: poți cina la câteva minute de mers — Torro Burgers și Wine Gogh sunt pe aceeași stradă, iar Coffee Monkey e bun pentru o cafea înainte de început. În aceeași lună, în oraș — LEGENDARY ROCK VOICES pe 15 ianuarie și Skryptonite pe 23 ianuarie la Chișinău Arena.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-60',
+    slug: 'ianuarie-chisinau-2027',
+    title: 'Куди піти в Кишиневі в січні 2027: канікули, концерти й виставки',
+    seoTitle: 'Кишинів у січні 2027',
+    excerpt:
+      'Що відбувається в місті в перший місяць року: від дитячих шоу на канікулах до великих концертів на Arena.',
+    body: [
+      'Січень у Кишиневі ділиться надвоє. Перші два тижні — це ще продовження свят: Різдвяний ярмарок на площі Великих національних зборів працює до 17 січня, а в ніч із 13 на 14 січня місто святкує Старий Новий рік, тож святкова атмосфера тримається довше, ніж у більшості європейських столиць.',
+      'Для родин із дітьми головна дата канікул — 3 січня: о 17:00 у Національному театрі опери та балету показують театрально-циркове шоу «Alice in Amazing World» (квитки 250–500 лей). У самому театрі в січні заявлена також гала-вистава «Gala de Revelion pe stil vechi» 13 січня — дати публікує календар на tnob.md.',
+      'Друга половина місяця — за великими концертами на Chișinău Arena. 15 січня там грає LEGENDARY ROCK VOICES: рок-хіти в симфонічній версії, квитки від 350 лей. 23 січня — сольний концерт Skryptonite (від 800 лей, з суворими віковими обмеженнями: до 7 років вхід закритий). А 29 січня в Національному палаці ім. Ніколае Сулака виступає грузинський Національний балет «Сухішвілі» — 90 хвилин народного танцю з живим оркестром, квитки 400–1500 лей.',
+      'Якщо надворі холодно, у січні працюють дві тривалі виставки в Національному музеї історії: «MONEDA» — про історію грошей, відкрита до 28 лютого, і виставка памʼяток культури Кукутень–Трипілля, яка триватиме аж до вересня 2027 року. Обидві — спокійний варіант на пів дня, коли гуляти містом не хочеться.',
+    ],
+    category: 'activities',
+    placeSlugs: ['muzeul-national-de-istorie-chisinau', 'teatrul-opera-balet', 'gradina-publica-stefan-cel-mare'],
+    keywords: [
+      'куди піти в Кишиневі в січні',
+      'Кишинів січень 2027 події',
+      'афіша Кишинів січень',
+      'Старий Новий рік Кишинів',
+      'канікули з дітьми Кишинів',
+    ],
+    publishedAt: '2026-12-15',
+    i18n: {
+      ru: {
+        title: 'Куда пойти в Кишинёве в январе 2027: каникулы, концерты и выставки',
+        seoTitle: 'Кишинёв в январе 2027',
+        excerpt:
+          'Что происходит в городе в первый месяц года: от детских шоу на каникулах до больших концертов на Arena.',
+        body: [
+          'Январь в Кишинёве делится надвое. Первые две недели — это ещё продолжение праздников: Рождественская ярмарка на Площади Великого национального собрания работает до 17 января, а в ночь с 13 на 14 января город отмечает Старый Новый год, так что праздничная атмосфера держится дольше, чем в большинстве европейских столиц.',
+          'Для семей с детьми главная дата каникул — 3 января: в 17:00 в Национальном театре оперы и балета показывают театрально-цирковое шоу «Alice in Amazing World» (билеты 250–500 леев). В самом театре в январе заявлен также гала-спектакль «Gala de Revelion pe stil vechi» 13 января — даты публикует календарь на tnob.md.',
+          'Вторая половина месяца — за большими концертами на Chișinău Arena. 15 января там играет LEGENDARY ROCK VOICES: рок-хиты в симфонической версии, билеты от 350 леев. 23 января — сольный концерт Skryptonite (от 800 леев, со строгими возрастными ограничениями: до 7 лет вход закрыт). А 29 января в Национальном дворце им. Николае Сулака выступает грузинский Национальный балет «Сухишвили» — 90 минут народного танца с живым оркестром, билеты 400–1500 леев.',
+          'Если на улице холодно, в январе работают две длительные выставки в Национальном музее истории: «MONEDA» — об истории денег, открыта до 28 февраля, и выставка памятников культуры Кукутень–Триполье, которая продлится до сентября 2027 года. Обе — спокойный вариант на полдня, когда гулять по городу не хочется.',
+        ],
+      },
+      ro: {
+        title: 'Unde mergi la Chișinău în ianuarie 2027: vacanță, concerte și expoziții',
+        seoTitle: 'Chișinăul în ianuarie 2027',
+        excerpt:
+          'Ce se întâmplă în oraș în prima lună a anului: de la spectacole pentru copii în vacanță până la concerte mari la Arena.',
+        body: [
+          'Ianuarie la Chișinău se împarte în două. Primele două săptămâni sunt încă o prelungire a sărbătorilor: Târgul de Crăciun din Piața Marii Adunări Naționale funcționează până pe 17 ianuarie, iar în noaptea de 13 spre 14 ianuarie orașul sărbătorește Anul Nou pe stil vechi, așa că atmosfera de sărbătoare ține mai mult decât în majoritatea capitalelor europene.',
+          'Pentru familiile cu copii, data importantă a vacanței este 3 ianuarie: de la ora 17:00, la Teatrul Național de Operă și Balet se joacă spectacolul de teatru și circ „Alice in Amazing World” (bilete 250–500 lei). Tot la teatru, în ianuarie este anunțată și „Gala de Revelion pe stil vechi” din 13 ianuarie — datele sunt publicate în calendarul de pe tnob.md.',
+          'A doua jumătate a lunii aparține concertelor mari de la Chișinău Arena. Pe 15 ianuarie cântă LEGENDARY ROCK VOICES: hituri rock în versiune simfonică, bilete de la 350 de lei. Pe 23 ianuarie — concertul solo Skryptonite (de la 800 de lei, cu restricții de vârstă stricte: sub 7 ani accesul este interzis). Iar pe 29 ianuarie, la Palatul Național „Nicolae Sulac”, evoluează Baletul Național al Georgiei „Sukhishvili” — 90 de minute de dans popular cu orchestră live, bilete 400–1500 lei.',
+          'Dacă afară e frig, în ianuarie sunt deschise două expoziții de durată la Muzeul Național de Istorie: „MONEDA”, despre istoria banilor, deschisă până pe 28 februarie, și expoziția de vestigii ale culturii Cucuteni–Tripolie, care ține până în septembrie 2027. Ambele sunt o variantă liniștită pentru o jumătate de zi, când nu ai chef să te plimbi prin oraș.',
         ],
       },
     },
