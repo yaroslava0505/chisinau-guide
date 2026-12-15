@@ -119,6 +119,11 @@ export function getOpenState(raw: string | undefined, now: Date = new Date()): O
   return minutes >= openMinutes && minutes < closeMinutes ? 'open' : 'closed';
 }
 
+/** True for hours written as round-the-clock (`Цілодобово 24/7`). */
+export function isAlwaysOpen(raw: string | undefined): boolean {
+  return Boolean(raw && ALWAYS_OPEN.test(raw));
+}
+
 export function isOpenNow(raw: string | undefined, now?: Date): boolean {
   return getOpenState(raw, now) === 'open';
 }

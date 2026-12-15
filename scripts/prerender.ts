@@ -122,6 +122,7 @@ function placeItem(place: Place, locale: Locale): string {
     districtLabel(t, place.district),
     place.address,
     place.opening_hours ? formatOpeningHours(place.opening_hours, t.common) : null,
+    place.all_night_service ? `${place.all_night_service} 24/7` : null,
   ].filter((value): value is string => Boolean(value));
 
   return `<li>
@@ -249,7 +250,11 @@ function placeDetail(place: Place, locale: Locale): string {
   rows.push([t.filters.district, districtLabel(t, place.district)]);
   if (place.address) rows.push([t.admin.fields.address, place.address]);
   if (place.opening_hours) {
-    rows.push([t.admin.fields.openingHours, formatOpeningHours(place.opening_hours, t.common)]);
+    const hours = formatOpeningHours(place.opening_hours, t.common);
+    rows.push([
+      t.admin.fields.openingHours,
+      place.all_night_service ? `${hours} · ${place.all_night_service} 24/7` : hours,
+    ]);
   }
   const priceRange = formatPriceRange(place, t);
   if (priceRange) rows.push([t.detail.priceRange, priceRange]);

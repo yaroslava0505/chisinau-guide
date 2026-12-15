@@ -7,6 +7,7 @@ import {
   DollarSign,
   Footprints,
   MapPin,
+  Moon,
   RotateCcw,
   SlidersHorizontal,
   Ticket,
@@ -87,6 +88,13 @@ const FilterControls: React.FC<ControlsProps> = ({ activeCategory, filters, onUp
         tone="positive"
       >
         {chip.openNow}
+      </ToggleChip>
+      <ToggleChip
+        active={filters.aroundTheClock}
+        onClick={() => onUpdateFilter('aroundTheClock', !filters.aroundTheClock)}
+        icon={Moon}
+      >
+        {chip.aroundTheClock}
       </ToggleChip>
       <ToggleChip
         active={filters.hasWifi}

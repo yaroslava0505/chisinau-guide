@@ -207,6 +207,12 @@ export interface Place {
   good_for_date?: boolean;
   big_table?: boolean;
 
+  /**
+   * A service the venue itself says keeps running around the clock while its
+   * hall follows `opening_hours` — written the way the venue names it, e.g.
+   * `McDrive`. Shown as "<name> 24/7", so it needs no translation.
+   */
+  all_night_service?: string;
   /** Kitchen / cuisine key for the `food` category, e.g. 'pizza' | 'sushi'. */
   cuisine?: string;
   /** Activity type key for the `activities` category, e.g. 'museum' | 'cinema'. */
@@ -386,6 +392,8 @@ export interface FilterState {
   wheelchair: boolean;
   freeOnly: boolean;
   openNowOnly: boolean;
+  /** Places you can use at any hour: open 24/7, or with an all-night service. */
+  aroundTheClock: boolean;
 
   /** Structural filters, driven by OpenStreetMap classification. */
   workVenue: 'all' | 'coworking' | 'cafe';

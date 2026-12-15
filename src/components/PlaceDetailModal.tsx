@@ -413,6 +413,11 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
                     · {openStateLabel}
                   </span>
                 )}
+                {place.all_night_service && (
+                  <span className="block font-semibold text-emerald-700">
+                    {place.all_night_service} 24/7
+                  </span>
+                )}
               </span>
             </p>
 

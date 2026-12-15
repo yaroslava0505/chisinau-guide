@@ -173,6 +173,7 @@ export const ro: Dictionary = {
       kids: 'Cu copiii',
       forDate: 'Pentru o întâlnire',
       openNow: 'Deschis acum',
+      aroundTheClock: 'Non-stop',
     },
   },
 

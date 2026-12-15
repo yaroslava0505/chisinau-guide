@@ -172,6 +172,7 @@ export const uk = {
       kids: 'З дітьми',
       forDate: 'Для побачення',
       openNow: 'Відчинено зараз',
+      aroundTheClock: 'Цілодобово',
     },
   },
 

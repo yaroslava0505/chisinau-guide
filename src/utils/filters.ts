@@ -1,5 +1,5 @@
 import type { CategoryId, FilterState, Place } from '../types';
-import { isOpenNow } from './openingHours';
+import { isAlwaysOpen, isOpenNow } from './openingHours';
 import { isConfirmed } from './placeMetrics';
 import { analyzeQuery, matchesQuery, scorePlace } from './search';
 
@@ -13,6 +13,7 @@ export const INITIAL_FILTERS: FilterState = {
   hasTerrace: false,
   wheelchair: false,
   openNowOnly: false,
+  aroundTheClock: false,
   workVenue: 'all',
 
   quietType: 'all',
@@ -38,6 +39,20 @@ function matchesCafeType(place: Place, type: FilterState['cafeType']): boolean {
     case 'bistro': return place.venue_type === 'bistro';
     default: return true;
   }
+}
+
+/** Usable at any hour: the place never closes, or runs an all-night service. */
+export function servesAroundTheClock(place: Place): boolean {
+  return isAlwaysOpen(place.opening_hours) || Boolean(place.all_night_service);
+}
+
+/**
+ * Whether a visitor can be served right now. A restaurant whose hall has
+ * closed but whose drive-through works all night still counts — someone
+ * filtering by "open now" at 3 a.m. is looking for exactly that.
+ */
+export function servesNow(place: Place, now?: Date): boolean {
+  return isOpenNow(place.opening_hours, now) || Boolean(place.all_night_service);
 }
 
 export interface FilterContext {
@@ -68,7 +83,8 @@ export function placeMatchesFilters(
 
   if (filters.district !== 'all' && place.district !== filters.district) return false;
   if (filters.priceLevel !== 'all' && place.price_level !== filters.priceLevel) return false;
-  if (filters.openNowOnly && !isOpenNow(place.opening_hours, context.now)) return false;
+  if (filters.openNowOnly && !servesNow(place, context.now)) return false;
+  if (filters.aroundTheClock && !servesAroundTheClock(place)) return false;
 
   if (filters.hasWifi && !(place.wifi && isConfirmed(place, 'wifi'))) return false;
   if (filters.hasTerrace && !(place.terrace && isConfirmed(place, 'terrace'))) return false;

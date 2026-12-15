@@ -102,21 +102,28 @@ export const PlaceCard: React.FC<PlaceCardProps> = ({
               </span>
             ))}
 
-            <span
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
-                openState === 'open'
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+            {/* Hall closed but the all-night service runs: say what works, not "closed". */}
+            {openState === 'closed' && place.all_night_service ? (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                {place.all_night_service} 24/7
+              </span>
+            ) : (
+              <span
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
+                  openState === 'open'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : openState === 'closed'
+                      ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                      : 'bg-zinc-100 text-zinc-500 border border-zinc-200'
+                }`}
+              >
+                {openState === 'open'
+                  ? (openUntil ? t.common.openUntil(openUntil) : t.common.openNow)
                   : openState === 'closed'
-                    ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                    : 'bg-zinc-100 text-zinc-500 border border-zinc-200'
-              }`}
-            >
-              {openState === 'open'
-                ? (openUntil ? t.common.openUntil(openUntil) : t.common.openNow)
-                : openState === 'closed'
-                  ? t.common.closedNow
-                  : t.common.hoursUnknown}
-            </span>
+                    ? t.common.closedNow
+                    : t.common.hoursUnknown}
+              </span>
+            )}
           </div>
         </div>
       </a>

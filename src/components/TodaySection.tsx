@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, Calendar, Clock, Coffee, Flame } from 'lucide-react';
 import type { CityEvent, Place } from '../types';
 import { PlaceCard } from './PlaceCard';
-import { isOpenNow } from '../utils/openingHours';
+import { servesNow } from '../utils/filters';
 import { matchesWhen, occurrenceLabel, sortEvents } from '../utils/events';
 import { useT } from '../i18n';
 
@@ -46,7 +46,7 @@ export const TodaySection: React.FC<TodaySectionProps> = ({
 
   // Counts are computed from the catalogue, never hard-coded.
   const openNowAll = useMemo(
-    () => places.filter((place) => isOpenNow(place.opening_hours)),
+    () => places.filter((place) => servesNow(place)),
     [places],
   );
   const openNow = useMemo(() => openNowAll.slice(0, 3), [openNowAll]);

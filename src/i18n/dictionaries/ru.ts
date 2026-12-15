@@ -167,6 +167,7 @@ export const ru: Dictionary = {
       kids: 'С детьми',
       forDate: 'Для свидания',
       openNow: 'Открыто сейчас',
+      aroundTheClock: 'Круглосуточно',
     },
   },
 
