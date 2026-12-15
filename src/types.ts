@@ -345,9 +345,16 @@ export interface Article {
   seoTitle?: string;
   /** Search terms this piece answers, published as Schema.org `keywords`. */
   keywords?: string[];
-  /** A real, licensed cover photo; without it a themed illustration is shown. */
+  /**
+   * A real, licensed cover photo, or a graphic drawn for this site. Without it
+   * a themed illustration is shown.
+   */
   image?: string;
-  /** Required attribution whenever `image` is set. */
+  /**
+   * Required attribution whenever `image` is someone else's photo. A graphic of
+   * our own carries none and keeps the "illustrative" badge — it is not a photo
+   * of the place.
+   */
   imageCredit?: ImageCredit;
   /** ISO date, e.g. `2026-10-20`. */
   publishedAt: string;

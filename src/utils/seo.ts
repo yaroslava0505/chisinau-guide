@@ -291,7 +291,18 @@ export function getArticleImage(article: Article): string {
   return article.image ?? getCategoryIllustration(article.category, article.slug);
 }
 
-export function articleJsonLd(article: Article, canonical: string, locale: Locale = DEFAULT_LOCALE) {
+/**
+ * `places` are the catalogue entries the article lists. They are published as
+ * an ItemList of full entities (address, coordinates, phone, hours) so that a
+ * machine reading the page gets the same facts as the cards a visitor sees —
+ * prose alone leaves a crawler to guess which address belongs to which name.
+ */
+export function articleJsonLd(
+  article: Article,
+  canonical: string,
+  locale: Locale = DEFAULT_LOCALE,
+  places: Place[] = [],
+) {
   const t = getDictionary(locale);
   return {
     '@context': 'https://schema.org',
@@ -306,6 +317,23 @@ export function articleJsonLd(article: Article, canonical: string, locale: Local
     mainEntityOfPage: canonical,
     ...(article.keywords?.length ? { keywords: article.keywords.join(', ') } : {}),
     image: [socialImageUrl(getArticleImage(article))],
+    ...(places.length > 0
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: places.length,
+            itemListElement: places.map((place, index) => {
+              const url = absoluteUrl(
+                withLocale(`/${place.category.replace('_', '-')}/${place.slug}`, locale),
+              );
+              // Same entity the place's own page publishes, minus the context
+              // that only belongs at the top level of a JSON-LD document.
+              const { '@context': _context, ...entity } = placeJsonLd(place, url, locale);
+              return { '@type': 'ListItem', position: index + 1, item: entity };
+            }),
+          },
+        }
+      : {}),
   };
 }
 

@@ -319,7 +319,14 @@ function Guide() {
         path,
         locale,
         image: getArticleImage(selectedArticle),
-        jsonLd: articleJsonLd(selectedArticle, canonical, locale),
+        jsonLd: articleJsonLd(
+          selectedArticle,
+          canonical,
+          locale,
+          selectedArticle.placeSlugs
+            .map((slug) => places.find((place) => place.slug === slug))
+            .filter((place): place is Place => Boolean(place)),
+        ),
         breadcrumbLeaf: selectedArticle.title,
       });
       return;

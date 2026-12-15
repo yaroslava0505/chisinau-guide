@@ -475,7 +475,14 @@ function pagesForLocale(locale: Locale): PageContent[] {
       heading: article.title,
       subtitle: article.excerpt,
       body: articleDetail(article, locale),
-      jsonLd: articleJsonLd(article, absoluteUrl(withLocale(path, locale)), locale),
+      jsonLd: articleJsonLd(
+        article,
+        absoluteUrl(withLocale(path, locale)),
+        locale,
+        article.placeSlugs
+          .map((slug) => places.find((place) => place.slug === slug))
+          .filter((place): place is Place => Boolean(place)),
+      ),
       image: getArticleImage(article),
     });
   });
