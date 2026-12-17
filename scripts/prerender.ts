@@ -44,7 +44,7 @@ import {
 } from '../src/utils/seo';
 import { formatOpeningHours } from '../src/utils/openingHours';
 import { formatPriceRange } from '../src/utils/priceRange';
-import { isPastEvent, occurrenceLabel } from '../src/utils/events';
+import { isPastEvent, occurrenceLabel, upcomingEvents } from '../src/utils/events';
 import { getEventImage, getPlaceImage } from '../src/utils/illustrations';
 import { dateActivities, dateEvents, dateFood, dateWalks } from '../src/utils/datePlan';
 import { relatedArticles as pickRelatedArticles, relatedEvents as pickRelatedEvents } from '../src/utils/related';
@@ -362,7 +362,7 @@ function pagesForLocale(locale: Locale): PageContent[] {
 
   const eventsCopy = categoryCopy(t, 'events')!;
   // Only events still ahead belong in the listing a crawler sees.
-  const upcoming = events.filter((event) => !isPastEvent(event));
+  const upcoming = upcomingEvents(events);
   pages.push({
     path: '/events',
     title: eventsCopy.seoTitle,

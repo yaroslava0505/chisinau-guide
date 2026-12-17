@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, Calendar, Clock, ImageOff, MapPin, Ticket } from 'lucide-react';
 import type { CityEvent, EventType, EventWhen } from '../types';
-import { isPastEvent, matchesWhen, occurrenceLabel, sortEvents, whenOptions } from '../utils/events';
+import { isPastEvent, matchesWhen, occurrenceLabel, sortEvents, upcomingEvents, whenOptions } from '../utils/events';
 import { useT } from '../i18n';
 import type { Dictionary } from '../i18n/dictionaries/uk';
 import { eventTypeOptions } from '../i18n/labels';
@@ -147,9 +147,7 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
   const [type, setType] = useState<EventType | 'all'>('all');
 
   const visible = useMemo(() => {
-    // A finished event is never shown: the data is cleaned up weekly, but
-    // events end every day, so the listing cannot depend on that having run.
-    const sorted = sortEvents(events.filter((event) => !isPastEvent(event)));
+    const sorted = sortEvents(upcomingEvents(events));
     if (variant === 'home') return sorted.slice(0, limit);
 
     return sorted.filter(

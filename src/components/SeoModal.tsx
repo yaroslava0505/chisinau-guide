@@ -4,11 +4,11 @@ import type { Place } from '../types';
 import { collectSitemapPaths, generateRobotsTxt, generateSitemapXml } from '../utils/seo';
 import { INITIAL_ARTICLES } from '../data/articles';
 import { INITIAL_EVENTS } from '../data/chisinauPlaces';
-import { isPastEvent } from '../utils/events';
+import { upcomingEvents } from '../utils/events';
 import { useT } from '../i18n';
 import { Sheet } from './ui/Sheet';
 
-const UPCOMING_EVENTS = INITIAL_EVENTS.filter((event) => !isPastEvent(event));
+const UPCOMING_EVENTS = upcomingEvents(INITIAL_EVENTS);
 
 interface SeoModalProps {
   places: Place[];

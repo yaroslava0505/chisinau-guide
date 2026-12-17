@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { INITIAL_EVENTS, INITIAL_PLACES } from '../src/data/chisinauPlaces';
 import { INITIAL_ARTICLES } from '../src/data/articles';
 import { generateRobotsTxt, generateSitemapXml } from '../src/utils/seo';
-import { isPastEvent } from '../src/utils/events';
+import { upcomingEvents } from '../src/utils/events';
 import { SITE_ORIGIN } from '../src/router';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -20,17 +20,17 @@ mkdirSync(publicDir, { recursive: true });
 
 // A past event's own page goes noindex (see prerender.ts), so it is left out
 // here too — the same reasoning as /favorites and /admin above.
-const upcomingEvents = INITIAL_EVENTS.filter((event) => !isPastEvent(event));
+const forSitemap = upcomingEvents(INITIAL_EVENTS);
 
 writeFileSync(
   resolve(publicDir, 'sitemap.xml'),
-  generateSitemapXml(INITIAL_PLACES, INITIAL_ARTICLES, upcomingEvents),
+  generateSitemapXml(INITIAL_PLACES, INITIAL_ARTICLES, forSitemap),
   'utf8',
 );
 writeFileSync(resolve(publicDir, 'robots.txt'), generateRobotsTxt(), 'utf8');
 
 console.log(
-  `SEO files written for ${INITIAL_PLACES.length} places + ${INITIAL_ARTICLES.length} articles + ${upcomingEvents.length} events → public/ (origin: ${SITE_ORIGIN})`,
+  `SEO files written for ${INITIAL_PLACES.length} places + ${INITIAL_ARTICLES.length} articles + ${forSitemap.length} events → public/ (origin: ${SITE_ORIGIN})`,
 );
 
 if (SITE_ORIGIN.includes('chisinau.guide')) {

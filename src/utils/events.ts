@@ -105,6 +105,19 @@ export function isPastEvent(event: CityEvent, now: Date = new Date()): boolean {
   return occurrenceEnd(event, occurrence) < startOfDay(now);
 }
 
+/**
+ * The events any listing may show: everything that has not finished yet.
+ *
+ * A finished event keeps its page — old links and the articles written about
+ * it must not break — but it leaves the afisha, the sitemap and every teaser
+ * the moment it is over. Every listing goes through this one function so that
+ * "removed from the afisha" cannot drift apart between the app, the
+ * prerendered HTML and the sitemap.
+ */
+export function upcomingEvents(events: CityEvent[], now: Date = new Date()): CityEvent[] {
+  return events.filter((event) => !isPastEvent(event, now));
+}
+
 export const WHEN_VALUES: EventWhen[] = ['all', 'today', 'tomorrow', 'weekend', 'week'];
 
 export const whenOptions = (t: Dictionary): { value: EventWhen; label: string }[] =>

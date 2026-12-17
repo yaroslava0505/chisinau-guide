@@ -1,4 +1,4 @@
-import { isPastEvent, matchesWhen, nextOccurrence, weekendRange, occurrenceLabel } from '../src/utils/events';
+import { isPastEvent, matchesWhen, nextOccurrence, upcomingEvents, weekendRange, occurrenceLabel } from '../src/utils/events';
 import { INITIAL_EVENTS } from '../src/data/chisinauPlaces';
 import { uk } from '../src/i18n/dictionaries/uk';
 import type { CityEvent } from '../src/types';
@@ -35,13 +35,28 @@ t('label for tomorrow', occurrenceLabel(ev({date_iso:'2026-09-10'}), uk, now), '
 t('label for later date', occurrenceLabel(ev({date_iso:'2026-09-26'}), uk, now), '26 вересня');
 t('label for weekly', occurrenceLabel(ev({date_iso:'2026-09-05', recurring_weekly:true}), uk, now), 'Щосуботи · найближче 12 вересня');
 
-// A finished event must never reach the listing. The catalogue is tidied
-// weekly, but events end every day — so this is what keeps the afisha honest
-// between cleanups.
+// A finished event leaves every listing the day it ends, but keeps its page:
+// articles written about it, and links already shared, must not break. Both
+// halves are asserted here, against the real catalogue.
+const finished = INITIAL_EVENTS.filter((event) => !event.recurring_weekly && isPastEvent(event));
+const listed = upcomingEvents(INITIAL_EVENTS);
+
 t(
-  'афіша не містить подій, що минули',
-  INITIAL_EVENTS.filter((event) => !event.recurring_weekly && isPastEvent(event)).map((e) => e.slug),
+  'афіша не показує подій, що минули',
+  listed.filter((event) => finished.includes(event)).map((e) => e.slug),
   [],
+);
+t(
+  'афіша показує все, що ще не минуло',
+  listed.length,
+  INITIAL_EVENTS.length - finished.length,
+);
+// The catalogue keeps them, so /events/<slug> still answers and the articles
+// about them keep their link. Prerender marks those pages noindex.
+t(
+  'події, що минули, лишаються в каталозі зі своїми сторінками',
+  finished.every((event) => INITIAL_EVENTS.some((e) => e.slug === event.slug)),
+  true,
 );
 
 console.log(failed === 0 ? '\nAll event-date cases pass.' : `\n${failed} failing case(s).`);
