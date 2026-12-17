@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight, Calendar, ImageOff, Ticket } from 'lucide-react'
 import type { Article, CityEvent, Place } from '../types';
 import { getArticleImage } from '../utils/seo';
 import { categoryName } from '../i18n/labels';
-import { useT } from '../i18n';
+import { useLocale } from '../i18n';
+import { withLocale } from '../router';
 import { PlaceCard } from './PlaceCard';
 import { ArticleCard } from './ArticleCard';
 import { Breadcrumbs } from './ui/Breadcrumbs';
@@ -45,8 +46,26 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
   moreArticles,
   onSelectArticle,
 }) => {
-  const t = useT();
-  const mapPoints = article.mapPoints ?? [];
+  const { locale, t } = useLocale();
+
+  const relatedPlaces = article.placeSlugs
+    .map((slug) => places.find((place) => place.slug === slug))
+    .filter((place): place is Place => Boolean(place));
+
+  const mapPoints = [
+    ...(article.mapPoints ?? []),
+    // A catalogue place already carries its coordinates, so an article that
+    // maps its own places repeats nothing.
+    ...(article.mapFromPlaces
+      ? relatedPlaces.map((place) => ({
+          name: place.name,
+          latitude: place.latitude,
+          longitude: place.longitude,
+          note: place.address,
+          href: withLocale(`/${place.category.replace('_', '-')}/${place.slug}`, locale),
+        }))
+      : []),
+  ];
   // Where the map sits in the text. Clamped, so a bad index never swallows
   // paragraphs or pushes the map past the end of the piece.
   const mapSplit =
@@ -55,10 +74,6 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
       : article.body.length;
   const bodyAboveMap = article.body.slice(0, mapSplit);
   const bodyBelowMap = article.body.slice(mapSplit);
-
-  const relatedPlaces = article.placeSlugs
-    .map((slug) => places.find((place) => place.slug === slug))
-    .filter((place): place is Place => Boolean(place));
 
   const relatedEvent = article.eventSlug
     ? events.find((event) => event.slug === article.eventSlug)

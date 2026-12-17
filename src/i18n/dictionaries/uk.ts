@@ -511,6 +511,7 @@ export const uk = {
     readMore: 'Читати',
     publishedOn: (date: string) => `Опубліковано ${date}`,
     relatedPlacesTitle: 'Місця зі статті',
+    openPlace: 'сторінка закладу',
     mapTitle: 'Точки на карті',
     openInOsm: 'на карті',
     backToArticles: 'До всіх статей',

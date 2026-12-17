@@ -48,7 +48,8 @@ export const ArticleMap: React.FC<ArticleMapProps> = ({ points }) => {
       L.marker([point.latitude, point.longitude], { icon: numberedIcon(index) })
         .addTo(map)
         .bindPopup(
-          `<strong>${point.name}</strong>${point.note ? `<br/>${point.note}` : ''}`,
+          `<strong>${point.name}</strong>${point.note ? `<br/>${point.note}` : ''}` +
+            (point.href ? `<br/><a href="${point.href}">${t.articles.openPlace}</a>` : ''),
         );
     });
 
@@ -82,7 +83,16 @@ export const ArticleMap: React.FC<ArticleMapProps> = ({ points }) => {
               {index + 1}
             </span>
             <span>
-              <strong className="font-semibold text-zinc-900">{point.name}</strong>
+              {point.href ? (
+                <a
+                  href={point.href}
+                  className="font-semibold text-zinc-900 hover:text-sky-700 underline underline-offset-2"
+                >
+                  {point.name}
+                </a>
+              ) : (
+                <strong className="font-semibold text-zinc-900">{point.name}</strong>
+              )}
               {point.note ? ` — ${point.note}` : ''}{' '}
               <a
                 href={osmUrl(point)}

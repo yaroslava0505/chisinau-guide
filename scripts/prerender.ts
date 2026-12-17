@@ -154,32 +154,6 @@ function articleList(articles: Article[], locale: Locale): string {
 /** The detail page's own paragraphs, plus the real places it links out to. */
 function articleDetail(article: Article, locale: Locale): string {
   const t = getDictionary(locale);
-  // The map itself is a client-side Leaflet widget, so what gets prerendered
-  // is the list beneath it: names, notes and links out to OpenStreetMap. That
-  // is the part a crawler can read and a reader without JavaScript can use.
-  const mapPoints = article.mapPoints ?? [];
-  const mapSplit =
-    mapPoints.length > 0
-      ? Math.min(Math.max(article.mapAfterParagraph ?? 2, 1), article.body.length)
-      : article.body.length;
-  const mapBlock = mapPoints.length
-    ? `\n    <section>
-      <h2>${esc(t.articles.mapTitle)}</h2>
-      <ol>
-        ${mapPoints
-          .map(
-            (point) =>
-              `<li><strong>${esc(point.name)}</strong>${point.note ? ` — ${esc(point.note)}` : ''} <a href="https://www.openstreetmap.org/?mlat=${point.latitude}&amp;mlon=${point.longitude}#map=15/${point.latitude}/${point.longitude}" rel="noopener">${esc(t.articles.openInOsm)}</a></li>`,
-          )
-          .join('\n        ')}
-      </ol>
-    </section>`
-    : '';
-  const paragraphs = [
-    ...article.body.slice(0, mapSplit).map((paragraph) => `<p>${esc(paragraph)}</p>`),
-    ...(mapBlock ? [mapBlock] : []),
-    ...article.body.slice(mapSplit).map((paragraph) => `<p>${esc(paragraph)}</p>`),
-  ].join('\n    ');
 
   const sourceEvent = article.eventSlug
     ? INITIAL_EVENTS.find((event) => event.slug === article.eventSlug)
@@ -191,6 +165,48 @@ function articleDetail(article: Article, locale: Locale): string {
 
   const related = INITIAL_PLACES.filter((place) => article.placeSlugs.includes(place.slug));
   const localizedRelated = localizePlaces(related, locale);
+
+  // The map itself is a client-side Leaflet widget, so what gets prerendered
+  // is the list beneath it: names, notes and links out to OpenStreetMap. That
+  // is the part a crawler can read and a reader without JavaScript can use.
+  const mapPoints = [
+    ...(article.mapPoints ?? []),
+    ...(article.mapFromPlaces
+      ? localizedRelated.map((place) => ({
+          name: place.name,
+          latitude: place.latitude,
+          longitude: place.longitude,
+          note: place.address,
+          href: withLocale(`/${place.category.replace('_', '-')}/${place.slug}`, locale),
+        }))
+      : []),
+  ];
+  const mapSplit =
+    mapPoints.length > 0
+      ? Math.min(Math.max(article.mapAfterParagraph ?? 2, 1), article.body.length)
+      : article.body.length;
+  const mapBlock = mapPoints.length
+    ? `\n    <section>
+      <h2>${esc(t.articles.mapTitle)}</h2>
+      <ol>
+        ${mapPoints
+          .map(
+            (point) =>
+              `<li>${
+                point.href
+                  ? `<a href="${esc(point.href)}">${esc(point.name)}</a>`
+                  : `<strong>${esc(point.name)}</strong>`
+              }${point.note ? ` — ${esc(point.note)}` : ''} <a href="https://www.openstreetmap.org/?mlat=${point.latitude}&amp;mlon=${point.longitude}#map=15/${point.latitude}/${point.longitude}" rel="noopener">${esc(t.articles.openInOsm)}</a></li>`,
+          )
+          .join('\n        ')}
+      </ol>
+    </section>`
+    : '';
+  const paragraphs = [
+    ...article.body.slice(0, mapSplit).map((paragraph) => `<p>${esc(paragraph)}</p>`),
+    ...(mapBlock ? [mapBlock] : []),
+    ...article.body.slice(mapSplit).map((paragraph) => `<p>${esc(paragraph)}</p>`),
+  ].join('\n    ');
 
   const source = INITIAL_ARTICLES.find((item) => item.slug === article.slug);
   const more = source ? localizeArticles(pickRelatedArticles(INITIAL_ARTICLES, source), locale) : [];

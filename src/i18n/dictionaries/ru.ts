@@ -506,6 +506,7 @@ export const ru: Dictionary = {
     readMore: 'Читать',
     publishedOn: (date: string) => `Опубликовано ${date}`,
     relatedPlacesTitle: 'Места из статьи',
+    openPlace: 'страница заведения',
     mapTitle: 'Точки на карте',
     openInOsm: 'на карте',
     backToArticles: 'Ко всем статьям',

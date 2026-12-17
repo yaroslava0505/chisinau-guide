@@ -354,6 +354,11 @@ export interface ArticleMapPoint {
   longitude: number;
   /** One line under the name: distance, direction, what it is. */
   note?: string;
+  /**
+   * The point's own page on this site, for a pin that is a catalogue place.
+   * Pins outside the city have no page and link only to OpenStreetMap.
+   */
+  href?: string;
 }
 
 /** Fields of an Article that are worth translating. */
@@ -423,6 +428,13 @@ export interface Article {
   gallery?: ArticleImage[];
   /** Pins for a map placed inside the text. */
   mapPoints?: ArticleMapPoint[];
+  /**
+   * Put every place from `placeSlugs` on that map. For a piece that is a list
+   * of addresses — every McDonald's in the city — the map is the whole point,
+   * and the coordinates already live in the catalogue, so they are not
+   * repeated here.
+   */
+  mapFromPlaces?: boolean;
   /**
    * How many paragraphs go above that map. Default 2 — far enough in that the
    * reader knows what the pins are, early enough to be useful.

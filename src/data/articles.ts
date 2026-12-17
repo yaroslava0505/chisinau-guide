@@ -2848,6 +2848,8 @@ export const INITIAL_ARTICLES: Article[] = [
         },
       },
     ],
+    mapFromPlaces: true,
+    mapAfterParagraph: 3,
     placeSlugs: [
       'mcdonalds-stefan-cel-mare',
       'mcdonalds-unic',
