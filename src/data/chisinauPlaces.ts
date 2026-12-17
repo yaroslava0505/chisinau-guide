@@ -6580,7 +6580,12 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: 'від 400 лей',
     free_entry: false,
     description: 'Гурт «Нервы» повертається до Кишинева в межах європейського туру, який включає також Іспанію, Португалію, Ірландію, Велику Британію та Сербію. Двері відкриваються о 18:00, початок — о 20:00. Квитки від 400 лей, шість категорій: від загального входу й фан-зони до преміальних варіантів із підписаним постером і зустріччю з музикантами після концерту. До Chișinău Arena ходять тролейбус 32 і автобуси 2, 37, 47, 48, 52.',
-    image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/nervy-band-2020.jpg',
+    image_credit: {
+      author: 'Страна FM',
+      license: 'CC BY 3.0',
+      url: 'https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D1%80%D0%B2%D1%8B_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)_2020.jpg',
+    },
     ticket_url: 'https://livetickets.md/ro/event/489--nervy-revin-la-chisinau',
     tags: ['концерт', 'рок', 'Chișinău Arena'],
     i18n: {

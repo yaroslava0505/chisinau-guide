@@ -2150,6 +2150,32 @@ export const INITIAL_ARTICLES: Article[] = [
       'Дорога: до Chișinău Arena ходять тролейбус 32 і автобуси 2, 37, 47, 48, 52, з центру це приблизно 30–40 хвилин. 25 грудня — католицьке Різдво й вихідний, тож транспорт може ходити за святковим графіком; зворотну дорогу краще продумати заздалегідь. У ці ж дні в центрі працює Різдвяний ярмарок на PMAN.',
     ],
     category: 'activities',
+    image: '/images/articles/nervy-band-2020.jpg',
+    imageCredit: {
+      author: 'Страна FM',
+      license: 'CC BY 3.0',
+      url: 'https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D1%80%D0%B2%D1%8B_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)_2020.jpg',
+    },
+    gallery: [
+      {
+        src: '/images/articles/nervy-live-spb-2017.jpg',
+        caption: '«Нервы» на сцені: концерт у Санкт-Петербурзі, 2017 рік',
+        credit: {
+          author: 'Ru Bash',
+          license: 'CC BY-SA 3.0',
+          url: 'https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82_%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B_%C2%AB%D0%9D%D0%B5%D1%80%D0%B2%D1%8B%C2%BB_%D0%B2_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5.png',
+        },
+      },
+      {
+        src: '/images/articles/nervy-milkovsky-2019.jpg',
+        caption: 'Женя Мільковський — вокаліст і автор пісень гурту',
+        credit: {
+          author: 'Sonya Polua',
+          license: 'CC BY-SA 4.0',
+          url: 'https://commons.wikimedia.org/wiki/File:%D0%96%D0%B5%D0%BD%D1%8F%D0%9C%D0%B8%D0%BB%D1%8C%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.jpg',
+        },
+      },
+    ],
     placeSlugs: ['torro-burgers-puskin', 'andys-pizza-moscova', 'oliva-moscova'],
     eventSlug: 'nervy-chisinau-2026',
     keywords: [
@@ -2171,6 +2197,10 @@ export const INITIAL_ARTICLES: Article[] = [
           'Билеты поделены на шесть категорий — от общего входа и фан-зоны до премиальных вариантов, которые включают подписанный постер и встречу с музыкантами после концерта. Если хочется быть близко к сцене, смотрите именно на фан-зону: на большой арене разница между секторами ощутима.',
           'Дорога: до Chișinău Arena ходят троллейбус 32 и автобусы 2, 37, 47, 48, 52, из центра это примерно 30–40 минут. 25 декабря — католическое Рождество и выходной, так что транспорт может ходить по праздничному графику; обратную дорогу лучше продумать заранее. В эти же дни в центре работает Рождественская ярмарка на PMAN.',
         ],
+        gallery: [
+          '«Нервы» на сцене: концерт в Санкт-Петербурге, 2017 год',
+          'Женя Мильковский — вокалист и автор песен группы',
+        ],
       },
       ro: {
         title: '„Nervy” la Chișinău pe 25 decembrie: concert la Chișinău Arena',
@@ -2182,6 +2212,10 @@ export const INITIAL_ARTICLES: Article[] = [
           'Chișinăul face parte din turneul european al trupei, care include și Spania, Portugalia, Irlanda, Marea Britanie și Serbia. Altfel spus, trupa ajunge în Moldova cu un program deja rodat, nu cu primul concert al turneului.',
           'Biletele sunt împărțite în șase categorii — de la accesul general și fan-zone până la variante premium, care includ un poster semnat și o întâlnire cu muzicienii după concert. Dacă vrei să fii aproape de scenă, uită-te la fan-zone: într-o arenă mare, diferența dintre sectoare se simte.',
           'Drumul: până la Chișinău Arena circulă troleibuzul 32 și autobuzele 2, 37, 47, 48, 52, iar din centru durează circa 30–40 de minute. Pe 25 decembrie este Crăciunul pe stil nou și zi liberă, deci transportul poate circula după un program de sărbătoare; merită să-ți planifici din timp întoarcerea. În aceleași zile, în centru funcționează Târgul de Crăciun din PMAN.',
+        ],
+        gallery: [
+          '„Nervy” pe scenă: concert la Sankt Petersburg, 2017',
+          'Jenea Milkovski — solistul și compozitorul trupei',
         ],
       },
     },
