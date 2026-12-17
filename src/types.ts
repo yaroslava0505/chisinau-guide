@@ -320,6 +320,20 @@ export interface ArticleImage {
   credit: ImageCredit;
 }
 
+/**
+ * A pin on an article's own map. These are places the piece is about that the
+ * catalogue does not hold — everything outside Chișinău — so the coordinates
+ * live with the article rather than in `chisinauPlaces`. They come from
+ * OpenStreetMap, like every other coordinate on the site.
+ */
+export interface ArticleMapPoint {
+  name: string;
+  latitude: number;
+  longitude: number;
+  /** One line under the name: distance, direction, what it is. */
+  note?: string;
+}
+
 /** Fields of an Article that are worth translating. */
 export interface ArticleTranslation {
   title?: string;
@@ -338,6 +352,8 @@ export interface ArticleTranslation {
    * translated: the photos and their attribution are the same everywhere.
    */
   gallery?: string[];
+  /** Names and notes for `Article.mapPoints`, in the same order. */
+  mapPoints?: { name?: string; note?: string }[];
 }
 
 export type ArticleI18n = Partial<Record<Exclude<Locale, 'uk'>, ArticleTranslation>>;
@@ -383,6 +399,13 @@ export interface Article {
   imageCredit?: ImageCredit;
   /** Real photographs shown under the text, each with its own attribution. */
   gallery?: ArticleImage[];
+  /** Pins for a map placed inside the text. */
+  mapPoints?: ArticleMapPoint[];
+  /**
+   * How many paragraphs go above that map. Default 2 — far enough in that the
+   * reader knows what the pins are, early enough to be useful.
+   */
+  mapAfterParagraph?: number;
   /**
    * An affiliate partner whose block belongs under this piece. Set it only
    * where the recommendation genuinely follows from the text — a car rental

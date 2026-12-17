@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { ArrowLeft, ArrowRight, Calendar, ImageOff, Ticket } from 'lucide-react';
 import type { Article, CityEvent, Place } from '../types';
 import { getArticleImage } from '../utils/seo';
@@ -10,6 +10,11 @@ import { Breadcrumbs } from './ui/Breadcrumbs';
 import { AdSlot } from './ui/AdSlot';
 import { PartnerCallout } from './ui/PartnerCallout';
 import { ArticleGallery } from './ui/ArticleGallery';
+
+// Leaflet is heavy and only a few articles carry a map, so it loads on demand.
+const ArticleMap = lazy(() =>
+  import('./ui/ArticleMap').then((module) => ({ default: module.ArticleMap })),
+);
 import { occurrenceLabel } from '../utils/events';
 
 interface ArticleDetailPageProps {
@@ -41,6 +46,15 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
   onSelectArticle,
 }) => {
   const t = useT();
+  const mapPoints = article.mapPoints ?? [];
+  // Where the map sits in the text. Clamped, so a bad index never swallows
+  // paragraphs or pushes the map past the end of the piece.
+  const mapSplit =
+    mapPoints.length > 0
+      ? Math.min(Math.max(article.mapAfterParagraph ?? 2, 1), article.body.length)
+      : article.body.length;
+  const bodyAboveMap = article.body.slice(0, mapSplit);
+  const bodyBelowMap = article.body.slice(mapSplit);
 
   const relatedPlaces = article.placeSlugs
     .map((slug) => places.find((place) => place.slug === slug))
@@ -150,10 +164,24 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
       )}
 
       <div className="space-y-4 text-base text-zinc-700 leading-relaxed">
-        {article.body.map((paragraph, index) => (
+        {bodyAboveMap.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}
       </div>
+
+      {mapPoints.length > 0 && (
+        <Suspense fallback={<div className="h-72 sm:h-96 rounded-2xl bg-zinc-100" />}>
+          <ArticleMap points={mapPoints} />
+        </Suspense>
+      )}
+
+      {bodyBelowMap.length > 0 && (
+        <div className="space-y-4 text-base text-zinc-700 leading-relaxed">
+          {bodyBelowMap.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
+      )}
 
       {article.gallery && article.gallery.length > 0 && (
         <ArticleGallery images={article.gallery} />

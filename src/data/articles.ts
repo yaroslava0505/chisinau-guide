@@ -2267,6 +2267,39 @@ export const INITIAL_ARTICLES: Article[] = [
         },
       },
     ],
+    mapAfterParagraph: 2,
+    mapPoints: [
+      {
+        name: 'Cricova',
+        latitude: 47.14854,
+        longitude: 28.86036,
+        note: '15 км на північ, підземне місто з вином',
+      },
+      {
+        name: 'Mileștii Mici',
+        latitude: 46.92089,
+        longitude: 28.82062,
+        note: '20 км на південь, рекорд Гіннеса за обсягом колекції',
+      },
+      {
+        name: 'Castel Mimi',
+        latitude: 46.89231,
+        longitude: 29.29225,
+        note: 'Бульбоака, ~40 км на схід, відреставрований маєток',
+      },
+      {
+        name: 'Орхеюл Векь',
+        latitude: 47.30571,
+        longitude: 28.97487,
+        note: '~55 км на північ, печерний скит над Реутом',
+      },
+      {
+        name: 'Сорокська фортеця',
+        latitude: 48.16133,
+        longitude: 28.30525,
+        note: '~160 км на північ, на березі Дністра',
+      },
+    ],
     placeSlugs: ['fuior-gourmet-chisinau', 'wine-gogh-puskin'],
     partner: 'localrent',
     publishedAt: '2026-12-13',
@@ -2284,6 +2317,28 @@ export const INITIAL_ARTICLES: Article[] = [
           'винные туры молдова',
           'крепость сорока',
           'castel mimi туры',
+        ],
+        mapPoints: [
+          {
+            name: 'Cricova',
+            note: '15 км к северу, подземный город с вином',
+          },
+          {
+            name: 'Mileștii Mici',
+            note: '20 км к югу, рекорд Гиннеса по объёму коллекции',
+          },
+          {
+            name: 'Castel Mimi',
+            note: 'Бульбоака, ~40 км к востоку, отреставрированная усадьба',
+          },
+          {
+            name: 'Орхеюл Веке',
+            note: '~55 км к северу, пещерный скит над Реутом',
+          },
+          {
+            name: 'Сорокская крепость',
+            note: '~160 км к северу, на берегу Днестра',
+          },
         ],
         gallery: [
           'Подземный музей Cricova — одна из 120 километров галерей',
@@ -2317,6 +2372,28 @@ export const INITIAL_ARTICLES: Article[] = [
           'tururi vinicole moldova',
           'cetatea soroca program',
           'castel mimi tururi',
+        ],
+        mapPoints: [
+          {
+            name: 'Cricova',
+            note: '15 km spre nord, orașul subteran al vinului',
+          },
+          {
+            name: 'Mileștii Mici',
+            note: '20 km spre sud, record Guinness pentru volumul colecției',
+          },
+          {
+            name: 'Castel Mimi',
+            note: 'Bulboaca, ~40 km spre est, conacul restaurat',
+          },
+          {
+            name: 'Orheiul Vechi',
+            note: '~55 km spre nord, schitul rupestru deasupra Răutului',
+          },
+          {
+            name: 'Cetatea Soroca',
+            note: '~160 km spre nord, pe malul Nistrului',
+          },
         ],
         gallery: [
           'Muzeul subteran Cricova — una dintre cele 120 de kilometri de galerii',
@@ -2873,6 +2950,27 @@ export const INITIAL_ARTICLES: Article[] = [
         },
       },
     ],
+    mapAfterParagraph: 2,
+    mapPoints: [
+      {
+        name: 'Cricova',
+        latitude: 47.14854,
+        longitude: 28.86036,
+        note: '120 км галерей, глибина до 80 метрів',
+      },
+      {
+        name: 'Mileștii Mici',
+        latitude: 46.92089,
+        longitude: 28.82062,
+        note: '250 км галерей, близько двох мільйонів пляшок',
+      },
+      {
+        name: 'Castel Mimi',
+        latitude: 46.89231,
+        longitude: 29.29225,
+        note: 'Бульбоака, лише за попереднім записом',
+      },
+    ],
     placeSlugs: [
       'wine-gogh-puskin',
       'fuior-gourmet-chisinau',
@@ -2893,6 +2991,20 @@ export const INITIAL_ARTICLES: Article[] = [
           'castel mimi экскурсия цена',
           'винные туры молдова',
           'экскурсия на винзавод из кишинева',
+        ],
+        mapPoints: [
+          {
+            name: 'Cricova',
+            note: '120 км галерей, глубина до 80 метров',
+          },
+          {
+            name: 'Mileștii Mici',
+            note: '250 км галерей, около двух миллионов бутылок',
+          },
+          {
+            name: 'Castel Mimi',
+            note: 'Бульбоака, только по предварительной записи',
+          },
         ],
         body: [
           'В пределах часа езды от Кишинёва работают три винодельни, куда пускают с экскурсией: Cricova в 15 километрах к северу, Mileștii Mici в 20 километрах к югу и Castel Mimi в селе Бульбоака, примерно в 40 километрах к востоку. Все три принимают только по предварительной записи — приехать без договорённости не получится ни в одну.',
@@ -2926,6 +3038,20 @@ export const INITIAL_ARTICLES: Article[] = [
           'castel mimi excursie preț',
           'tururi de vin moldova',
           'excursie la cramă din chișinău',
+        ],
+        mapPoints: [
+          {
+            name: 'Cricova',
+            note: '120 km de galerii, până la 80 de metri adâncime',
+          },
+          {
+            name: 'Mileștii Mici',
+            note: '250 km de galerii, circa două milioane de sticle',
+          },
+          {
+            name: 'Castel Mimi',
+            note: 'Bulboaca, doar cu programare',
+          },
         ],
         body: [
           'La mai puțin de o oră de Chișinău funcționează trei crame care primesc vizitatori cu excursie: Cricova, la 15 kilometri spre nord, Mileștii Mici, la 20 de kilometri spre sud, și Castel Mimi, în satul Bulboaca, la circa 40 de kilometri spre est. Toate trei primesc doar cu programare — nicăieri nu poți veni pur și simplu.',
@@ -3009,6 +3135,21 @@ export const INITIAL_ARTICLES: Article[] = [
         },
       },
     ],
+    mapAfterParagraph: 2,
+    mapPoints: [
+      {
+        name: 'Сорокська фортеця',
+        latitude: 48.16133,
+        longitude: 28.30525,
+        note: 'ср–нд 9:00–18:00, перерва 13:00–14:00',
+      },
+      {
+        name: '«Свічка Подяки»',
+        latitude: 48.1372,
+        longitude: 28.30477,
+        note: 'на пагорбі за містом, пн–пт 9:00–18:00',
+      },
+    ],
     placeSlugs: [
       'wine-gogh-puskin',
     ],
@@ -3027,6 +3168,16 @@ export const INITIAL_ARTICLES: Article[] = [
           'cetatea soroca',
           'что посмотреть в сороках',
           'поездка из кишинёва в сороки',
+        ],
+        mapPoints: [
+          {
+            name: 'Сорокская крепость',
+            note: 'ср–вс 9:00–18:00, перерыв 13:00–14:00',
+          },
+          {
+            name: '«Свеча Благодарения»',
+            note: 'на холме за городом, пн–пт 9:00–18:00',
+          },
         ],
         body: [
           'Сорокская крепость стоит на берегу Днестра примерно в 160 километрах к северу от Кишинёва. Это самая целостная средневековая крепость страны и единственная круглая: внутри она действительно кольцо, а не прямоугольник, как большинство молдавских укреплений.',
@@ -3056,6 +3207,16 @@ export const INITIAL_ARTICLES: Article[] = [
           'soroca obiective turistice',
           'ce să vezi în soroca',
           'excursie din chișinău la soroca',
+        ],
+        mapPoints: [
+          {
+            name: 'Cetatea Soroca',
+            note: 'mi–du 9:00–18:00, pauză 13:00–14:00',
+          },
+          {
+            name: '„Lumânarea Recunoștinței”',
+            note: 'pe dealul de lângă oraș, lu–vi 9:00–18:00',
+          },
         ],
         body: [
           'Cetatea Soroca se află pe malul Nistrului, la aproximativ 160 de kilometri nord de Chișinău. Este cea mai bine păstrată cetate medievală din țară și singura circulară: pe dinăuntru chiar este un inel, nu un dreptunghi, cum sunt majoritatea fortificațiilor moldovenești.',

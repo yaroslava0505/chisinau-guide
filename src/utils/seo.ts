@@ -303,6 +303,27 @@ export function articleJsonLd(
   locale: Locale = DEFAULT_LOCALE,
   places: Place[] = [],
 ) {
+  // What the piece is about: catalogue places it links to, plus the pins on
+  // its own map — the destinations outside Chișinău that the catalogue, which
+  // is a city guide, does not hold.
+  const entities = [
+    ...places.map((place) => {
+      const url = absoluteUrl(
+        withLocale(`/${place.category.replace('_', '-')}/${place.slug}`, locale),
+      );
+      // Same entity the place's own page publishes, minus the context that
+      // only belongs at the top level of a JSON-LD document.
+      const { '@context': _context, ...entity } = placeJsonLd(place, url, locale);
+      return entity as Record<string, unknown>;
+    }),
+    ...(article.mapPoints ?? []).map((point) => ({
+      '@type': 'Place',
+      name: point.name,
+      ...(point.note ? { description: point.note } : {}),
+      geo: { '@type': 'GeoCoordinates', latitude: point.latitude, longitude: point.longitude },
+    })),
+  ];
+
   const t = getDictionary(locale);
   return {
     '@context': 'https://schema.org',
@@ -320,20 +341,16 @@ export function articleJsonLd(
       socialImageUrl(getArticleImage(article)),
       ...(article.gallery ?? []).map((photo) => absoluteUrl(photo.src)),
     ],
-    ...(places.length > 0
+    ...(entities.length > 0
       ? {
           mainEntity: {
             '@type': 'ItemList',
-            numberOfItems: places.length,
-            itemListElement: places.map((place, index) => {
-              const url = absoluteUrl(
-                withLocale(`/${place.category.replace('_', '-')}/${place.slug}`, locale),
-              );
-              // Same entity the place's own page publishes, minus the context
-              // that only belongs at the top level of a JSON-LD document.
-              const { '@context': _context, ...entity } = placeJsonLd(place, url, locale);
-              return { '@type': 'ListItem', position: index + 1, item: entity };
-            }),
+            numberOfItems: entities.length,
+            itemListElement: entities.map((entity, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              item: entity,
+            })),
           },
         }
       : {}),

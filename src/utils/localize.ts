@@ -62,6 +62,11 @@ export function localizeArticle(article: Article, locale: Locale): Article {
       ...image,
       caption: translation.gallery?.[index] || image.caption,
     })),
+    mapPoints: article.mapPoints?.map((point, index) => ({
+      ...point,
+      name: translation.mapPoints?.[index]?.name || point.name,
+      note: translation.mapPoints?.[index]?.note || point.note,
+    })),
   };
 }
 

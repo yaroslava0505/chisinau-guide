@@ -512,6 +512,8 @@ export const ro: Dictionary = {
     readMore: 'Citește',
     publishedOn: (date: string) => `Publicat la ${date}`,
     relatedPlacesTitle: 'Locuri din articol',
+    mapTitle: 'Punctele pe hartă',
+    openInOsm: 'pe hartă',
     backToArticles: 'Înapoi la articole',
   },
 
