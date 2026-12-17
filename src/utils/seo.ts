@@ -517,9 +517,15 @@ export function generateSitemapXml(
     // Lets Google Images attribute the illustration (or real photo, once one
     // exists) shown on the page back to this URL.
     const imageUrl = place ? getPlaceImage(place) : article ? getArticleImage(article) : event ? event.image : null;
-    const image = imageUrl
-      ? `\n    <image:image><image:loc>${socialImageUrl(imageUrl)}</image:loc></image:image>`
-      : '';
+    // The cover, plus every real photograph in an article's gallery: those are
+    // the only images on the site that someone might search for by subject.
+    const imageUrls = [
+      ...(imageUrl ? [socialImageUrl(imageUrl)] : []),
+      ...(article?.gallery ?? []).map((photo) => absoluteUrl(photo.src)),
+    ];
+    const image = imageUrls
+      .map((url) => `\n    <image:image><image:loc>${url}</image:loc></image:image>`)
+      .join('');
 
     // Every language of a page is its own URL, each declaring the full set.
     return LOCALES.map(
