@@ -40,8 +40,11 @@ function readEnv(name: string): string {
 }
 
 const TRACKING_LINKS: Record<PartnerId, string> = {
-  // Paste the link here, or set VITE_LOCALRENT_LINK in the build environment.
-  localrent: readEnv('VITE_LOCALRENT_LINK') || '',
+  // Generated in the Localrent cabinet (Инструменты → Генератор партнерской
+  // ссылки) on 2026-12-17. `r` is the account's own marker and is identical
+  // for every language and for the Romanian domain, which is why one link
+  // serves all three destinations.
+  localrent: readEnv('VITE_LOCALRENT_LINK') || 'https://www.localrent.com/ru/moldova/chisinau/?r=19721',
 };
 
 /**

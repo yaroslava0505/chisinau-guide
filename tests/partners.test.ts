@@ -11,10 +11,14 @@ const check = (name: string, ok: boolean) => {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`);
 };
 
-// The repository default: no link pasted in yet, so nothing is published.
+// The link configured in the repository must produce a tracked URL for every
+// language — an untracked one would send readers away and earn nothing.
 check(
-  'без партнерського посилання блок не показується в жодній мові',
-  locales.every((locale) => partnerUrl('localrent', locale) === null),
+  'налаштоване посилання працює в усіх трьох мовах',
+  locales.every((locale) => {
+    const url = partnerUrl('localrent', locale);
+    return url !== null && new URL(url).searchParams.has('r');
+  }),
 );
 
 const dest = PARTNER_DESTINATIONS.localrent;
