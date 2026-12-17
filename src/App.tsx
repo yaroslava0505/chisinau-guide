@@ -706,16 +706,6 @@ function Guide() {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 sm:space-y-14">
             {isBrowsingHome && (
-              <ArticlesSection
-                articles={articles}
-                onSelectArticle={selectArticle}
-                variant="home"
-                limit={3}
-                onOpenAllArticles={() => navigate(withLocale('/articles', locale))}
-              />
-            )}
-
-            {isBrowsingHome && (
               <AiPlanner
                 places={places}
                 favorites={favorites}
@@ -749,6 +739,16 @@ function Guide() {
                   setFilters({ ...INITIAL_FILTERS, openNowOnly: true });
                   navigate(categoryPath('all', locale));
                 }}
+              />
+            )}
+
+            {isBrowsingHome && (
+              <ArticlesSection
+                articles={articles}
+                onSelectArticle={selectArticle}
+                variant="home"
+                limit={3}
+                onOpenAllArticles={() => navigate(withLocale('/articles', locale))}
               />
             )}
 
