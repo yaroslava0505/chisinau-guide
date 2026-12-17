@@ -267,13 +267,14 @@ export function getCategoryIllustration(category: PlaceCategoryId, seed: string)
 }
 
 /**
- * The image shown for an event: its own licensed photo when it has one (which
- * is what `image_credit` marks), otherwise an illustration picked from the pool
- * for its type — by slug, so the choice is stable and two events of the same
- * type don't end up with the same picture.
+ * The image shown for an event. Anything we host ourselves wins: a licensed
+ * photo (marked by `image_credit`) or a poster drawn for this event, which
+ * carries no credit but is still deliberate. Only an event with neither falls
+ * back to an illustration from the pool for its type — picked by slug, so the
+ * choice is stable and two events of the same type don't share a picture.
  */
 export function getEventImage(event: CityEvent): string {
-  if (event.image_credit) return event.image;
+  if (event.image.startsWith('/') || event.image_credit) return event.image;
 
   const pool = BY_EVENT_TYPE[event.event_type] ?? BY_CATEGORY.activities;
   return EVENT_IMAGES.get(event.slug) ?? pool[hash(event.slug) % pool.length];

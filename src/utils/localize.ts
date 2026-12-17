@@ -41,6 +41,8 @@ export function localizeEvent(event: CityEvent, locale: Locale): CityEvent {
     location_name: translation.location_name || event.location_name,
     address: translation.address || event.address,
     tags: translation.tags ?? event.tags,
+    image_caption: translation.image_caption || event.image_caption,
+    image: translation.image || event.image,
   };
 }
 

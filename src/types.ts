@@ -19,6 +19,13 @@ export interface EventTranslation {
   location_name?: string;
   address?: string;
   tags?: string[];
+  image_caption?: string;
+  /**
+   * Only for graphics we draw ourselves, which carry words: each language
+   * needs its own file. A photograph is the same picture everywhere and stays
+   * on the event record.
+   */
+  image?: string;
 }
 
 /**
@@ -279,6 +286,13 @@ export interface CityEvent {
   image: string;
   /** Set only when `image` is a real licensed photo rather than an illustration. */
   image_credit?: ImageCredit;
+  /**
+   * What the photo actually shows, when that is not the event itself — the
+   * venue, the objects on display, the performer at another show. Without it
+   * a credited photo is taken to be a photo of this event, which for a venue
+   * shot would be a quiet lie.
+   */
+  image_caption?: string;
   /** The event's own page on a ticketing platform or the venue's site. */
   ticket_url?: string;
   tags: string[];

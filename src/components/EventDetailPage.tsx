@@ -77,7 +77,10 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
       <div className={`relative aspect-[16/9] rounded-3xl overflow-hidden bg-zinc-100 ${past ? 'opacity-60' : ''}`}>
         <img
           src={getEventImage(event)}
-          alt={event.image_credit ? event.title : `${t.common.illustrative}: ${event.category}`}
+          alt={
+            event.image_caption ||
+            (event.image_credit ? event.title : `${t.common.illustrative}: ${event.category}`)
+          }
           loading="lazy"
           className="w-full h-full object-cover"
         />
@@ -88,6 +91,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
             rel="noopener noreferrer"
             className="absolute bottom-3 left-3 inline-flex items-center px-2 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white text-[10px] font-semibold hover:bg-black/70"
           >
+            {event.image_caption ? `${event.image_caption} · ` : ''}
             {t.common.photo}: {event.image_credit.author} · {event.image_credit.license}
           </a>
         ) : (

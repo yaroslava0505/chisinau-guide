@@ -42,7 +42,10 @@ export const EventCard: React.FC<{ event: CityEvent; t: Dictionary; onSelectEven
           // Without a credit the image is a themed stock illustration, never a
           // photo of the event itself — the alt text says so instead of
           // claiming otherwise.
-          alt={event.image_credit ? event.title : `${t.common.illustrative}: ${event.category}`}
+          alt={
+            event.image_caption ||
+            (event.image_credit ? event.title : `${t.common.illustrative}: ${event.category}`)
+          }
           loading="lazy"
           className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
         />

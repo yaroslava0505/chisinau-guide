@@ -5793,11 +5793,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '200–500 лей',
     free_entry: false,
     description: '«Лебедине озеро» Чайковського — балет на чотири дії з репертуару Національного театру опери та балету, суботній вечірній показ. Квитки на вистави TNOB коштують від 200 до 500 лей; дітей до 7 років на вистави не допускають.',
-    image: 'https://images.unsplash.com/photo-1580809361436-42a7ec204889?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/opera-chisinau-fatada.jpg',
+    image_credit: {
+      author: 'Rob from United Kingdom',
+      license: 'CC BY 2.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Opera_and_Ballet_Palace,_Chisinau,_Moldova_(7992620895).jpg',
+    },
+    image_caption: 'Національний театр опери та балету, де йде вистава',
     ticket_url: 'https://www.tnob.md/ro/afis',
     tags: ['балет', 'чайковський', 'класика'],
     i18n: {
       ru: {
+        image_caption: 'Национальный театр оперы и балета, где идёт спектакль',
         title: 'Балет «Лебединое озеро»',
         location_name: 'Национальный театр оперы и балета им. Марии Биешу',
         address: 'бул. Штефан чел Маре, 152, Кишинёв',
@@ -5808,6 +5815,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['балет', 'чайковский', 'классика'],
       },
       ro: {
+        image_caption: 'Teatrul Național de Operă și Balet, unde are loc spectacolul',
         title: 'Baletul „Lacul lebedelor”',
         location_name: 'Teatrul Național de Operă și Balet „Maria Bieșu”',
         address: 'bd. Ștefan cel Mare 152, Chișinău',
@@ -5834,11 +5842,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '450–1000 лей',
     free_entry: false,
     description: 'Гастролі Китайського національного цирку з програмою ZENsation — «best-of» із найвідоміших номерів колективу за минулі роки: акробатика, еквілібр і трюки на межі можливого. Вечірній показ на Chișinău Arena; формат підходить для походу з дітьми.',
-    image: 'https://images.unsplash.com/photo-1596464716127-f2a82984de30?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/chisinau-arena-seara.jpg',
+    image_credit: {
+      author: 'Gikü',
+      license: 'CC0',
+      url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u_-_oct_2025.jpg',
+    },
+    image_caption: 'Chișinău Arena — будівля, де проходить захід',
     ticket_url: 'https://livetickets.md/ro/event/720--grand-chinese-national-circus-zensation',
     tags: ['цирк', 'з дітьми', 'шоу'],
     i18n: {
       ru: {
+        image_caption: 'Chișinău Arena — здание, где проходит мероприятие',
         title: 'Китайский национальный цирк — ZENsation',
         location_name: 'Chișinău Arena',
         address: 'Каля Орхеюлуй, 130, Стэучень, Кишинёв',
@@ -5849,6 +5864,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['цирк', 'с детьми', 'шоу'],
       },
       ro: {
+        image_caption: 'Chișinău Arena — clădirea unde are loc evenimentul',
         title: 'Circul Național Chinez — ZENsation',
         location_name: 'Chișinău Arena',
         address: 'Calea Orheiului 130, Stăuceni, Chișinău',
@@ -5875,11 +5891,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '249–999 лей',
     free_entry: false,
     description: 'Дванадцятий випуск Pop Simfonic — популярні поп- і рок-хіти в симфонічних аранжуваннях у виконанні Молодіжного оркестру Молдови під орудою Адріано Маріана. На сцені — Кетелін Жосан, Крістофор Алдя-Теодоровіч, гурт Akord, Адріан Урсу та Ніколета Нуке. Вхід у зал з 17:00, паркування безкоштовне.',
-    image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/chisinau-arena-concert.jpg',
+    image_credit: {
+      author: 'Gikü',
+      license: 'CC0',
+      url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u,_interior_-_dec_2025_-_02.jpg',
+    },
+    image_caption: 'Зал Chișinău Arena під час заходу',
     ticket_url: 'https://iticket.md/ro/event/pop-simfonic-12',
     tags: ['симфонічний поп', 'оркестр', 'хіти'],
     i18n: {
       ru: {
+        image_caption: 'Зал Chișinău Arena во время мероприятия',
         title: 'Pop Simfonic 12',
         location_name: 'Chișinău Arena',
         address: 'Каля Орхеюлуй, 130, Стэучень, Кишинёв',
@@ -5890,6 +5913,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['симфонический поп', 'оркестр', 'хиты'],
       },
       ro: {
+        image_caption: 'Sala Chișinău Arena în timpul unui eveniment',
         title: 'Pop Simfonic 12',
         location_name: 'Chișinău Arena',
         address: 'Calea Orheiului 130, Stăuceni, Chișinău',
@@ -5916,11 +5940,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '400–2000 лей',
     free_entry: false,
     description: 'Ретровечірка з хітами диско, попу й денсу 1970–1990-х: на сцені Chișinău Arena виступають SNAP!, Dr. Alban, Ice MC, Nana та Lou Bega — пʼятеро виконавців, чиї пісні визначили звучання тих років.',
-    image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/chisinau-arena-sala.jpg',
+    image_credit: {
+      author: 'Gikü',
+      license: 'CC0',
+      url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u,_interior_-_dec_2025_-_01.jpg',
+    },
+    image_caption: 'Зал Chișinău Arena під час заходу',
     ticket_url: 'https://afisha.md/events/afisha-recomanda/100379/nostalgia-retro-night-party-2026',
     tags: ['ретро', 'диско', '90-ті'],
     i18n: {
       ru: {
+        image_caption: 'Зал Chișinău Arena во время мероприятия',
         title: 'Nostalgia Retro Night Party 2026',
         location_name: 'Chișinău Arena',
         address: 'Каля Орхеюлуй, 130, Стэучень, Кишинёв',
@@ -5931,6 +5962,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['ретро', 'диско', '90-е'],
       },
       ro: {
+        image_caption: 'Sala Chișinău Arena în timpul unui eveniment',
         title: 'Nostalgia Retro Night Party 2026',
         location_name: 'Chișinău Arena',
         address: 'Calea Orheiului 130, Stăuceni, Chișinău',
@@ -5957,11 +5989,12 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '500–700 лей',
     free_entry: false,
     description: 'Alternosfera — один із найвідоміших альтернативних рок-гуртів Молдови — презентує новий сингл «Drumuri cu cruci». У програмі нова пісня та перевірений репертуар гурту. Двері відчиняються о 19:00; ціна квитка залежить від дати купівлі: 500 лей завчасно, 600 лей із 19 грудня, 700 лей у день концерту.',
-    image: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/poster-alternosfera.jpg',
     ticket_url: 'https://iticket.md/ro/event/alternosfera-lansare-single-drumuri-cu-cruci',
     tags: ['альтернативний рок', 'молдовська музика', 'Tekwill'],
     i18n: {
       ru: {
+        image: '/images/articles/poster-alternosfera-ru.jpg',
         title: 'Alternosfera — презентация сингла «Drumuri cu cruci»',
         location_name: 'Tekwill',
         address: 'ул. Студенцилор, 9/11, Кишинёв',
@@ -5972,6 +6005,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['альтернативный рок', 'молдавская музыка', 'Tekwill'],
       },
       ro: {
+        image: '/images/articles/poster-alternosfera-ro.jpg',
         title: 'Alternosfera — lansare single „Drumuri cu cruci”',
         location_name: 'Tekwill',
         address: 'str. Studenților 9/11, Chișinău',
@@ -5998,11 +6032,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '250–500 лей',
     free_entry: false,
     description: 'Театрально-циркове шоу за мотивами «Аліси в Країні чудес»: улюблені казкові персонажі, несподівані перетворення, костюми, авторська хореографія та акробатичні номери. Режисер — Думітру Танмошан; прем\'єра шоу відбулася в Женеві, його показували в Молдові, Німеччині, Швейцарії та Австрії. Формат сімейний.',
-    image: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/opera-chisinau-fantani.jpg',
+    image_credit: {
+      author: 'Serhio',
+      license: 'Public domain',
+      url: 'https://commons.wikimedia.org/wiki/File:OperaAndBaletPalaceChisinau.JPG',
+    },
+    image_caption: 'Національний театр опери та балету, де йде вистава',
     ticket_url: 'https://iticket.md/ro/event/alice-in-amazing-world-ro',
     tags: ['з дітьми', 'цирк', 'казка'],
     i18n: {
       ru: {
+        image_caption: 'Национальный театр оперы и балета, где идёт спектакль',
         title: 'Шоу «Alice in Amazing World»',
         location_name: 'Национальный театр оперы и балета им. Марии Биешу',
         address: 'бул. Штефан чел Маре, 152, Кишинёв',
@@ -6013,6 +6054,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['с детьми', 'цирк', 'сказка'],
       },
       ro: {
+        image_caption: 'Teatrul Național de Operă și Balet, unde are loc spectacolul',
         title: 'Spectacolul „Alice in Amazing World”',
         location_name: 'Teatrul Național de Operă și Balet „Maria Bieșu”',
         address: 'bd. Ștefan cel Mare 152, Chișinău',
@@ -6039,7 +6081,12 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '800–36 000 лей',
     free_entry: false,
     description: 'Сольний концерт казахстанського репера й продюсера Skryptonite на Chișinău Arena. Двері відчиняються о 17:00, початок о 19:00. Дітей до 7 років на концерт не допускають; діти 8–14 років — лише з квитком на трибуни та в супроводі дорослого з квитком на те саме місце.',
-    image: 'https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/skryptonite.jpg',
+    image_credit: {
+      author: 'Live Stage (YouTube channel), A. Pesotsky',
+      license: 'CC BY 3.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Scriptonite.jpg',
+    },
     ticket_url: 'https://livetickets.md/ro/event/578--skryptonite',
     tags: ['хіп-хоп', 'реп', 'Arena'],
     i18n: {
@@ -6080,11 +6127,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '400–1500 лей',
     free_entry: false,
     description: 'Гастролі легендарного Національного балету Грузії «Сухішвілі», заснованого 1945 року Іліко та Ніно Сухішвілі; сьогодні колективом керує вже третє покоління родини. У програмі — чоловічі танці з акробатикою та роботою з шаблями, пластичні жіночі номери, традиційні костюми з шовковою вишивкою і живий оркестр із рідкісними народними інструментами. Тривалість — близько 90 хвилин: дві дії по 45 хвилин з антрактом.',
-    image: 'https://images.unsplash.com/photo-1514306191717-452ec28c7814?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/sukhishvili-dancers.jpg',
+    image_credit: {
+      author: 'Rob Hurson',
+      license: 'CC BY-SA 2.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Sukhishvili_dancers_2.jpg',
+    },
+    image_caption: 'Танцівниці ансамблю «Сухішвілі» на сцені, 2014 рік',
     ticket_url: 'https://iticket.md/ro/event/sukhishvili',
     tags: ['балет', 'грузія', 'народний танець'],
     i18n: {
       ru: {
+        image_caption: 'Танцовщицы ансамбля «Сухишвили» на сцене, 2014 год',
         title: 'Национальный балет Грузии «Сухишвили»',
         location_name: 'Национальный дворец им. Николае Сулака',
         address: 'ул. Пушкина, 21, Кишинёв',
@@ -6095,6 +6149,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['балет', 'грузия', 'народный танец'],
       },
       ro: {
+        image_caption: 'Dansatoare ale ansamblului „Sukhishvili” pe scenă, 2014',
         title: 'Baletul Național al Georgiei „Sukhishvili”',
         location_name: 'Palatul Național „Nicolae Sulac”',
         address: 'str. Pușkin 21, Chișinău',
@@ -6122,11 +6177,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '50 лей, пенсіонери/студенти 20, діти 10',
     free_entry: false,
     description: 'Артефакти культури Кукутень–Трипілля (V–III тис. до н.е.) з археологічних памʼяток Молдови: розписна кераміка, антропоморфні й зооморфні фігурки, знаряддя з кременю, каменю та кістки, мідні вироби, фрагменти жител. Виставку відкрили в межах Днів європейської спадщини 2026 на підтримку транснаціонального маршруту Кукутень–Трипілля та номінації до ЮНЕСКО.',
-    image: 'https://images.unsplash.com/photo-1518998053901-5348d3961a04?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/cucuteni-trypillia-vas.jpg',
+    image_credit: {
+      author: 'Cristian Chirita',
+      license: 'CC BY-SA 3.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Cucuteni_IMG_3663.JPG',
+    },
+    image_caption: 'Посудина культури Кукутень–Трипілля з колекції Національного музею історії Молдови',
     ticket_url: 'https://www.nationalmuseum.md/ro/exhibitions/vestigii_ale_culturii_cucuteni_trypillia_din_republica_moldova/',
     tags: ['виставка', 'археологія', 'трипілля', 'музей'],
     i18n: {
       ru: {
+        image_caption: 'Сосуд культуры Кукутень–Триполье из коллекции Национального музея истории Молдовы',
         title: 'Выставка «Памятники культуры Кукутень–Триполье в Молдове»',
         location_name: 'Национальный музей истории Молдовы, зал 2',
         address: 'ул. 31 августа 1989, 121А, Кишинёв',
@@ -6137,6 +6199,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['выставка', 'археология', 'триполье', 'музей'],
       },
       ro: {
+        image_caption: 'Vas din cultura Cucuteni–Tripolie din colecția Muzeului Național de Istorie a Moldovei',
         title: 'Expoziția „Vestigii ale culturii Cucuteni–Trypillia din Republica Moldova”',
         location_name: 'Muzeul Național de Istorie a Moldovei, sala 2',
         address: 'str. 31 August 1989, 121A, Chișinău',
@@ -6247,11 +6310,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '250–450 лей',
     free_entry: false,
     description: 'Різдвяний «Лускунчик» у постановці балетної академії Attitude — денний показ о 12:00, зручний для походу з дітьми. Увага: дітей до 7 років на вистави TNOB не допускають.',
-    image: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/opera-chisinau-scari.jpg',
+    image_credit: {
+      author: 'Mirek237',
+      license: 'Public domain',
+      url: 'https://commons.wikimedia.org/wiki/File:Chisinau_Theatre_Opera_and_Ballet.jpg',
+    },
+    image_caption: 'Національний театр опери та балету, де йде вистава',
     ticket_url: 'https://iticket.md/event/academia-de-balet-attitude-spargatorul-de-nuci',
     tags: ['балет', 'з дітьми', 'різдво'],
     i18n: {
       ru: {
+        image_caption: 'Национальный театр оперы и балета, где идёт спектакль',
         title: 'Балет «Щелкунчик» — дневной показ для детей',
         location_name: 'Национальный театр оперы и балета им. Марии Биешу',
         address: 'бул. Штефан чел Маре, 152, Кишинёв',
@@ -6262,6 +6332,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['балет', 'с детьми', 'рождество'],
       },
       ro: {
+        image_caption: 'Teatrul Național de Operă și Balet, unde are loc spectacolul',
         title: 'Baletul „Spărgătorul de nuci” — matineu pentru copii',
         location_name: 'Teatrul Național de Operă și Balet „Maria Bieșu”',
         address: 'bd. Ștefan cel Mare 152, Chișinău',
@@ -6289,11 +6360,12 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: 'Безкоштовно',
     free_entry: true,
     description: 'Програма FabClub для дітей 10–14 років: учасники збирають, програмують і тестують роботів Makeblock mBot, розбираються з датчиками й вчаться вирішувати задачі в команді. Формат — дві сесії по три години у вихідні, які можна обрати самому, у межах 7 листопада — 20 грудня 2026. Попередній досвід не потрібен, участь безкоштовна, кількість місць обмежена — потрібна реєстрація через онлайн-форму. Програму підтримує Фундація Orange Moldova, реалізує TEKEDU.',
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/poster-fablab-robotica.jpg',
     ticket_url: 'https://digitalcenter.orange.md/',
     tags: ['майстер-клас', 'робототехніка', 'з дітьми', 'безкоштовно'],
     i18n: {
       ru: {
+        image: '/images/articles/poster-fablab-robotica-ru.jpg',
         title: 'Бесплатные мастер-классы по робототехнике для детей 10–14 лет',
         location_name: 'FabLab в Orange Digital Center',
         address: 'ул. Ион Крянгэ, 1, Кишинёв',
@@ -6304,6 +6376,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['мастер-класс', 'робототехника', 'с детьми', 'бесплатно'],
       },
       ro: {
+        image: '/images/articles/poster-fablab-robotica-ro.jpg',
         title: 'Ateliere gratuite de robotică pentru copii de 10–14 ani',
         location_name: 'FabLab din Orange Digital Center',
         address: 'str. Ion Creangă 1, Chișinău',
@@ -6331,11 +6404,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '50 лей, пенсіонери/студенти 20, діти 10',
     free_entry: false,
     description: 'Понад 300 монет, які охоплюють більше двох тисяч років — від античності й часів Золотої Орди до Землі Молдовської та сучасної епохи. Серед найцінніших експонатів — золоті монети часів Александра Македонського та срібні монети античного Тіраса, які вперше за десятиліття показують публіці. У залі також є реконструкція монетного двору й інтерактивна вікторина. Виставку підготували разом із колекціонером Ігорем Нісенбоймом і Національним музеєм етнографії та природної історії; вернісаж — 26 листопада о 15:00.',
-    image: 'https://images.unsplash.com/photo-1536924940846-227afb31e2a5?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/moneda-antica-muzeu.jpg',
+    image_credit: {
+      author: 'Cristian Chirita',
+      license: 'CC BY-SA 3.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Moneda_Chisinau_mai_2014_-0092.jpg',
+    },
+    image_caption: 'Антична монета з постійної експозиції Національного музею історії Молдови',
     ticket_url: 'https://www.nationalmuseum.md/ro/exhibitions/',
     tags: ['виставка', 'монети', 'історія', 'музей'],
     i18n: {
       ru: {
+        image_caption: 'Античная монета из постоянной экспозиции Национального музея истории Молдовы',
         title: 'Выставка «MONEDA. Метаморфозы денег в пространстве и времени»',
         location_name: 'Национальный музей истории Молдовы',
         address: 'ул. 31 августа 1989, 121А, Кишинёв',
@@ -6346,6 +6426,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['выставка', 'монеты', 'история', 'музей'],
       },
       ro: {
+        image_caption: 'Monedă antică din expoziția permanentă a Muzeului Național de Istorie a Moldovei',
         title: 'Expoziția „MONEDA. Metamorfoza banilor în spațiu și timp”',
         location_name: 'Muzeul Național de Istorie a Moldovei',
         address: 'str. 31 August 1989, 121A, Chișinău',
@@ -6372,11 +6453,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: 'від 350 лей',
     free_entry: false,
     description: 'Симфонічне рок-шоу: головні рок-гімни у виконанні вокалістів разом із симфонічним оркестром — Queen, AC/DC, Guns N’ Roses, Metallica, Scorpions, Nirvana та інші. Перша велика подія в афіші Chișinău Arena після новорічних свят.',
-    image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/chisinau-arena-exterior.jpg',
+    image_credit: {
+      author: 'Melange',
+      license: 'CC BY-SA 4.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Arena_Chi%C8%99in%C4%83u_3.jpg',
+    },
+    image_caption: 'Chișinău Arena — будівля, де проходить захід',
     ticket_url: 'https://arenachisinau.md/ro/evenimente/legendary-rock-voices',
     tags: ['концерт', 'рок', 'симфонічна музика'],
     i18n: {
       ru: {
+        image_caption: 'Chișinău Arena — здание, где проходит мероприятие',
         title: 'LEGENDARY ROCK VOICES',
         location_name: 'Chișinău Arena',
         address: 'Каля Орхеюлуй, 130, Стэучень, Кишинёв',
@@ -6387,6 +6475,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['концерт', 'рок', 'симфоническая музыка'],
       },
       ro: {
+        image_caption: 'Chișinău Arena — clădirea unde are loc evenimentul',
         title: 'LEGENDARY ROCK VOICES',
         location_name: 'Chișinău Arena',
         address: 'Calea Orheiului 130, Stăuceni, Chișinău',
@@ -6414,12 +6503,13 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: 'Вхід вільний; ковзанка — платна',
     free_entry: true,
     description: 'Головний різдвяний ярмарок міста на PMAN: будиночок Святого Миколая, ковзанка, намети ремісників, традиційна їжа й гарячі напої. Відкриття — 5 грудня: о 17:00 парад Святих Миколаїв від Академії наук, о 17:15 запалюють вогні на головній ялинці, далі концерти до 21:30. У будиночку Мошулуй — майстерні святкових листівок з 11:00 до 17:00 і фото зі Святим Миколаєм з 17:00 до 21:30. Сесія на ковзанці триває близько 40 хвилин, перша — о 10:10, останні — до 22:00. Ярмарок працює до 17 січня 2027 року. Організатор — примарія Кишинева.',
-    image: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/poster-targ-craciun.jpg',
     ticket_url: 'https://craciun.chisinau.md/',
     tags: ['різдвяний ярмарок', 'ковзанка', 'з дітьми', 'безкоштовно'],
     i18n: {
       ru: {
-        title: 'Рождественский ярмарок в Кишинёве',
+        image: '/images/articles/poster-targ-craciun-ru.jpg',
+        title: 'Рождественская ярмарка в Кишинёве',
         location_name: 'Площадь Великого национального собрания',
         address: 'Piața Marii Adunări Naționale, Кишинёв',
         description: 'Главная рождественская ярмарка города на PMAN: домик Святого Николая, ледовый каток, шатры ремесленников, традиционная еда и горячие напитки. Открытие — 5 декабря: в 17:00 парад Санта-Клаусов от Академии наук, в 17:15 зажигают огни на главной ёлке, затем концерты до 21:30. В домике Мошулуй — мастерские праздничных открыток с 11:00 до 17:00 и фото со Святым Николаем с 17:00 до 21:30. Сеанс на катке длится около 40 минут, первый — в 10:10, последние — до 22:00. Ярмарка работает до 17 января 2027 года. Организатор — примэрия Кишинёва.',
@@ -6429,6 +6519,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['рождественская ярмарка', 'каток', 'с детьми', 'бесплатно'],
       },
       ro: {
+        image: '/images/articles/poster-targ-craciun-ro.jpg',
         title: 'Târgul de Crăciun din Chișinău',
         location_name: 'Piața Marii Adunări Naționale',
         address: 'Piața Marii Adunări Naționale, Chișinău',
@@ -6456,11 +6547,12 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '140–660 лей',
     free_entry: false,
     description: 'Дві імерсивні виставки в одному відвідуванні. «Origins» — інтерактивні інсталяції, що реагують на рух і дотик. «Japan Dreams» — японська естетика: укійо-е, сакура, йокаї та традиційні ритуали в інтерактивних екранах. Простір Sensorica на вулиці Тирасполь працює з вівторка по пʼятницю з 13:00 до 20:00, у суботу й неділю з 11:00 до 20:00, понеділок — вихідний. Квиток дійсний у будь-який день роботи виставки, поки не просканований. Виставка закривається 20 грудня.',
-    image: 'https://images.unsplash.com/photo-1554907984-15263bfd63bd?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/poster-sensorica.jpg',
     ticket_url: 'https://iticket.md/ro/event/origins-japan-dreams-expozitie-de-arta-imersiva-si-interactiva-sensorica',
     tags: ['виставка', 'імерсивне мистецтво', 'з дітьми'],
     i18n: {
       ru: {
+        image: '/images/articles/poster-sensorica-ru.jpg',
         title: 'SENSORICA: Origins + Japan Dreams',
         location_name: 'Sensorica',
         address: 'ул. Тирасполь, 5, Кишинёв',
@@ -6471,6 +6563,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['выставка', 'иммерсивное искусство', 'с детьми'],
       },
       ro: {
+        image: '/images/articles/poster-sensorica-ro.jpg',
         title: 'SENSORICA: Origins + Japan Dreams',
         location_name: 'Sensorica',
         address: 'str. Tiraspol 5, Chișinău',
@@ -6497,11 +6590,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '500–900 лей',
     free_entry: false,
     description: 'Концерт проєкту Spirit of Smokie на сцені Національного театру опери та балету. Солістом виступає Дін Бартон — син Алана Бартона, одного з вокалістів Smokie. У програмі — «Living Next Door to Alice», «Needles and Pins», «Oh Carol» та інші хіти гурту. Важливо розуміти: це не оригінальний склад Smokie, а проєкт, що зберігає звучання гурту. Квитки — 500–900 лей.',
-    image: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/opera-chisinau-intrare.jpg',
+    image_credit: {
+      author: 'Z thomas',
+      license: 'CC BY 4.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Opernhaus_Chi%C8%99in%C4%83u_20250406_4.jpg',
+    },
+    image_caption: 'Національний театр опери та балету, де відбувається концерт',
     ticket_url: 'https://livetickets.md/ro/event/560--spirit-of-smokie',
     tags: ['концерт', 'рок', 'трибют'],
     i18n: {
       ru: {
+        image_caption: 'Национальный театр оперы и балета, где проходит концерт',
         title: 'Spirit of Smokie',
         location_name: 'Национальный театр оперы и балета им. Марии Биешу',
         address: 'бул. Штефан чел Маре, 152, Кишинёв',
@@ -6512,6 +6612,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['концерт', 'рок', 'трибьют'],
       },
       ro: {
+        image_caption: 'Teatrul Național de Operă și Balet, unde are loc concertul',
         title: 'Spirit of Smokie',
         location_name: 'Teatrul Național de Operă și Balet „Maria Bieșu”',
         address: 'bd. Ștefan cel Mare 152, Chișinău',
@@ -6539,11 +6640,18 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '350–800 лей',
     free_entry: false,
     description: 'Два вечори зимового концерту Lupii lui Calancea в Палаці Націонал. Разом із гуртом на сцені — Taraful Haitei та запрошені гості; у програмі колядки й зимові традиції в сучасному звучанні. Квитки — 350–800 лей. Діти до 6 років включно проходять безкоштовно на руках у дорослого з квитком; з 7 років потрібен окремий квиток.',
-    image: 'https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/articles/lupii-lui-calancea.jpg',
+    image_credit: {
+      author: 'SimplikeSound',
+      license: 'CC BY-SA 4.0',
+      url: 'https://commons.wikimedia.org/wiki/File:LUPII_lui_Calancea_%C8%99i_Surorile_Osoianu.jpg',
+    },
+    image_caption: 'Lupii lui Calancea разом із сестрами Осояну',
     ticket_url: 'https://iticket.md/ro/event/lupii-lui-calancea-concert-de-iarna',
     tags: ['концерт', 'колядки', 'фолк'],
     i18n: {
       ru: {
+        image_caption: 'Lupii lui Calancea вместе с сёстрами Осояну',
         title: 'Lupii lui Calancea — зимний концерт',
         location_name: 'Национальный дворец «Николае Сулак»',
         address: 'ул. Пушкина, 21, Кишинёв',
@@ -6554,6 +6662,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
         tags: ['концерт', 'колядки', 'фолк'],
       },
       ro: {
+        image_caption: 'Lupii lui Calancea împreună cu Surorile Osoianu',
         title: 'Lupii lui Calancea — Concert de iarnă',
         location_name: 'Palatul Național „Nicolae Sulac”',
         address: 'str. Pușkin 21, Chișinău',
