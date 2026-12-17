@@ -308,6 +308,18 @@ export interface ImageCredit {
   url: string;
 }
 
+/**
+ * A real photograph inside an article, with the attribution its licence
+ * requires. Illustrations never go here — the gallery exists precisely to
+ * show the reader what a place actually looks like.
+ */
+export interface ArticleImage {
+  src: string;
+  /** What the photo shows. Doubles as the alt text, so it must be literal. */
+  caption: string;
+  credit: ImageCredit;
+}
+
 /** Fields of an Article that are worth translating. */
 export interface ArticleTranslation {
   title?: string;
@@ -321,6 +333,11 @@ export interface ArticleTranslation {
    * this the uk list is reused as a fallback.
    */
   keywords?: string[];
+  /**
+   * Captions for `Article.gallery`, in the same order. Only the words are
+   * translated: the photos and their attribution are the same everywhere.
+   */
+  gallery?: string[];
 }
 
 export type ArticleI18n = Partial<Record<Exclude<Locale, 'uk'>, ArticleTranslation>>;
@@ -364,6 +381,8 @@ export interface Article {
    * of the place.
    */
   imageCredit?: ImageCredit;
+  /** Real photographs shown under the text, each with its own attribution. */
+  gallery?: ArticleImage[];
   /**
    * An affiliate partner whose block belongs under this piece. Set it only
    * where the recommendation genuinely follows from the text — a car rental

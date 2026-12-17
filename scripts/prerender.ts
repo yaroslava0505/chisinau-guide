@@ -173,6 +173,17 @@ function articleDetail(article: Article, locale: Locale): string {
     ? `\n    <h2>${esc(t.articles.readAlso)}</h2>\n    ${articleList(more, locale)}`
     : '';
 
+  const galleryBlock = article.gallery?.length
+    ? `\n    ${article.gallery
+        .map(
+          (image) => `<figure>
+      <img src="${esc(image.src)}" alt="${esc(image.caption)}" loading="lazy" />
+      <figcaption>${esc(image.caption)} — ${esc(t.common.photo)}: <a href="${esc(image.credit.url)}" rel="noopener">${esc(image.credit.author)} · ${esc(image.credit.license)}</a></figcaption>
+    </figure>`,
+        )
+        .join('\n    ')}`
+    : '';
+
   // The affiliate block is prerendered too, so the static HTML a crawler sees
   // matches the page a reader sees — and carries the same `sponsored` rel.
   const partnerHref = article.partner ? partnerUrl(article.partner, locale) : null;
@@ -187,7 +198,7 @@ function articleDetail(article: Article, locale: Locale): string {
       : '';
 
   return `${eventBlock}
-    ${paragraphs}${partnerBlock}
+    ${paragraphs}${galleryBlock}${partnerBlock}
     ${
       localizedRelated.length > 0
         ? `<h2>${esc(t.articles.relatedPlacesTitle)}</h2>\n    ${placeList(localizedRelated, locale)}`

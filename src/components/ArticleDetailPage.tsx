@@ -9,6 +9,7 @@ import { ArticleCard } from './ArticleCard';
 import { Breadcrumbs } from './ui/Breadcrumbs';
 import { AdSlot } from './ui/AdSlot';
 import { PartnerCallout } from './ui/PartnerCallout';
+import { ArticleGallery } from './ui/ArticleGallery';
 import { occurrenceLabel } from '../utils/events';
 
 interface ArticleDetailPageProps {
@@ -153,6 +154,10 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
           <p key={index}>{paragraph}</p>
         ))}
       </div>
+
+      {article.gallery && article.gallery.length > 0 && (
+        <ArticleGallery images={article.gallery} />
+      )}
 
       {article.partner && <PartnerCallout partner={article.partner} />}
 

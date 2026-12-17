@@ -316,7 +316,10 @@ export function articleJsonLd(
     publisher: { '@type': 'Organization', name: t.common.siteName },
     mainEntityOfPage: canonical,
     ...(article.keywords?.length ? { keywords: article.keywords.join(', ') } : {}),
-    image: [socialImageUrl(getArticleImage(article))],
+    image: [
+      socialImageUrl(getArticleImage(article)),
+      ...(article.gallery ?? []).map((photo) => absoluteUrl(photo.src)),
+    ],
     ...(places.length > 0
       ? {
           mainEntity: {
