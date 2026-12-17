@@ -6,6 +6,7 @@ export interface PlaceTranslation {
   description?: string;
   subcategory?: string;
   tags?: string[];
+  photo_caption?: string;
 }
 
 /** Fields of a CityEvent that are worth translating. */
@@ -168,6 +169,13 @@ export interface Place {
   /** Approximate prices in MDL as published on the venue's own site or menu. */
   price_range?: { from: number; to: number; kind: PriceKind };
   photos: string[];
+  /**
+   * What the photo shows, when it is not this exact venue — a chain's own
+   * picture of its restaurants rather than of this branch. Shown as the note
+   * on the photo, in place of the "illustrative" label, so a card never
+   * implies more than it has.
+   */
+  photo_caption?: string;
 
   /**
    * Characteristic ratings, 1 to 5.

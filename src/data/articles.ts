@@ -2828,6 +2828,26 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'food',
     image: '/images/articles/mcdonalds-chisinau.jpg',
+    gallery: [
+      {
+        src: '/images/articles/mcdonalds-chisinau-lavash.jpg',
+        caption: 'Сирні кільця з гауди й лаваш — позиції молдовського меню, жовтень 2025 року',
+        credit: {
+          author: 'MOs810',
+          license: 'CC BY 4.0',
+          url: 'https://commons.wikimedia.org/wiki/File:Gouda_rings_and_lavash_in_Chisinau_MacDonalds.jpg',
+        },
+      },
+      {
+        src: '/images/articles/mcdonalds-chisinau-2006.jpg',
+        caption: 'McDonald\'s у центрі Кишинева в серпні 2006 року: на щиті все по 9 лей',
+        credit: {
+          author: 'Dave Proffer',
+          license: 'CC BY 2.0',
+          url: 'https://commons.wikimedia.org/wiki/File:McDonald%27s,_downtown_Chi%C8%99in%C4%83u_-_Flickr_-_Dave_Proffer_(8).jpg',
+        },
+      },
+    ],
     placeSlugs: [
       'mcdonalds-stefan-cel-mare',
       'mcdonalds-unic',
@@ -2867,6 +2887,10 @@ export const INITIAL_ARTICLES: Article[] = [
           'Все 11 ресторанов работают без выходных, в том числе в воскресенье. Первый McDonald\'s в Молдове открылся в апреле 1998 года; за пределами столицы у сети есть ещё один ресторан — в Бельцах, на str. Decebal 130.',
           'Ниже — карточки всех одиннадцати ресторанов с адресом, районом и графиком работы зала.',
         ],
+        gallery: [
+          'Сырные кольца из гауды и лаваш — позиции молдавского меню, октябрь 2025 года',
+          'McDonald\'s в центре Кишинёва в августе 2006 года: на щите всё по 9 леев',
+        ],
       },
       ro: {
         title: 'McDonald\'s în Chișinău: adrese, program și unde McDrive lucrează non-stop',
@@ -2891,6 +2915,10 @@ export const INITIAL_ARTICLES: Article[] = [
           'Telefoanele restaurantelor: Centru — 079 40 11 24, Unic — 060 40 11 55, Mall — 079 40 11 95, Râșcani — 079 40 11 25, Botanica — 079 40 11 26, Zity — 079 40 11 31, Buiucani — 079 40 11 89, Ciocana — 060 40 04 15, Port Mall — 060 40 04 11, Telecentru — 060 40 04 17, Codru — 069 95 54 77.',
           'Toate cele 11 restaurante lucrează fără zile libere, inclusiv duminica. Primul McDonald\'s din Moldova s-a deschis în aprilie 1998; în afara capitalei, rețeaua mai are un restaurant la Bălți, pe str. Decebal 130.',
           'Mai jos sunt fișele tuturor celor unsprezece restaurante, cu adresa, sectorul și programul sălii.',
+        ],
+        gallery: [
+          'Inele de cașcaval gouda și lavaș — produse din meniul moldovenesc, octombrie 2025',
+          'Un McDonald\'s din centrul Chișinăului în august 2006: pe panou totul la 9 lei',
         ],
       },
     },

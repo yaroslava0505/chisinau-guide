@@ -61,16 +61,17 @@ export const PlacePhoto: React.FC<PlacePhotoProps> = ({
     <span className={`relative block overflow-hidden ${className}`}>
       <img
         src={src}
-        alt={real ? alt : illustrationAlt}
+        alt={real ? (place.photo_caption ?? alt) : illustrationAlt}
         loading="lazy"
         className="w-full h-full object-cover"
       />
 
-      {/* Only an illustration carries the note; a real photo needs none. */}
-      {illustration && withNote && (
+      {/* An illustration always carries the note. A real photo needs one only
+          when it isn't of this venue — a chain's own picture, say. */}
+      {withNote && (illustration || place.photo_caption) && (
         <span className={`absolute inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white text-[10px] font-semibold ${noteClassName}`}>
           <ImageOff className="w-3 h-3" aria-hidden="true" />
-          {t.common.illustrative}
+          {illustration ? t.common.illustrative : place.photo_caption}
         </span>
       )}
     </span>

@@ -20,6 +20,7 @@ export function localizePlace(place: Place, locale: Locale): Place {
     name: translation.name || place.name,
     description: translation.description || place.description,
     subcategory: translation.subcategory || place.subcategory,
+    photo_caption: translation.photo_caption || place.photo_caption,
     // Keep both languages' tags so a search term from either one still matches.
     tags: [...(place.tags ?? []), ...(translation.tags ?? [])],
   };
