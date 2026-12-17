@@ -20,6 +20,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { INITIAL_EVENTS, INITIAL_PLACES } from '../src/data/chisinauPlaces';
+import { partnerUrl } from '../src/data/partners';
 import { INITIAL_ARTICLES } from '../src/data/articles';
 import { getDictionary } from '../src/i18n';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, type Locale } from '../src/i18n/types';
@@ -172,8 +173,21 @@ function articleDetail(article: Article, locale: Locale): string {
     ? `\n    <h2>${esc(t.articles.readAlso)}</h2>\n    ${articleList(more, locale)}`
     : '';
 
+  // The affiliate block is prerendered too, so the static HTML a crawler sees
+  // matches the page a reader sees — and carries the same `sponsored` rel.
+  const partnerHref = article.partner ? partnerUrl(article.partner, locale) : null;
+  const partnerBlock =
+    partnerHref && article.partner
+      ? `\n    <aside>
+      <h2>${esc(t.partners[article.partner].title)}</h2>
+      <p>${esc(t.partners[article.partner].text)}</p>
+      <p>${esc(t.partners.disclosure)}</p>
+      <p><a href="${esc(partnerHref)}" rel="sponsored nofollow noopener">${esc(t.partners[article.partner].cta)}</a></p>
+    </aside>`
+      : '';
+
   return `${eventBlock}
-    ${paragraphs}
+    ${paragraphs}${partnerBlock}
     ${
       localizedRelated.length > 0
         ? `<h2>${esc(t.articles.relatedPlacesTitle)}</h2>\n    ${placeList(localizedRelated, locale)}`

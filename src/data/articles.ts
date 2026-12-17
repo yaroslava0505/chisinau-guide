@@ -2215,6 +2215,7 @@ export const INITIAL_ARTICLES: Article[] = [
     ],
     category: 'walks',
     placeSlugs: ['fuior-gourmet-chisinau', 'wine-gogh-puskin'],
+    partner: 'localrent',
     publishedAt: '2026-12-13',
     i18n: {
       ru: {

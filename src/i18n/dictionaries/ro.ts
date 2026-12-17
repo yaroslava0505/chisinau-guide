@@ -515,6 +515,17 @@ export const ro: Dictionary = {
     backToArticles: 'Înapoi la articole',
   },
 
+  partners: {
+    label: 'Recomandare de la partener',
+    disclosure:
+      'Link de afiliere. Dacă închiriezi o mașină prin el, Ghidul Chișinăului primește un comision de la Localrent — prețul tău rămâne același.',
+    localrent: {
+      title: 'Închiriază o mașină în Chișinău',
+      text: 'Spre Orheiul Vechi, Soroca sau crame transportul public circulă rar, așa că majoritatea acestor drumuri se fac cu mașina. Localrent lucrează cu firme locale din Moldova, iar prețul se vede de la început, cu toate taxele.',
+      cta: 'Vezi mașinile și prețurile',
+    },
+  },
+
   categories: {
     remote_work: {
       name: 'Muncă la distanță',

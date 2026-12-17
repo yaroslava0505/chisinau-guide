@@ -41,6 +41,8 @@ export interface PlaceComment {
 }
 
 /** Fields that can be marked as verified on a Place. */
+import type { PartnerId } from './data/partners';
+
 export type ConfirmedField =
   | 'name'
   | 'address'
@@ -362,6 +364,12 @@ export interface Article {
    * of the place.
    */
   imageCredit?: ImageCredit;
+  /**
+   * An affiliate partner whose block belongs under this piece. Set it only
+   * where the recommendation genuinely follows from the text — a car rental
+   * under a day-trips guide, not under every article on the site.
+   */
+  partner?: PartnerId;
   /** ISO date, e.g. `2026-10-20`. */
   publishedAt: string;
   /** Russian and Romanian versions of the text fields. */
