@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { navigate, withLocale } from '../../router';
 import { useLocale } from '../../i18n';
@@ -42,6 +42,10 @@ export const AdSlot: React.FC<AdSlotProps> = ({ slot = DEFAULT_SLOT, compact = f
   const insRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
   const useAdsense = Boolean(CLIENT && slot);
+  // AdSense marks a unit it had nothing to fill as data-ad-status="unfilled".
+  // On a small site that is most of the time, and a reserved empty band under
+  // the word "Advertising" looks like something broke. So the whole block goes.
+  const [unfilled, setUnfilled] = useState(false);
 
   useEffect(() => {
     if (!useAdsense || pushed.current || !insRef.current) return;
@@ -56,13 +60,23 @@ export const AdSlot: React.FC<AdSlotProps> = ({ slot = DEFAULT_SLOT, compact = f
       document.head.appendChild(script);
     }
 
+    const ins = insRef.current;
+    const observer = new MutationObserver(() => {
+      if (ins.getAttribute('data-ad-status') === 'unfilled') setUnfilled(true);
+    });
+    observer.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+
     try {
       ((window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ||= []).push({});
       pushed.current = true;
     } catch {
       // A blocked or failed ad must never break the page around it.
     }
+
+    return () => observer.disconnect();
   }, [useAdsense]);
+
+  if (useAdsense && unfilled) return null;
 
   return (
     <aside className={`space-y-2 ${className}`} aria-label={t.ads.label}>
