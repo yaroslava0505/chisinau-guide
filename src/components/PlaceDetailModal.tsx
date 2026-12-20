@@ -30,6 +30,7 @@ import { PlacePhoto } from './ui/PlacePhoto';
 import { Sheet } from './ui/Sheet';
 import { absoluteUrl, buildPath, categoryPath } from '../router';
 import { Breadcrumbs } from './ui/Breadcrumbs';
+import { AdSlot } from './ui/AdSlot';
 import { useLocale } from '../i18n';
 import {
   atmosphereLabel,
@@ -500,6 +501,8 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
             </p>
           </div>
         </section>
+
+        <AdSlot compact />
 
         <PlaceComments placeId={place.id} />
       </div>

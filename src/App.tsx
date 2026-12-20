@@ -590,6 +590,11 @@ function Guide() {
             }}
             onBackToExplore={() => navigate(withLocale('/', locale))}
           />
+          {/* An empty favourites page is one short line of text: nothing to
+              hang an ad on, and Google counts that as a thin page. */}
+          {favoritePlaces.length > 0 && (
+            <AdSlot compact slot={AD_SLOTS.home} className="max-w-3xl mx-auto pb-8" />
+          )}
         </main>
       ) : isMapActive ? (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-6 flex-1">
@@ -601,6 +606,7 @@ function Guide() {
               onToggleFavorite={toggleFavorite}
             />
           </Suspense>
+          <AdSlot compact slot={AD_SLOTS.home} className="max-w-3xl mx-auto pt-6" />
         </main>
       ) : isPrivacyActive ? (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1">
@@ -621,6 +627,7 @@ function Guide() {
             onSelectEvent={selectEvent}
             onOpenEvents={() => navigate(withLocale('/events', locale))}
           />
+          <AdSlot compact slot={AD_SLOTS.home} className="max-w-3xl mx-auto pb-8" />
         </main>
       ) : isBusinessActive ? (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1">
@@ -629,6 +636,7 @@ function Guide() {
       ) : isArticlesActive ? (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 flex-1">
           <ArticlesSection articles={articles} onSelectArticle={selectArticle} variant="page" />
+          <AdSlot compact slot={AD_SLOTS.article} className="max-w-3xl mx-auto pt-10" />
         </main>
       ) : isArticleActive ? (
         selectedArticle ? (
@@ -817,6 +825,10 @@ function Guide() {
                   </div>
                 )}
               </section>
+            )}
+
+            {!isBrowsingHome && filteredPlaces.length > 0 && (
+              <AdSlot compact slot={AD_SLOTS.home} className="max-w-3xl" />
             )}
 
             {/* The guide that matches this category, at the end of its feed. */}

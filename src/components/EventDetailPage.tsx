@@ -7,6 +7,7 @@ import { useT } from '../i18n';
 import { getEventImage } from '../utils/illustrations';
 import { ArticleCard } from './ArticleCard';
 import { EventCard } from './EventsSection';
+import { AdSlot } from './ui/AdSlot';
 
 interface EventDetailPageProps {
   event: CityEvent;
@@ -146,6 +147,8 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
           </div>
         )}
       </div>
+
+      <AdSlot compact className="max-w-3xl" />
 
       {otherEvents.length > 0 && (
         <section className="space-y-4">

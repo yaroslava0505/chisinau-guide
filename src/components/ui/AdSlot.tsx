@@ -28,10 +28,16 @@ export const AD_SLOTS = {
 interface AdSlotProps {
   /** AdSense slot id for this placement; falls back to the in-house card. */
   slot?: string;
+  /**
+   * A short banner instead of the tall rectangle. For pages where the ad sits
+   * among the content rather than at the end of a read: it has to be visible
+   * without pushing what the reader came for off the screen.
+   */
+  compact?: boolean;
   className?: string;
 }
 
-export const AdSlot: React.FC<AdSlotProps> = ({ slot = DEFAULT_SLOT, className = '' }) => {
+export const AdSlot: React.FC<AdSlotProps> = ({ slot = DEFAULT_SLOT, compact = false, className = '' }) => {
   const { locale, t } = useLocale();
   const insRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
@@ -65,14 +71,14 @@ export const AdSlot: React.FC<AdSlotProps> = ({ slot = DEFAULT_SLOT, className =
       {useAdsense ? (
         <ins
           ref={insRef}
-          className="adsbygoogle block min-h-[280px] w-full"
+          className={`adsbygoogle block w-full ${compact ? 'min-h-[110px]' : 'min-h-[280px]'}`}
           data-ad-client={CLIENT}
           data-ad-slot={slot}
-          data-ad-format="auto"
+          data-ad-format={compact ? 'horizontal' : 'auto'}
           data-full-width-responsive="true"
         />
       ) : (
-        <div className="min-h-[180px] rounded-3xl border border-dashed border-zinc-300 bg-white p-6 flex flex-col justify-center gap-3">
+        <div className={`rounded-3xl border border-dashed border-zinc-300 bg-white p-6 flex flex-col justify-center gap-3 ${compact ? 'min-h-[110px]' : 'min-h-[180px]'}`}>
           <p className="text-lg font-bold text-zinc-900 font-['Outfit',sans-serif]">{t.ads.ownTitle}</p>
           <p className="text-sm text-zinc-600 leading-relaxed max-w-prose">{t.ads.ownText}</p>
           <a
