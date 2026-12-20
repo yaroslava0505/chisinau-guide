@@ -43,40 +43,63 @@ export const AdSlot: React.FC<AdSlotProps> = ({ slot = DEFAULT_SLOT, compact = f
   const pushed = useRef(false);
   const useAdsense = Boolean(CLIENT && slot);
   // AdSense marks a unit it had nothing to fill as data-ad-status="unfilled".
-  // On a small site that is most of the time, and a reserved empty band under
-  // the word "Advertising" looks like something broke. So the whole block goes.
-  const [unfilled, setUnfilled] = useState(false);
+  // The site's own report says that is most of the time — 124 impressions on
+  // 697 page views in a week — and a reserved empty band under the word
+  // "Advertising" looks like something broke. So the whole block goes.
+  const [empty, setEmpty] = useState(false);
 
   useEffect(() => {
-    if (!useAdsense || pushed.current || !insRef.current) return;
-
-    // The library is only fetched when an ad is actually configured.
-    const SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}`;
-    if (!document.querySelector(`script[src^="https://pagead2.googlesyndication.com"]`)) {
-      const script = document.createElement('script');
-      script.src = SRC;
-      script.async = true;
-      script.crossOrigin = 'anonymous';
-      document.head.appendChild(script);
-    }
-
     const ins = insRef.current;
+    if (!useAdsense || !ins) return;
+
+    const status = () => ins.getAttribute('data-ad-status');
+
+    // Three ways the block can turn out empty, and each needs its own check.
+    // AdSense answers "unfilled" — the observer catches it. It answered before
+    // this effect ran — the observer never fires, so we look once right away.
+    // Or nothing answers at all, because an ad blocker ate the script or the
+    // request never came back; then the element just sits there with no answer
+    // on it, so after a few seconds the block is kept only if AdSense has said
+    // in its own words that it put an ad in.
     const observer = new MutationObserver(() => {
-      if (ins.getAttribute('data-ad-status') === 'unfilled') setUnfilled(true);
+      if (status() === 'unfilled') setEmpty(true);
     });
     observer.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+    if (status() === 'unfilled') setEmpty(true);
 
-    try {
-      ((window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ||= []).push({});
-      pushed.current = true;
-    } catch {
-      // A blocked or failed ad must never break the page around it.
+    const deadline = window.setTimeout(() => {
+      if (status() !== 'filled') setEmpty(true);
+    }, 4000);
+
+    // Only the request is once-per-slot. Everything above re-runs freely: an
+    // effect that re-ran must still get its own observer and its own deadline,
+    // or a second run would leave the block with nothing watching it.
+    if (!pushed.current) {
+      // The library is only fetched when an ad is actually configured.
+      const SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}`;
+      if (!document.querySelector('script[src^="https://pagead2.googlesyndication.com"]')) {
+        const script = document.createElement('script');
+        script.src = SRC;
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        document.head.appendChild(script);
+      }
+
+      try {
+        ((window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ||= []).push({});
+        pushed.current = true;
+      } catch {
+        // A blocked or failed ad must never break the page around it.
+      }
     }
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(deadline);
+    };
   }, [useAdsense]);
 
-  if (useAdsense && unfilled) return null;
+  if (useAdsense && empty) return null;
 
   return (
     <aside className={`space-y-2 ${className}`} aria-label={t.ads.label}>
