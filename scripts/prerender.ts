@@ -48,6 +48,7 @@ import { isPastEvent, occurrenceLabel, upcomingEvents } from '../src/utils/event
 import { getEventImage, getPlaceImage } from '../src/utils/illustrations';
 import { dateActivities, dateEvents, dateFood, dateWalks } from '../src/utils/datePlan';
 import { relatedArticles as pickRelatedArticles, relatedEvents as pickRelatedEvents } from '../src/utils/related';
+import { parseArticleBlock, parseInline } from '../src/utils/articleBlocks';
 import type { Article, CategoryId, CityEvent, Place } from '../src/types';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,6 +60,32 @@ const esc = (value: string): string =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+
+const inlineHtml = (text: string): string =>
+  parseInline(text)
+    .map((part) => (part.href ? `<a href="${esc(part.href)}">${esc(part.text)}</a>` : esc(part.text)))
+    .join('');
+
+/** One entry of an article body as HTML — same markers the page itself reads. */
+const bodyBlockHtml = (raw: string, index: number): string => {
+  const block = parseArticleBlock(raw, index);
+  switch (block.type) {
+    case 'h2':
+      return `<h2 id="${block.id}">${esc(block.text)}</h2>`;
+    case 'h3':
+      return `<h3>${esc(block.text)}</h3>`;
+    case 'ul':
+      return `<ul>${block.items.map((item) => `<li>${inlineHtml(item)}</li>`).join('')}</ul>`;
+    case 'ol':
+      return `<ol>${block.items.map((item) => `<li>${inlineHtml(item)}</li>`).join('')}</ol>`;
+    case 'table':
+      return `<table><thead><tr>${block.head.map((cell) => `<th>${esc(cell)}</th>`).join('')}</tr></thead><tbody>${block.rows
+        .map((row) => `<tr>${row.map((cell) => `<td>${inlineHtml(cell)}</td>`).join('')}</tr>`)
+        .join('')}</tbody></table>`;
+    default:
+      return `<p>${inlineHtml(block.text)}</p>`;
+  }
+};
 
 /** `</script>` inside JSON would close the tag it lives in. */
 const jsonLdScript = (data: unknown, id?: string): string =>
@@ -203,9 +230,9 @@ function articleDetail(article: Article, locale: Locale): string {
     </section>`
     : '';
   const paragraphs = [
-    ...article.body.slice(0, mapSplit).map((paragraph) => `<p>${esc(paragraph)}</p>`),
+    ...article.body.slice(0, mapSplit).map((paragraph, index) => bodyBlockHtml(paragraph, index)),
     ...(mapBlock ? [mapBlock] : []),
-    ...article.body.slice(mapSplit).map((paragraph) => `<p>${esc(paragraph)}</p>`),
+    ...article.body.slice(mapSplit).map((paragraph, index) => bodyBlockHtml(paragraph, mapSplit + index)),
   ].join('\n    ');
 
   const source = INITIAL_ARTICLES.find((item) => item.slug === article.slug);

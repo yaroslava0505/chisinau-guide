@@ -17,6 +17,79 @@ const ArticleMap = lazy(() =>
   import('./ui/ArticleMap').then((module) => ({ default: module.ArticleMap })),
 );
 import { occurrenceLabel } from '../utils/events';
+import { parseArticleBlock, parseInline } from '../utils/articleBlocks';
+
+const Inline: React.FC<{ text: string }> = ({ text }) => (
+  <>
+    {parseInline(text).map((part, i) =>
+      part.href ? (
+        <a key={i} href={part.href} className="font-semibold text-rose-600 underline underline-offset-2 hover:text-rose-700">
+          {part.text}
+        </a>
+      ) : (
+        <React.Fragment key={i}>{part.text}</React.Fragment>
+      ),
+    )}
+  </>
+);
+
+/** One entry of `Article.body`: a paragraph, or a heading, list or table. */
+const BodyBlock: React.FC<{ raw: string; index: number }> = ({ raw, index }) => {
+  const block = parseArticleBlock(raw, index);
+  switch (block.type) {
+    case 'h2':
+      return (
+        <h2 id={block.id} className="pt-4 text-2xl font-extrabold text-zinc-900 font-['Outfit',sans-serif]">
+          {block.text}
+        </h2>
+      );
+    case 'h3':
+      return <h3 className="pt-2 text-lg font-bold text-zinc-900">{block.text}</h3>;
+    case 'ul':
+      return (
+        <ul className="list-disc pl-6 space-y-1.5">
+          {block.items.map((item, i) => (
+            <li key={i}><Inline text={item} /></li>
+          ))}
+        </ul>
+      );
+    case 'ol':
+      return (
+        <ol className="list-decimal pl-6 space-y-1.5">
+          {block.items.map((item, i) => (
+            <li key={i}><Inline text={item} /></li>
+          ))}
+        </ol>
+      );
+    case 'table':
+      return (
+        <div className="overflow-x-auto -mx-1">
+          <table className="min-w-full text-sm border-collapse">
+            <thead>
+              <tr>
+                {block.head.map((cell, i) => (
+                  <th key={i} className="text-left font-bold text-zinc-900 border-b-2 border-zinc-200 px-2 py-2 align-bottom">
+                    {cell}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, r) => (
+                <tr key={r} className="border-b border-zinc-100">
+                  {row.map((cell, i) => (
+                    <td key={i} className="px-2 py-2 align-top"><Inline text={cell} /></td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    default:
+      return <p><Inline text={block.text} /></p>;
+  }
+};
 
 interface ArticleDetailPageProps {
   article: Article;
@@ -180,7 +253,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
 
       <div className="space-y-4 text-base text-zinc-700 leading-relaxed">
         {bodyAboveMap.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
+          <BodyBlock key={index} raw={paragraph} index={index} />
         ))}
       </div>
 
@@ -193,7 +266,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
       {bodyBelowMap.length > 0 && (
         <div className="space-y-4 text-base text-zinc-700 leading-relaxed">
           {bodyBelowMap.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
+            <BodyBlock key={index} raw={paragraph} index={mapSplit + index} />
           ))}
         </div>
       )}
