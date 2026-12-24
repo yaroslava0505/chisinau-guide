@@ -7,6 +7,8 @@ export interface PlaceTranslation {
   subcategory?: string;
   tags?: string[];
   photo_caption?: string;
+  /** See `Place.seo_title`. */
+  seo_title?: string;
 }
 
 /** Fields of a CityEvent that are worth translating. */
@@ -176,6 +178,12 @@ export interface Place {
    * implies more than it has.
    */
   photo_caption?: string;
+  /**
+   * Headline for the browser tab and search results, when the default
+   * «name — type» does not say what people search for (an address, a
+   * district, what the place is for). The on-page heading stays the name.
+   */
+  seo_title?: string;
 
   /**
    * Characteristic ratings, 1 to 5.

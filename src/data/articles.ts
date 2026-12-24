@@ -1795,12 +1795,12 @@ export const INITIAL_ARTICLES: Article[] = [
   {
     id: 'article-45',
     slug: 'targul-de-craciun-chisinau-2026',
-    title: 'Різдвяний ярмарок у Кишиневі 2026: коли відкривається і що там буде',
-    seoTitle: 'Різдвяний ярмарок у Кишиневі',
+    title: 'Різдвяний і новорічний ярмарок у Кишиневі 2026–2027: програма, ковзанка, що працює',
+    seoTitle: 'Різдвяний і новорічний ярмарок у Кишиневі до 17 січня',
     excerpt:
       'Ярмарок на PMAN працює з 5 грудня до 17 січня: ковзанка, будиночок Святого Миколая, графік роботи й програма відкриття.',
     body: [
-      'Різдвяний ярмарок у Кишиневі відкривається 5 грудня 2026 року на Площі Великих національних зборів (PMAN) і працює до 17 січня 2027 року. Графік — з 11:00 до 22:00 у робочі дні і з 10:00 до 22:00 у вихідні. Вхід на ярмарок вільний, окремо платиш лише за ковзанку, їжу й атракціони. Організатор — примарія Кишинева.',
+      'Різдвяний ярмарок у Кишиневі відкрився 5 грудня 2026 року на Площі Великих національних зборів (PMAN) і працює до 17 січня 2027 року. Графік — з 11:00 до 22:00 у робочі дні і з 10:00 до 22:00 у вихідні. Вхід на ярмарок вільний, окремо платиш лише за ковзанку, їжу й атракціони. Організатор — примарія Кишинева.',
       'Програма відкриття 5 грудня починається о 17:00 парадом Святих Миколаїв, який вирушає від Академії наук Молдови. О 17:15 запалюють вогні на головній ялинці міста, далі до 21:30 ідуть концерти — від оркестрів і хорів у програмі «Pastel de iarnă» до музичної частини «Chișinăul de iarnă» і діджей-сету ближче до ночі.',
       'Що працює на ярмарку весь місяць: будиночок Святого Миколая — з 11:00 до 17:00 там майстерні святкових листівок, а з 17:00 до 21:30 можна сфотографуватися з Мошулом; ковзанка — сесії приблизно по 40 хвилин, перша починається о 10:10, останні закінчуються о 22:00; намети ремісників із рукодільними прикрасами та подарунками; традиційна їжа й гарячі напої. Повний графік і новини — на офіційному сайті craciun.chisinau.md.',
       'Ярмарок стоїть у самому центрі, тож його легко поєднати з прогулянкою: поруч Публічний сад «Штефан чел Маре» і Соборний парк із кафедральним собором і дзвіницею, а до найближчих кафе й кондитерських — кілька хвилин пішки. Якщо хочеш спланувати весь місяць, подивись добірку «Куди піти в грудні».',
@@ -1814,28 +1814,31 @@ export const INITIAL_ARTICLES: Article[] = [
       'ковзанка Кишинів PMAN',
       'ялинка Кишинів 2026',
       'новорічний Кишинів',
+      'новорічний ярмарок Кишинів',
     ],
     publishedAt: '2026-12-01',
     i18n: {
       ru: {
-        title: 'Рождественская ярмарка в Кишинёве 2026: когда открывается и что там будет',
-        seoTitle: 'Рождественская ярмарка в Кишинёве',
+        title: 'Рождественская и новогодняя ярмарка в Кишинёве 2026–2027: программа, каток, что работает',
+        seoTitle: 'Рождественская и новогодняя ярмарка в Кишинёве до 17 января',
+        keywords: ['рождественская ярмарка Кишинёв', 'новогодняя ярмарка Кишинёв', 'каток PMAN Кишинёв', 'ярмарка в Кишинёве сегодня'],
         excerpt:
           'Ярмарка на PMAN работает с 5 декабря до 17 января: каток, домик Святого Николая, график работы и программа открытия.',
         body: [
-          'Рождественская ярмарка в Кишинёве открывается 5 декабря 2026 года на Площади Великого национального собрания (PMAN) и работает до 17 января 2027 года. График — с 11:00 до 22:00 в рабочие дни и с 10:00 до 22:00 в выходные. Вход на ярмарку свободный, платить нужно только за каток, еду и аттракционы. Организатор — примэрия Кишинёва.',
+          'Рождественская ярмарка в Кишинёве открылась 5 декабря 2026 года на Площади Великого национального собрания (PMAN) и работает до 17 января 2027 года. График — с 11:00 до 22:00 в рабочие дни и с 10:00 до 22:00 в выходные. Вход на ярмарку свободный, платить нужно только за каток, еду и аттракционы. Организатор — примэрия Кишинёва.',
           'Программа открытия 5 декабря начинается в 17:00 парадом Санта-Клаусов, который стартует от Академии наук Молдовы. В 17:15 зажигают огни на главной ёлке города, дальше до 21:30 идут концерты — от оркестров и хоров в программе «Pastel de iarnă» до музыкальной части «Chișinăul de iarnă» и диджей-сета ближе к ночи.',
           'Что работает на ярмарке весь месяц: домик Святого Николая — с 11:00 до 17:00 там мастерские праздничных открыток, а с 17:00 до 21:30 можно сфотографироваться с Мошулом; каток — сеансы примерно по 40 минут, первый начинается в 10:10, последние заканчиваются в 22:00; шатры ремесленников с рукодельными украшениями и подарками; традиционная еда и горячие напитки. Полный график и новости — на официальном сайте craciun.chisinau.md.',
           'Ярмарка стоит в самом центре, так что её легко совместить с прогулкой: рядом Публичный сад «Штефан чел Маре» и Соборный парк с кафедральным собором и колокольней, а до ближайших кафе и кондитерских — несколько минут пешком. Если хочется спланировать весь месяц, посмотрите подборку «Куда пойти в декабре».',
         ],
       },
       ro: {
-        title: 'Târgul de Crăciun din Chișinău 2026: când se deschide și ce găsești acolo',
-        seoTitle: 'Târgul de Crăciun din Chișinău',
+        title: 'Târgul de Crăciun din Chișinău 2026–2027: program, patinoar, ce funcționează',
+        seoTitle: 'Târgul de Crăciun din Chișinău, deschis până pe 17 ianuarie',
+        keywords: ['Târgul de Crăciun Chișinău 2026', 'târg de Anul Nou Chișinău', 'patinoar PMAN Chișinău', 'târg Chișinău program'],
         excerpt:
           'Târgul din PMAN funcționează de pe 5 decembrie până pe 17 ianuarie: patinoar, casa lui Moș Crăciun, orarul și programul inaugurării.',
         body: [
-          'Târgul de Crăciun din Chișinău se deschide pe 5 decembrie 2026 în Piața Marii Adunări Naționale (PMAN) și funcționează până pe 17 ianuarie 2027. Orarul este 11:00–22:00 în zilele lucrătoare și 10:00–22:00 în weekend. Intrarea în târg este liberă — se plătește doar pentru patinoar, mâncare și atracții. Organizator este Primăria Chișinău.',
+          'Târgul de Crăciun din Chișinău s-a deschis pe 5 decembrie 2026 în Piața Marii Adunări Naționale (PMAN) și funcționează până pe 17 ianuarie 2027. Orarul este 11:00–22:00 în zilele lucrătoare și 10:00–22:00 în weekend. Intrarea în târg este liberă — se plătește doar pentru patinoar, mâncare și atracții. Organizator este Primăria Chișinău.',
           'Programul inaugurării din 5 decembrie începe la ora 17:00 cu parada Moșilor Crăciun, care pornește de la Academia de Științe a Moldovei. La 17:15 se aprind luminile pomului principal al orașului, iar până la 21:30 urmează concertele — de la orchestre și coruri în programul „Pastel de iarnă” până la partea muzicală „Chișinăul de iarnă” și un set de DJ spre finalul serii.',
           'Ce funcționează în târg toată luna: casa lui Moș Crăciun — între 11:00 și 17:00 are ateliere de felicitări, iar între 17:00 și 21:30 te poți fotografia cu Moșul; patinoarul — sesiuni de circa 40 de minute, prima începe la 10:10, ultimele se încheie la 22:00; corturile meșterilor populari cu decorațiuni și cadouri lucrate manual; bucate tradiționale și băuturi calde. Orarul complet și noutățile — pe site-ul oficial craciun.chisinau.md.',
           'Târgul este chiar în centru, așa că se combină ușor cu o plimbare: alături se află Grădina Publică „Ștefan cel Mare” și Grădina Catedralei cu catedrala și clopotnița, iar până la cele mai apropiate cafenele și cofetării sunt câteva minute de mers. Dacă vrei să-ți planifici toată luna, vezi selecția „Unde să mergi în decembrie”.',
@@ -3475,6 +3478,860 @@ export const INITIAL_ARTICLES: Article[] = [
           "## Concluzie",
           "Pentru o întâlnire în Chișinău îți trebuie trei lucruri: o masă rezervată, ora la care se închide localul și un plan de plimbare în apropiere. Fișele tuturor localurilor și parcurilor din articol sunt mai jos, iar planul gata făcut al serii, cu afișul, e pe pagina [„Unde mergi la o întâlnire”](/ro/date).",
         ],
+      },
+    },
+  },
+  {
+    id: 'article-65',
+    slug: 'carmen-tv-kyiv-modern-ballet-chisinau-2027',
+    title: 'Балет «CARMEN.TV» у Кишиневі 16 січня 2027: Kyiv Modern-Ballet в Опері',
+    seoTitle: '«CARMEN.TV» у Кишиневі',
+    excerpt:
+      'Дата, час, ціни та що це за вистава: сучасна «Кармен» від Kyiv Modern-Ballet 16 січня.',
+    body: [
+      'Київський театр сучасного танцю Kyiv Modern-Ballet показує балет «CARMEN.TV» у Кишиневі 16 січня 2027 року о 18:00 у Національному театрі опери та балету «Марія Бієшу» (бульвар Штефан чел Маре ші Сфинт, 152). Квитки продаються на LiveTickets, ціни — від 300 до 900 лей.',
+      'Це не класична «Кармен». Лібрето, хореографію й режисуру зробив Радю Поклітару, музика — Жоржа Бізе, а за основу взято новелу Проспера Меріме й оперу Бізе. Головною героїнею стає Мікаела, наречена Хосе: світ любові, ревнощів і самотності глядач бачить її очима.',
+      'Екран телевізора в цій постановці — простір її уяви, де реальність переплітається з фантазією, а бажання й переживання оживають у танці. Вистава складається з двох епізодів і розповідає знайому історію мовою сучасного танцю. За описом організаторів, Kyiv Modern-Ballet — один із найважливіших театрів сучасного танцю в Україні з понад двадцятирічною історією.',
+      'Показ проходить у межах програми «Віденський вальс»: наступного дня, 17 січня, той самий театр на тій самій сцені показує балет «На прекрасному блакитному Дунаї». Якщо хочеться обох вечорів, дати стоять поруч.',
+      'Перед покупкою врахуйте: за умовами сторінки квитки не повертаються, а їхню вартість не відшкодовують. Вікових обмежень і часу відкриття дверей на сторінці не вказано — за потреби уточніть це в організаторів.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/opera-chisinau-fatada.jpg',
+        caption: 'Національний театр опери та балету, де йде вистава',
+        credit: {
+          author: 'Rob from United Kingdom',
+          license: 'CC BY 2.0',
+          url: 'https://commons.wikimedia.org/wiki/File:Opera_and_Ballet_Palace,_Chisinau,_Moldova_(7992620895).jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'carmen-tv-kyiv-modern-ballet-chisinau-2027',
+    keywords: ['CARMEN.TV Кишинів', 'балет Кармен Кишинів 2027', 'Kyiv Modern-Ballet Кишинів', 'квитки на балет Кишинів січень 2027'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'Балет «CARMEN.TV» в Кишинёве 16 января 2027: Kyiv Modern-Ballet в Опере',
+        seoTitle: '«CARMEN.TV» в Кишинёве',
+        excerpt:
+          'Дата, время, цены и что это за спектакль: современная «Кармен» от Kyiv Modern-Ballet 16 января.',
+        keywords: ['CARMEN.TV Кишинёв', 'балет Кармен Кишинёв 2027', 'Kyiv Modern-Ballet Кишинёв', 'билеты на балет Кишинёв январь 2027'],
+        body: [
+          'Киевский театр современного танца Kyiv Modern-Ballet показывает балет «CARMEN.TV» в Кишинёве 16 января 2027 года в 18:00 в Национальном театре оперы и балета «Мария Бьешу» (бульвар Штефан чел Маре ши Сфынт, 152). Билеты продаются на LiveTickets, цены — от 300 до 900 леев.',
+          'Это не классическая «Кармен». Либретто, хореографию и режиссуру сделал Раду Поклитару, музыка — Жоржа Бизе, а за основу взяты новелла Проспера Мериме и опера Бизе. Главной героиней становится Микаэла, невеста Хосе: мир любви, ревности и одиночества зритель видит её глазами.',
+          'Экран телевизора в этой постановке — пространство её воображения, где реальность переплетается с фантазией, а желания и переживания оживают в танце. Спектакль состоит из двух эпизодов и рассказывает знакомую историю языком современного танца. По описанию организаторов, Kyiv Modern-Ballet — один из важнейших театров современного танца в Украине с более чем двадцатилетней историей.',
+          'Показ проходит в рамках программы «Венский вальс»: на следующий день, 17 января, тот же театр на той же сцене показывает балет «На прекрасном голубом Дунае». Если хочется обоих вечеров, даты стоят рядом.',
+          'Перед покупкой учтите: по условиям страницы билеты не возвращаются, а их стоимость не возмещается. Возрастных ограничений и времени открытия дверей на странице не указано — при необходимости уточните это у организаторов.',
+        ],
+        gallery: ['Национальный театр оперы и балета, где идёт спектакль'],
+      },
+      ro: {
+        title: 'Baletul „CARMEN.TV” la Chișinău pe 16 ianuarie 2027: Kyiv Modern-Ballet la Operă',
+        seoTitle: '„CARMEN.TV” la Chișinău',
+        excerpt:
+          'Data, ora, prețurile și ce fel de spectacol este: o „Carmen” contemporană de la Kyiv Modern-Ballet, pe 16 ianuarie.',
+        keywords: ['CARMEN.TV Chișinău', 'balet Carmen Chișinău 2027', 'Kyiv Modern-Ballet Chișinău', 'bilete balet Chișinău ianuarie 2027'],
+        body: [
+          'Teatrul ucrainean de dans contemporan Kyiv Modern-Ballet prezintă baletul „CARMEN.TV” la Chișinău pe 16 ianuarie 2027, la ora 18:00, la Teatrul Național de Operă și Balet „Maria Bieșu” (bd. Ștefan cel Mare și Sfînt 152). Biletele se vând pe LiveTickets, cu prețuri între 300 și 900 de lei.',
+          'Nu este „Carmen” în varianta clasică. Libretul, coregrafia și regia îi aparțin lui Radu Poklitaru, muzica este a lui Georges Bizet, iar punctul de plecare este nuvela lui Prosper Mérimée și opera lui Bizet. Personajul central devine Micaëla, logodnica lui José: lumea iubirii, a geloziei și a singurătății este văzută prin ochii ei.',
+          'Ecranul televizorului din spectacol este spațiul imaginației ei, unde realitatea se împletește cu fantezia, iar dorințele și frământările prind viață prin dans. Spectacolul are două episoade și spune o poveste cunoscută în limbajul dansului contemporan. Potrivit organizatorilor, Kyiv Modern-Ballet este unul dintre cele mai importante teatre de dans contemporan din Ucraina, cu o activitate de peste două decenii.',
+          'Reprezentația face parte din programul „Vals vienez”: a doua zi, pe 17 ianuarie, același teatru prezintă pe aceeași scenă baletul „Pe frumoasa Dunăre albastră”. Dacă vrei ambele seri, datele sunt una lângă alta.',
+          'Înainte de cumpărare, ține cont că, potrivit paginii, biletele nu se returnează, iar valoarea lor nu se rambursează. Pagina nu indică restricții de vârstă și nici ora la care se deschid ușile — dacă ai nevoie de ele, întreabă organizatorii.',
+        ],
+        gallery: ['Teatrul Național de Operă și Balet, unde are loc spectacolul'],
+      },
+    },
+  },
+  {
+    id: 'article-66',
+    slug: 'vals-vienez-kyiv-modern-ballet-chisinau-2027',
+    title: 'Балет «Віденський вальс» у Кишиневі 17 січня 2027: «На прекрасному блакитному Дунаї»',
+    seoTitle: '«Віденський вальс» у Кишиневі',
+    excerpt:
+      'Дата, час, ціни й сюжет: комедійний балет на музику Штрауса від Kyiv Modern-Ballet 17 січня.',
+    body: [
+      'Балет «На прекрасному блакитному Дунаї» у програмі «Віденський вальс» показують у Кишиневі 17 січня 2027 року о 18:00 у Національному театрі опери та балету «Марія Бієшу» (бульвар Штефан чел Маре ші Сфинт, 152). Виступає київський театр сучасного танцю Kyiv Modern-Ballet. Квитки продаються на LiveTickets, ціни — від 300 до 900 лей.',
+      'Це балет у двох діях на музику Йоганна Штрауса, а лібрето, хореографію й режисуру створив Радю Поклітару. Організатори називають його хореографічною комедією: Відень XIX століття з елегантними балами, маскарадами, вишуканими манерами та пишними святами.',
+      'У сюжеті — любовні інтриги, несподівані зустрічі, перевдягання, фліртування та кумедні непорозуміння, а дрібні зради й заплутані стосунки героїв рухають дію вперед. Сучасний танець у виставі поєднується з елегантністю віденського вальсу. Сам хореограф запрошує підготуватися «до максимально несерйозної атмосфери».',
+      'Напередодні, 16 січня, у тому самому театрі Kyiv Modern-Ballet показує «CARMEN.TV» — теж у межах програми «Віденський вальс». Якщо плануєте обидва вечори, ціни на квитки на обидві вистави однакові: від 300 до 900 лей.',
+      'Перед покупкою врахуйте: за умовами сторінки квитки не повертаються, а їхню вартість не відшкодовують. Вікових обмежень і часу відкриття дверей на сторінці не вказано — за потреби уточніть це в організаторів.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/opera-chisinau-fantani.jpg',
+        caption: 'Національний театр опери та балету, де йде вистава',
+        credit: {
+          author: 'Serhio',
+          license: 'Public domain',
+          url: 'https://commons.wikimedia.org/wiki/File:OperaAndBaletPalaceChisinau.JPG',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'vals-vienez-kyiv-modern-ballet-chisinau-2027',
+    keywords: ['Віденський вальс Кишинів', 'балет Штраус Кишинів 2027', 'На прекрасному блакитному Дунаї балет Кишинів', 'квитки на балет Кишинів 17 січня'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'Балет «Венский вальс» в Кишинёве 17 января 2027: «На прекрасном голубом Дунае»',
+        seoTitle: '«Венский вальс» в Кишинёве',
+        excerpt:
+          'Дата, время, цены и сюжет: комедийный балет на музыку Штрауса от Kyiv Modern-Ballet 17 января.',
+        keywords: ['Венский вальс Кишинёв', 'балет Штраус Кишинёв 2027', 'На прекрасном голубом Дунае балет Кишинёв', 'билеты на балет Кишинёв 17 января'],
+        body: [
+          'Балет «На прекрасном голубом Дунае» в программе «Венский вальс» показывают в Кишинёве 17 января 2027 года в 18:00 в Национальном театре оперы и балета «Мария Бьешу» (бульвар Штефан чел Маре ши Сфынт, 152). Выступает киевский театр современного танца Kyiv Modern-Ballet. Билеты продаются на LiveTickets, цены — от 300 до 900 леев.',
+          'Это балет в двух актах на музыку Иоганна Штрауса, а либретто, хореографию и режиссуру создал Раду Поклитару. Организаторы называют его хореографической комедией: Вена XIX века с элегантными балами, маскарадами, изысканными манерами и пышными праздниками.',
+          'В сюжете — любовные интриги, неожиданные встречи, переодевания, флирт и забавные недоразумения, а мелкие измены и запутанные отношения героев двигают действие вперёд. Современный танец в спектакле соединяется с элегантностью венского вальса. Сам хореограф предлагает подготовиться «к максимально несерьёзной атмосфере».',
+          'Накануне, 16 января, в том же театре Kyiv Modern-Ballet показывает «CARMEN.TV» — тоже в рамках программы «Венский вальс». Если планируете оба вечера, цены на билеты на оба спектакля одинаковы: от 300 до 900 леев.',
+          'Перед покупкой учтите: по условиям страницы билеты не возвращаются, а их стоимость не возмещается. Возрастных ограничений и времени открытия дверей на странице не указано — при необходимости уточните это у организаторов.',
+        ],
+        gallery: ['Национальный театр оперы и балета, где идёт спектакль'],
+      },
+      ro: {
+        title: 'Baletul „Vals vienez” la Chișinău pe 17 ianuarie 2027: „Pe frumoasa Dunăre albastră”',
+        seoTitle: '„Vals vienez” la Chișinău',
+        excerpt:
+          'Data, ora, prețurile și subiectul: un balet-comedie pe muzica lui Strauss, de la Kyiv Modern-Ballet, pe 17 ianuarie.',
+        keywords: ['Vals vienez Chișinău', 'balet Strauss Chișinău 2027', 'Pe frumoasa Dunăre albastră balet Chișinău', 'bilete balet Chișinău 17 ianuarie'],
+        body: [
+          'Baletul „Pe frumoasa Dunăre albastră”, din programul „Vals vienez”, se joacă la Chișinău pe 17 ianuarie 2027, la ora 18:00, la Teatrul Național de Operă și Balet „Maria Bieșu” (bd. Ștefan cel Mare și Sfînt 152). Vine teatrul ucrainean de dans contemporan Kyiv Modern-Ballet. Biletele se vând pe LiveTickets, cu prețuri între 300 și 900 de lei.',
+          'Este un balet în două acte pe muzica lui Johann Strauss, iar libretul, coregrafia și regia îi aparțin lui Radu Poklitaru. Organizatorii îl numesc o comedie coregrafică: Viena secolului al XIX-lea, cu baluri elegante, mascarade, maniere rafinate și petreceri fastuoase.',
+          'În poveste sunt intrigi amoroase, întâlniri neașteptate, deghizări, flirturi și neînțelegeri amuzante, iar micile infidelități și relațiile încurcate ale personajelor împing acțiunea înainte. Dansul contemporan se îmbină în spectacol cu eleganța valsului vienez. Coregraful însuși îndeamnă publicul să se pregătească „pentru o atmosferă cât se poate de neserioasă”.',
+          'În ziua precedentă, pe 16 ianuarie, în același teatru Kyiv Modern-Ballet prezintă „CARMEN.TV” — tot în cadrul programului „Vals vienez”. Dacă vrei ambele seri, prețurile biletelor sunt aceleași la ambele spectacole: între 300 și 900 de lei.',
+          'Înainte de cumpărare, ține cont că, potrivit paginii, biletele nu se returnează, iar valoarea lor nu se rambursează. Pagina nu indică restricții de vârstă și nici ora la care se deschid ușile — dacă ai nevoie de ele, întreabă organizatorii.',
+        ],
+        gallery: ['Teatrul Național de Operă și Balet, unde are loc spectacolul'],
+      },
+    },
+  },
+  {
+    id: 'article-67',
+    slug: 'bug-mafia-chisinau-2027',
+    title: 'B.U.G. Mafia у Кишиневі 5 лютого 2027: концерт на Chișinău Arena',
+    seoTitle: 'B.U.G. Mafia у Кишиневі',
+    excerpt:
+      'Дата, час, ціни, вікові правила й дорога до арени — усе про концерт B.U.G. Mafia 5 лютого.',
+    body: [
+      'Румунський хіп-хоп гурт B.U.G. Mafia виступає в Кишиневі 5 лютого 2027 року на Chișinău Arena (Каля Орхеюлуй, 130, Стеучень). Двері відчиняються о 18:00, початок о 20:00. Квитки продаються на LiveTickets, ціни — від 400 до 24 000 лей.',
+      'У рекламному описі гурт (Caddillac, Tata Vlad, Uzzi) названо найвідомішим хіп-хоп колективом Румунії, а його канал на YouTube, за цим описом, налічує понад 1,95 млн підписників. Серед хітів останніх років організатори згадують «8 Zile Din 7», «Să Cânte Trompetele», «Pe Coastă» і «Bani, Bani, Bani». Також гурт готує новий альбом «Artă și Precizie» і вже випустив кілька синглів.',
+      'Квитки на арені діляться на трибуни та танцпол (GA). Різниця в ціні велика — від 400 до 24 000 лей, тож перед купівлею дивіться на LiveTickets, що входить у кожну категорію. До арени ходять тролейбус 32 та автобуси 2, 37, 47, 48, 52, з центру це приблизно 30–40 хвилин.',
+      'Вікові правила на сторінці такі: позначка 15+, а подія може містити слова чи візуальні елементи, неприйнятні для неповнолітніх; особам до 18 років радять приходити з дорослим. Дітям до 3 років вхід заборонено; 3–11 років — лише на трибуни, з дорослим, у якого теж є дійсний квиток, на танцпол не пускають; 12–15 років — з дорослим із квитком, на трибуни або танцпол. Позначка 15+ і ці правила на сторінці трохи розходяться, тому вік дитини краще уточнити в організаторів.',
+      'Квиток можна повернути протягом 24 годин після купівлі, а також якщо концерт скасовано чи перенесено; сервісний збір не повертається. Це варто знати до оплати.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/chisinau-arena-concert.jpg',
+        caption: 'Зал Chișinău Arena під час заходу',
+        credit: {
+          author: 'Gikü',
+          license: 'CC0',
+          url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u,_interior_-_dec_2025_-_02.jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'bug-mafia-chisinau-2027',
+    keywords: ['B.U.G. Mafia Кишинів', 'B.U.G. Mafia концерт Кишинів 2027', 'квитки B.U.G. Mafia Кишинів', 'Chișinău Arena 5 лютого'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'B.U.G. Mafia в Кишинёве 5 февраля 2027: концерт на Chișinău Arena',
+        seoTitle: 'B.U.G. Mafia в Кишинёве',
+        excerpt:
+          'Дата, время, цены, возрастные правила и дорога до арены — всё о концерте B.U.G. Mafia 5 февраля.',
+        keywords: ['B.U.G. Mafia Кишинёв', 'B.U.G. Mafia концерт Кишинёв 2027', 'билеты B.U.G. Mafia Кишинёв', 'Chișinău Arena 5 февраля'],
+        body: [
+          'Румынская хип-хоп группа B.U.G. Mafia выступает в Кишинёве 5 февраля 2027 года на Chișinău Arena (Каля Орхеюлуй, 130, Стэучень). Двери открываются в 18:00, начало в 20:00. Билеты продаются на LiveTickets, цены — от 400 до 24 000 леев.',
+          'В рекламном описании группа (Caddillac, Tata Vlad, Uzzi) названа самым известным хип-хоп коллективом Румынии, а её канал на YouTube, по этому описанию, насчитывает более 1,95 млн подписчиков. Среди хитов последних лет организаторы упоминают «8 Zile Din 7», «Să Cânte Trompetele», «Pe Coastă» и «Bani, Bani, Bani». Также группа готовит новый альбом «Artă și Precizie» и уже выпустила несколько синглов.',
+          'Билеты на арене делятся на трибуны и танцпол (GA). Разница в цене большая — от 400 до 24 000 леев, поэтому перед покупкой смотрите на LiveTickets, что входит в каждую категорию. До арены ходят троллейбус 32 и автобусы 2, 37, 47, 48, 52, из центра это примерно 30–40 минут.',
+          'Возрастные правила на странице такие: отметка 15+, а событие может содержать слова или визуальные элементы, неподходящие для несовершеннолетних; лицам до 18 лет советуют приходить со взрослым. Детям до 3 лет вход запрещён; 3–11 лет — только на трибуны, со взрослым, у которого тоже есть действующий билет, на танцпол не пускают; 12–15 лет — со взрослым с билетом, на трибуны или танцпол. Отметка 15+ и эти правила на странице немного расходятся, поэтому возраст ребёнка лучше уточнить у организаторов.',
+          'Билет можно вернуть в течение 24 часов после покупки, а также если концерт отменён или перенесён; сервисный сбор не возвращается. Это стоит знать до оплаты.',
+        ],
+        gallery: ['Зал Chișinău Arena во время мероприятия'],
+      },
+      ro: {
+        title: 'B.U.G. Mafia la Chișinău pe 5 februarie 2027: concert la Chișinău Arena',
+        seoTitle: 'B.U.G. Mafia la Chișinău',
+        excerpt:
+          'Data, ora, prețurile, regulile de vârstă și drumul până la arenă — tot despre concertul B.U.G. Mafia din 5 februarie.',
+        keywords: ['B.U.G. Mafia Chișinău', 'B.U.G. Mafia concert Chișinău 2027', 'bilete B.U.G. Mafia Chișinău', 'Chișinău Arena 5 februarie'],
+        body: [
+          'Trupa românească de hip-hop B.U.G. Mafia cântă la Chișinău pe 5 februarie 2027, la Chișinău Arena (Calea Orheiului 130, Stăuceni). Ușile se deschid la 18:00, iar concertul începe la 20:00. Biletele se vând pe LiveTickets, cu prețuri între 400 și 24 000 de lei.',
+          'În descrierea de prezentare, trupa (Caddillac, Tata Vlad, Uzzi) este numită cea mai cunoscută formație hip-hop din România, iar canalul ei de YouTube are, potrivit descrierii, peste 1,95 milioane de abonați. Printre hiturile ultimilor ani, organizatorii menționează „8 Zile Din 7”, „Să Cânte Trompetele”, „Pe Coastă” și „Bani, Bani, Bani”. Trupa pregătește și un nou album, „Artă și Precizie”, și a lansat deja câteva single-uri.',
+          'Biletele la arenă se împart între tribune și zona GA. Diferența de preț este mare — de la 400 la 24 000 de lei — așa că, înainte de cumpărare, vezi pe LiveTickets ce include fiecare categorie. Până la arenă circulă troleibuzul 32 și autobuzele 2, 37, 47, 48, 52, iar din centru durează circa 30–40 de minute.',
+          'Regulile de vârstă de pe pagină sunt următoarele: vârsta indicată este 15+, iar evenimentul poate include elemente verbale sau vizuale nepotrivite pentru minori; persoanelor sub 18 ani li se recomandă să vină însoțite de un adult. Copiii sub 3 ani nu au acces; cei de 3–11 ani intră doar în tribune, cu un adult care are la rândul lui bilet valabil, nu și în zona GA; cei de 12–15 ani intră cu un adult cu bilet, fie în tribune, fie în zona GA. Mențiunea 15+ și aceste reguli se contrazic puțin pe pagină, așa că vârsta copilului merită confirmată cu organizatorii.',
+          'Biletul poate fi returnat în 24 de ore de la cumpărare, precum și dacă evenimentul este anulat sau reprogramat; taxa de serviciu nu se rambursează. Merită să știi asta înainte de plată.',
+        ],
+        gallery: ['Sala Chișinău Arena în timpul unui eveniment'],
+      },
+    },
+  },
+  {
+    id: 'article-68',
+    slug: 'four-italian-tenors-chisinau-2027',
+    title: 'The Four Italian Tenors у Кишиневі 5 лютого 2027: концерт із симфонічним оркестром',
+    seoTitle: 'The Four Italian Tenors у Кишиневі',
+    excerpt:
+      'Дата, час, ціни, склад квартету й програма: італійські тенори вперше в Кишиневі 5 лютого.',
+    body: [
+      'Італійський вокальний квартет The Four Italian Tenors уперше виступає в Кишиневі 5 лютого 2027 року о 19:00 у Національному палаці «Ніколає Сулак» (вул. Пушкіна, 21). Концерт відбудеться у супроводі симфонічного оркестру. Квитки продаються на LiveTickets, ціни — від 400 до 900 лей.',
+      'У квартеті співають чотири тенори: Уго Тарквіні (Ugo Tarquini), Джанні Леччезе (Gianni Leccese), Алессандро Фантоні (Alessandro Fantoni) й Анджело Форте (Angelo Forte). За описом організаторів, їхні голоси звучали в Європі, США та Азії, а за роки роботи квартет дав понад 140 концертів по всьому світу.',
+      'Програма, за анонсом, складається з чотирьох блоків: шедеври італійської опери, відомі неаполітанські пісні, всесвітньо відомі хіти та улюблені мелодії в симфонічних аранжуваннях. Конкретного переліку творів організатори не публікують, тож кожну позицію вечора заздалегідь назвати не можна.',
+      'Ціновий діапазон тут помірний: від 400 до 900 лей, що для концерту з симфонічним оркестром на великій сцені порівняно доступно. Усі ціни — зі сторінки LiveTickets; наявність місць у кожному секторі перевіряйте там само.',
+      'Перед покупкою врахуйте: за умовами сторінки квитки не повертаються, а їхню вартість не відшкодовують. Вікових обмежень і часу відкриття дверей на сторінці не вказано — за потреби уточніть це в організаторів.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/palatul-national-chisinau.jpg',
+        caption: 'Національний палац ім. Ніколае Сулака, де проходить захід',
+        credit: {
+          author: 'Tomasz Bladyniec',
+          license: 'CC BY 4.0',
+          url: 'https://commons.wikimedia.org/wiki/File:Palatul_Na%C8%9Bional,_Chi%C8%99in%C4%83u.jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'four-italian-tenors-chisinau-2027',
+    keywords: ['The Four Italian Tenors Кишинів', 'італійські тенори Кишинів 2027', 'концерт Національний палац Кишинів лютий 2027', 'квитки Four Italian Tenors'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'The Four Italian Tenors в Кишинёве 5 февраля 2027: концерт с симфоническим оркестром',
+        seoTitle: 'The Four Italian Tenors в Кишинёве',
+        excerpt:
+          'Дата, время, цены, состав квартета и программа: итальянские тенора впервые в Кишинёве 5 февраля.',
+        keywords: ['The Four Italian Tenors Кишинёв', 'итальянские тенора Кишинёв 2027', 'концерт Национальный дворец Кишинёв февраль 2027', 'билеты Four Italian Tenors'],
+        body: [
+          'Итальянский вокальный квартет The Four Italian Tenors впервые выступает в Кишинёве 5 февраля 2027 года в 19:00 в Национальном дворце «Николае Сулак» (ул. Пушкина, 21). Концерт пройдёт в сопровождении симфонического оркестра. Билеты продаются на LiveTickets, цены — от 400 до 900 леев.',
+          'В квартете поют четыре тенора: Уго Тарквини (Ugo Tarquini), Джанни Леччезе (Gianni Leccese), Алессандро Фантони (Alessandro Fantoni) и Анджело Форте (Angelo Forte). По описанию организаторов, их голоса звучали в Европе, США и Азии, а за годы работы квартет дал более 140 концертов по всему миру.',
+          'Программа, по анонсу, состоит из четырёх блоков: шедевры итальянской оперы, известные неаполитанские песни, всемирно известные хиты и любимые мелодии в симфонических аранжировках. Конкретный перечень произведений организаторы не публикуют, так что заранее назвать каждую позицию вечера нельзя.',
+          'Ценовой диапазон здесь умеренный: от 400 до 900 леев, что для концерта с симфоническим оркестром на большой сцене сравнительно доступно. Все цены — со страницы LiveTickets; наличие мест в каждом секторе проверяйте там же.',
+          'Перед покупкой учтите: по условиям страницы билеты не возвращаются, а их стоимость не возмещается. Возрастных ограничений и времени открытия дверей на странице не указано — при необходимости уточните это у организаторов.',
+        ],
+        gallery: ['Национальный дворец им. Николае Сулака, где проходит мероприятие'],
+      },
+      ro: {
+        title: 'The Four Italian Tenors la Chișinău pe 5 februarie 2027: concert cu orchestră simfonică',
+        seoTitle: 'The Four Italian Tenors la Chișinău',
+        excerpt:
+          'Data, ora, prețurile, componența cvartetului și programul: tenorii italieni, prima dată la Chișinău, pe 5 februarie.',
+        keywords: ['The Four Italian Tenors Chișinău', 'tenori italieni Chișinău 2027', 'concert Palatul Național Chișinău februarie 2027', 'bilete Four Italian Tenors'],
+        body: [
+          'Cvartetul vocal italian The Four Italian Tenors cântă pentru prima dată la Chișinău pe 5 februarie 2027, la ora 19:00, la Palatul Național „Nicolae Sulac” (str. Pușkin 21). Concertul va avea loc cu acompaniament de orchestră simfonică. Biletele se vând pe LiveTickets, cu prețuri între 400 și 900 de lei.',
+          'În cvartet cântă patru tenori: Ugo Tarquini, Gianni Leccese, Alessandro Fantoni și Angelo Forte. Potrivit organizatorilor, vocile lor au fost auzite în Europa, în SUA și în Asia, iar de-a lungul carierei cvartetul a susținut peste 140 de concerte în lume.',
+          'Programul, conform anunțului, are patru componente: capodopere ale operei italiene, cântece napolitane celebre, hituri cunoscute în toată lumea și melodii îndrăgite în aranjamente simfonice. Organizatorii nu publică o listă exactă a pieselor, așa că nu se poate anunța dinainte fiecare punct al serii.',
+          'Intervalul de prețuri este moderat: de la 400 la 900 de lei, ceea ce, pentru un concert cu orchestră simfonică pe o scenă mare, este relativ accesibil. Toate prețurile sunt de pe pagina LiveTickets; tot acolo poți verifica locurile disponibile în fiecare sector.',
+          'Înainte de cumpărare, ține cont că, potrivit paginii, biletele nu se returnează, iar valoarea lor nu se rambursează. Pagina nu indică restricții de vârstă și nici ora la care se deschid ușile — dacă ai nevoie de ele, întreabă organizatorii.',
+        ],
+        gallery: ['Palatul Național „Nicolae Sulac”, unde are loc evenimentul'],
+      },
+    },
+  },
+  {
+    id: 'article-69',
+    slug: 'janaga-chisinau-2027',
+    title: 'JANAGA у Кишиневі 6 лютого 2027: перший сольний концерт на Chișinău Arena',
+    seoTitle: 'JANAGA у Кишиневі',
+    excerpt:
+      'Дата, час, ціни, вікові правила й дорога до арени — усе про сольний концерт JANAGA 6 лютого.',
+    body: [
+      'JANAGA виступає в Кишиневі 6 лютого 2027 року на Chișinău Arena (Каля Орхеюлуй, 130, Стеучень) із першим сольним концертом у місті. Двері відчиняються о 17:00, початок о 19:00. Квитки продаються на LiveTickets, ціни — від 600 до 18 000 лей.',
+      'Концерт організовує PRIME FEST. За описом організаторів, це близько 90 хвилин наживо: найпопулярніші треки JANAGA у виставі, створеній спеціально для цього вечора. Про гостей чи розігрів у анонсі не йдеться, тож їх не вигадуємо.',
+      'Вікові правила на сторінці чіткі. Дітям до 7 років (включно) вхід заборонено. Діти 8–14 років потребують квитка на трибуни й дорослого, який теж має квиток на трибуни. З 15 років можна купувати квиток у будь-яку зону, супровід дорослого не потрібен.',
+      'Дорога: до Chișinău Arena ходять тролейбус 32 і автобуси 2, 37, 47, 48, 52, з центру це приблизно 30–40 хвилин. Двері відчиняються за дві години до початку, тож на вхід краще не поспішати в останню хвилину: потрібен дійсний електронний чи друкований квиток.',
+      'Умови квитків такі: кожен дозволяє один вхід — після сканування повторно використати його не можна. Куплені квитки не повертаються й не відшкодовуються, окрім скасування концерту чи інших випадків, які передбачає законодавство. Організатор залишає за собою право на розумні зміни у програмі та часі.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/chisinau-arena-sala.jpg',
+        caption: 'Зал Chișinău Arena під час заходу',
+        credit: {
+          author: 'Gikü',
+          license: 'CC0',
+          url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u,_interior_-_dec_2025_-_01.jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'janaga-chisinau-2027',
+    keywords: ['JANAGA Кишинів', 'JANAGA концерт Кишинів 2027', 'квитки JANAGA Кишинів', 'PRIME FEST Chișinău Arena 6 лютого'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'JANAGA в Кишинёве 6 февраля 2027: первый сольный концерт на Chișinău Arena',
+        seoTitle: 'JANAGA в Кишинёве',
+        excerpt:
+          'Дата, время, цены, возрастные правила и дорога до арены — всё о сольном концерте JANAGA 6 февраля.',
+        keywords: ['JANAGA Кишинёв', 'JANAGA концерт Кишинёв 2027', 'билеты JANAGA Кишинёв', 'PRIME FEST Chișinău Arena 6 февраля'],
+        body: [
+          'JANAGA выступает в Кишинёве 6 февраля 2027 года на Chișinău Arena (Каля Орхеюлуй, 130, Стэучень) с первым сольным концертом в городе. Двери открываются в 17:00, начало в 19:00. Билеты продаются на LiveTickets, цены — от 600 до 18 000 леев.',
+          'Концерт организует PRIME FEST. По описанию организаторов, это около 90 минут вживую: самые популярные треки JANAGA в постановке, созданной специально для этого вечера. О гостях или разогреве в анонсе не говорится, так что мы их не придумываем.',
+          'Возрастные правила на странице чёткие. Детям до 7 лет (включительно) вход запрещён. Дети 8–14 лет нуждаются в билете на трибуны и во взрослом, у которого тоже есть билет на трибуны. С 15 лет можно покупать билет в любую зону, сопровождение взрослого не требуется.',
+          'Дорога: до Chișinău Arena ходят троллейбус 32 и автобусы 2, 37, 47, 48, 52, из центра это примерно 30–40 минут. Двери открываются за два часа до начала, так что на вход лучше не спешить в последнюю минуту: нужен действующий электронный или печатный билет.',
+          'Условия билетов такие: каждый даёт один вход — после сканирования повторно использовать его нельзя. Купленные билеты не возвращаются и не возмещаются, кроме случаев отмены концерта или иных случаев, предусмотренных законодательством. Организатор оставляет за собой право на разумные изменения в программе и времени.',
+        ],
+        gallery: ['Зал Chișinău Arena во время мероприятия'],
+      },
+      ro: {
+        title: 'JANAGA la Chișinău pe 6 februarie 2027: primul concert solo la Chișinău Arena',
+        seoTitle: 'JANAGA la Chișinău',
+        excerpt:
+          'Data, ora, prețurile, regulile de vârstă și drumul până la arenă — tot despre concertul solo JANAGA din 6 februarie.',
+        keywords: ['JANAGA Chișinău', 'JANAGA concert Chișinău 2027', 'bilete JANAGA Chișinău', 'PRIME FEST Chișinău Arena 6 februarie'],
+        body: [
+          'JANAGA cântă la Chișinău pe 6 februarie 2027, la Chișinău Arena (Calea Orheiului 130, Stăuceni), cu primul său concert solo în oraș. Ușile se deschid la 17:00, iar concertul începe la 19:00. Biletele se vând pe LiveTickets, cu prețuri între 600 și 18 000 de lei.',
+          'Concertul este organizat de PRIME FEST. Potrivit organizatorilor, vor fi circa 90 de minute live: cele mai populare piese ale lui JANAGA, într-o producție creată special pentru această seară. Anunțul nu menționează invitați sau deschidere, așa că nu inventăm niciunul.',
+          'Regulile de vârstă de pe pagină sunt clare. Copiii de până la 7 ani (inclusiv) nu au acces. Cei de 8–14 ani au nevoie de bilet la tribune și de un adult care are, la rândul lui, bilet la tribune. De la 15 ani se poate cumpăra bilet în orice zonă, fără însoțitor adult.',
+          'Drumul: până la Chișinău Arena circulă troleibuzul 32 și autobuzele 2, 37, 47, 48, 52, iar din centru durează circa 30–40 de minute. Ușile se deschid cu două ore înainte de început, deci nu are rost să te grăbești în ultimul moment la intrare; este nevoie de un bilet valabil, electronic sau tipărit.',
+          'Condițiile biletelor: fiecare permite o singură intrare — după scanare, nu mai poate fi folosit. Biletele cumpărate nu se returnează și nu se rambursează, cu excepția anulării concertului sau a altor cazuri prevăzute de lege. Organizatorul își rezervă dreptul la modificări rezonabile ale programului și orei.',
+        ],
+        gallery: ['Sala Chișinău Arena în timpul unui eveniment'],
+      },
+    },
+  },
+  {
+    id: 'article-70',
+    slug: 'ne-prosto-einaudi-chisinau-2027',
+    title: 'Ne Prosto Orchestra у Кишиневі 6 лютого: вечір музики Людовіко Einaudi',
+    seoTitle: 'Ne Prosto Orchestra у Кишиневі',
+    excerpt:
+      'Дата, час, ціни на квитки й програма камерного концерту в Національному палаці 6 лютого 2027 року.',
+    body: [
+      'Ne Prosto Orchestra виступає в Кишиневі 6 лютого 2027 року о 18:00 у Національному палаці «Ніколає Сулак» (вул. Пушкіна, 21). Це камерний вечір «Ludovico Einaudi»: його грають провідні музиканти оркестру. Квитки продаються на LiveTickets, ціни — від 350 до 1 100 лей.',
+      'Концерт присвячений творам сучасних композиторів. За словами організаторів, прозвучать одні з найулюбленіших п\'єс Yiruma, Max Richter, Yann Tiersen і, звісно, Ludovico Einaudi. Це живий інструментальний вечір без вокалу — його варто обирати, якщо хочеться спокійної музики для вечора поруч із близькими.',
+      'Програму ще можуть доповнити: на сторінці квитків прямо сказано, що вона буде розширена, тому остаточний список творів краще перевірити ближче до дати. Виконують її музиканти Ne Prosto Soloists — провідні солісти оркестру в камерному складі.',
+      'Практична частина. Місць у залі обмежена кількість, тож із квитками краще не зволікати. Правило повернення суворе: придбані квитки не повертаються, а їхня вартість не відшкодовується — це прямо вказано на LiveTickets. Вікових обмежень на сторінці події не вказано, тож для відвідування з дітьми перепитайте організаторів.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/palatul-national-chisinau.jpg',
+        caption: 'Національний палац ім. Ніколае Сулака, де проходить захід',
+        credit: {
+          author: 'Tomasz Bladyniec',
+          license: 'CC BY 4.0',
+          url: 'https://commons.wikimedia.org/wiki/File:Palatul_Na%C8%9Bional,_Chi%C8%99in%C4%83u.jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'ne-prosto-einaudi-chisinau-2027',
+    keywords: ['Ne Prosto Orchestra Кишинів', 'концерт Ludovico Einaudi Кишинів', 'концерти Кишинів лютий 2027', 'Національний палац Кишинів 6 лютого'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'Ne Prosto Orchestra в Кишинёве 6 февраля: вечер музыки Людовико Эйнауди',
+        seoTitle: 'Ne Prosto Orchestra в Кишинёве',
+        excerpt:
+          'Дата, время, цены на билеты и программа камерного концерта в Национальном дворце 6 февраля 2027 года.',
+        keywords: ['Ne Prosto Orchestra Кишинёв', 'концерт Ludovico Einaudi Кишинёв', 'концерты Кишинёв февраль 2027', 'Национальный дворец Кишинёв 6 февраля'],
+        body: [
+          'Ne Prosto Orchestra выступает в Кишинёве 6 февраля 2027 года в 18:00 в Национальном дворце «Николае Сулак» (ул. Пушкина, 21). Это камерный вечер «Ludovico Einaudi»: его играют ведущие музыканты оркестра. Билеты продаются на LiveTickets, цены — от 350 до 1 100 леев.',
+          'Концерт посвящён произведениям современных композиторов. По словам организаторов, прозвучат одни из самых любимых пьес Yiruma, Max Richter, Yann Tiersen и, конечно, Ludovico Einaudi. Это живой инструментальный вечер без вокала — его стоит выбирать, если хочется спокойной музыки для вечера рядом с близкими.',
+          'Программу ещё могут дополнить: на странице билетов прямо сказано, что она будет расширена, поэтому окончательный список произведений лучше уточнить ближе к дате. Исполняют её музыканты Ne Prosto Soloists — ведущие солисты оркестра в камерном составе.',
+          'Практическая часть. Мест в зале ограниченное количество, так что с билетами лучше не тянуть. Правило возврата строгое: купленные билеты не возвращаются, а их стоимость не возмещается — это прямо указано на LiveTickets. Возрастных ограничений на странице события нет, поэтому для визита с детьми уточните у организаторов.',
+        ],
+        gallery: ['Национальный дворец им. Николае Сулака, где проходит мероприятие'],
+      },
+      ro: {
+        title: 'Ne Prosto Orchestra la Chișinău pe 6 februarie: seară Ludovico Einaudi',
+        seoTitle: 'Ne Prosto Orchestra la Chișinău',
+        excerpt:
+          'Data, ora, prețurile biletelor și programul concertului de cameră de la Palatul Național din 6 februarie 2027.',
+        keywords: ['Ne Prosto Orchestra Chișinău', 'concert Ludovico Einaudi Chișinău', 'concerte Chișinău februarie 2027', 'Palatul Național Chișinău 6 februarie'],
+        body: [
+          'Ne Prosto Orchestra cântă la Chișinău pe 6 februarie 2027, la ora 18:00, la Palatul Național „Nicolae Sulac” (Strada Pușkin 21). Este o seară de cameră „Ludovico Einaudi”, interpretată de muzicienii de frunte ai orchestrei. Biletele se vând pe LiveTickets, cu prețuri de la 350 la 1 100 de lei.',
+          'Concertul este dedicat operelor unor compozitori contemporani. Potrivit organizatorilor, vor fi cântate unele dintre cele mai îndrăgite lucrări de Yiruma, Max Richter, Yann Tiersen și, desigur, Ludovico Einaudi. Este o seară instrumentală live, fără voce — o alegere bună dacă vrei muzică liniștită, în compania celor dragi.',
+          'Programul mai poate fi completat: pe pagina de bilete se spune clar că va fi extins, așa că lista finală a pieselor merită verificată mai aproape de dată. Concertul este susținut de muzicienii Ne Prosto Soloists — solișții de frunte ai orchestrei, într-o formulă de cameră.',
+          'Partea practică. Numărul de locuri în sală este limitat, așa că nu amâna cumpărarea biletelor. Regula de returnare este strictă: biletele cumpărate nu se returnează, iar valoarea lor nu se rambursează — așa este indicat pe LiveTickets. Pagina evenimentului nu menționează restricții de vârstă, deci, dacă mergi cu copii, întreabă organizatorii.',
+        ],
+        gallery: ['Palatul Național „Nicolae Sulac”, unde are loc evenimentul'],
+      },
+    },
+  },
+  {
+    id: 'article-71',
+    slug: 'grechka-chisinau-2027',
+    title: 'Гречка в Кишиневі 14 лютого: концерт у Club Skal',
+    seoTitle: 'Гречка в Кишиневі',
+    excerpt:
+      'Дата, час, ціни на квитки й що означає квиток Meet & Greet — усе про концерт 14 лютого 2027 року.',
+    body: [
+      'Гречка виступає в Кишиневі 14 лютого 2027 року в Club Skal (вул. 31 Серпня 1989, 117). Двері відчиняються о 18:00, початок о 19:00. Квитки продаються на LiveTickets, вхідні коштують від 300 до 350 лей.',
+      'Як її описують організатори, Гречка — одна з найвпізнаваніших і найщиріших виконавиць сучасної інді-сцени, пісні якої для тисяч слухачів стали саундтреком дорослішання. У її музиці поєднуються ніжна манера співу й відверті тексти про кохання, родину, страх, внутрішній бунт і пошук себе. Репертуар охоплює шлях від ранніх «Звёзды только ночью» до альбому «Русская тоска».',
+      'Важливе уточнення щодо квитків. Квиток Meet & Greet не є вхідним: він дає доступ лише до зустрічі з артисткою і купується додатково до звичайного квитка на концерт. Без вхідного квитка потрапити на подію не вийде.',
+      'Практична частина. Діти до 5 років включно можуть бути на концерті безкоштовно. Діти від 6 до 14 років допускаються лише в супроводі дорослого, і квиток потрібен і дитині, і дорослому. З 15 років можна приходити самостійно, маючи вхідний квиток. Повернення коштів можливе протягом 24 годин після купівлі, а також у разі скасування або перенесення події; сервісний збір не повертається.',
+    ],
+    category: 'activities',
+    placeSlugs: [],
+    eventSlug: 'grechka-chisinau-2027',
+    keywords: ['Гречка концерт Кишинів', 'Grechka Chișinău 2027', 'концерти Кишинів 14 лютого', 'Club Skal Кишинів концерт'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'Гречка в Кишинёве 14 февраля: концерт в Club Skal',
+        seoTitle: 'Гречка в Кишинёве',
+        excerpt:
+          'Дата, время, цены на билеты и что значит билет Meet & Greet — всё о концерте 14 февраля 2027 года.',
+        keywords: ['Гречка концерт Кишинёв', 'Grechka Chișinău 2027', 'концерты Кишинёв 14 февраля', 'Club Skal Кишинёв концерт'],
+        body: [
+          'Гречка выступает в Кишинёве 14 февраля 2027 года в Club Skal (ул. 31 Августа 1989, 117). Двери открываются в 18:00, начало в 19:00. Билеты продаются на LiveTickets, входные стоят от 300 до 350 леев.',
+          'Как её описывают организаторы, Гречка — одна из самых узнаваемых и искренних исполнительниц современной инди-сцены, песни которой для тысяч слушателей стали саундтреком взросления. В её музыке сочетаются нежная манера пения и честные тексты о любви, семье, страхе, внутреннем бунте и поиске себя. Репертуар охватывает путь от ранних «Звёзды только ночью» до альбома «Русская тоска».',
+          'Важное уточнение про билеты. Билет Meet & Greet не является входным: он даёт доступ только к встрече с артисткой и покупается дополнительно к обычному билету на концерт. Без входного билета на событие не попасть.',
+          'Практическая часть. Дети до 5 лет включительно могут посещать концерт бесплатно. Дети от 6 до 14 лет допускаются только в сопровождении взрослого, и билет нужен и ребёнку, и взрослому. С 15 лет можно приходить самостоятельно, имея входной билет. Возврат денег возможен в течение 24 часов после покупки, а также в случае отмены или переноса события; сервисный сбор не возвращается.',
+        ],
+      },
+      ro: {
+        title: 'Grechka la Chișinău pe 14 februarie: concert la Club Skal',
+        seoTitle: 'Grechka la Chișinău',
+        excerpt:
+          'Data, ora, prețurile biletelor și ce înseamnă biletul Meet & Greet — tot despre concertul din 14 februarie 2027.',
+        keywords: ['Grechka concert Chișinău', 'Grechka Chișinău 2027', 'concerte Chișinău 14 februarie', 'Club Skal Chișinău concert'],
+        body: [
+          'Grechka cântă la Chișinău pe 14 februarie 2027, la Club Skal (Strada 31 August 1989 nr. 117). Ușile se deschid la 18:00, iar concertul începe la 19:00. Biletele se vând pe LiveTickets, iar cele de intrare costă între 300 și 350 de lei.',
+          'Așa cum este descrisă de organizatori, Grechka este una dintre cele mai recunoscute și mai sincere artiste de pe scena indie contemporană, ale cărei cântece au devenit coloana sonoră a maturizării pentru mii de ascultători. Muzica ei îmbină o voce delicată cu texte sincere despre iubire, familie, frică, revoltă interioară și căutarea de sine. Repertoriul acoperă drumul de la piesele timpurii, precum „Звёзды только ночью”, până la albumul „Русская тоска”.',
+          'O precizare importantă despre bilete. Biletul Meet & Greet nu este bilet de intrare: oferă acces doar la întâlnirea cu artista și se cumpără în plus față de biletul obișnuit la concert. Fără bilet de intrare nu poți ajunge la eveniment.',
+          'Partea practică. Copiii până la 5 ani inclusiv pot intra gratuit. Copiii între 6 și 14 ani sunt admiși doar însoțiți de un adult, iar atât copilul, cât și adultul au nevoie de bilet. De la 15 ani se poate veni singur, cu bilet de intrare. Banii pentru bilet pot fi returnați în 24 de ore de la cumpărare, precum și în cazul anulării sau reprogramării evenimentului; taxa de serviciu nu se returnează.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'article-72',
+    slug: 'electric-spring-chisinau-2027',
+    title: 'Electric Spring 2027 у Кишиневі 6 березня: програма трьох сцен і квитки',
+    seoTitle: 'Electric Spring 2027 у Кишиневі',
+    excerpt:
+      'Дата, час, три сцени, виконавці й ціни на квитки — усе про фестиваль електронної музики 6 березня.',
+    body: [
+      'Electric Spring 2027 відбудеться в Кишиневі 6 березня 2027 року о 20:00 на Chișinău Arena (Каля Орхеюлуй, 130, Стеучень). Квитки продаються на LiveTickets, ціни — від 600 до 1 600 лей. Організатори називають подію найбільшою в Молдові з електронної музики; організують її Bisconcert і NRG Moldova.',
+      'Фестиваль проходить на трьох сценах. На Main Stage — euphoric techno і melodic house: виступають Kasia (за словами організаторів, вона виходить на сцену з Anyma в турі ÆDEN), молдовський артист Andrew Rayel, українська виконавиця Odyssay, яка поєднує аналогові синтезатори, живий вокал і оркестрові аранжування, та молдовське тріо The Utopia Crew.',
+      'На Underground Stage (VRAJA.EXE) грають drum & bass і jungle — тут виступає Black Makler. Третій простір, Healing Room, — це live modular electronic і вінілова атмосфера, створена разом із AUDITORIA23, спільнотою молодих артистів.',
+      'Практична частина. Генеральні партнери фестивалю — maib і Visa, медіапартнери — Business Pages і Radio Zum. Вікових обмежень і часу відчинення дверей на сторінці події не вказано, тож перед покупкою перевірте їх в організаторів. Правило повернення суворе: придбані квитки не повертаються, а їхня вартість не відшкодовується. До Chișinău Arena ходять тролейбус 32 і автобуси 2, 37, 47, 48, 52, з центру це приблизно 30–40 хвилин.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/chisinau-arena-seara.jpg',
+        caption: 'Chișinău Arena — будівля, де проходить захід',
+        credit: {
+          author: 'Gikü',
+          license: 'CC0',
+          url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u_-_oct_2025.jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'electric-spring-chisinau-2027',
+    keywords: ['Electric Spring 2027 Кишинів', 'фестиваль електронної музики Кишинів', 'Andrew Rayel Кишинів 2027', 'Chișinău Arena 6 березня'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'Electric Spring 2027 в Кишинёве 6 марта: программа трёх сцен и билеты',
+        seoTitle: 'Electric Spring 2027 в Кишинёве',
+        excerpt:
+          'Дата, время, три сцены, исполнители и цены на билеты — всё о фестивале электронной музыки 6 марта.',
+        keywords: ['Electric Spring 2027 Кишинёв', 'фестиваль электронной музыки Кишинёв', 'Andrew Rayel Кишинёв 2027', 'Chișinău Arena 6 марта'],
+        body: [
+          'Electric Spring 2027 пройдёт в Кишинёве 6 марта 2027 года в 20:00 на Chișinău Arena (Каля Орхеюлуй, 130, Стэучень). Билеты продаются на LiveTickets, цены — от 600 до 1 600 леев. Организаторы называют событие крупнейшим в Молдове по электронной музыке; проводят его Bisconcert и NRG Moldova.',
+          'Фестиваль проходит на трёх сценах. На Main Stage — euphoric techno и melodic house: выступают Kasia (по словам организаторов, она выходит на сцену с Anyma в туре ÆDEN), молдавский артист Andrew Rayel, украинская исполнительница Odyssay, которая сочетает аналоговые синтезаторы, живой вокал и оркестровые аранжировки, и молдавское трио The Utopia Crew.',
+          'На Underground Stage (VRAJA.EXE) играют drum & bass и jungle — здесь выступает Black Makler. Третье пространство, Healing Room, — это live modular electronic и виниловая атмосфера, созданная вместе с AUDITORIA23, сообществом молодых артистов.',
+          'Практическая часть. Генеральные партнёры фестиваля — maib и Visa, медиапартнёры — Business Pages и Radio Zum. Возрастных ограничений и времени открытия дверей на странице события нет, поэтому перед покупкой уточните их у организаторов. Правило возврата строгое: купленные билеты не возвращаются, а их стоимость не возмещается. До Chișinău Arena ходят троллейбус 32 и автобусы 2, 37, 47, 48, 52, из центра это примерно 30–40 минут.',
+        ],
+        gallery: ['Chișinău Arena — здание, где проходит мероприятие'],
+      },
+      ro: {
+        title: 'Electric Spring 2027 la Chișinău pe 6 martie: programul celor trei scene și biletele',
+        seoTitle: 'Electric Spring 2027 la Chișinău',
+        excerpt:
+          'Data, ora, cele trei scene, artiștii și prețurile biletelor — tot despre festivalul de muzică electronică din 6 martie.',
+        keywords: ['Electric Spring 2027 Chișinău', 'festival muzică electronică Chișinău', 'Andrew Rayel Chișinău 2027', 'Chișinău Arena 6 martie'],
+        body: [
+          'Electric Spring 2027 are loc la Chișinău pe 6 martie 2027, la ora 20:00, la Chișinău Arena (Calea Orheiului 130, Stăuceni). Biletele se vând pe LiveTickets, cu prețuri de la 600 la 1 600 de lei. Organizatorii îl numesc cel mai mare eveniment de muzică electronică din Moldova; este organizat de Bisconcert și NRG Moldova.',
+          'Festivalul se desfășoară pe trei scene. Pe Main Stage — euphoric techno și melodic house — cântă Kasia (care, potrivit organizatorilor, urcă pe scenă alături de Anyma în turneul ÆDEN), artistul moldovean Andrew Rayel, artista ucraineană Odyssay, care îmbină sintetizatoare analogice, voce live și aranjamente orchestrale, și trioul moldovean The Utopia Crew.',
+          'Pe Underground Stage (VRAJA.EXE) se cântă drum & bass și jungle — aici apare Black Makler. Al treilea spațiu, Healing Room, este dedicat muzicii electronice modulare live și atmosferei de vinil, creat împreună cu AUDITORIA23, o comunitate de tineri artiști.',
+          'Partea practică. Parteneri generali ai festivalului sunt maib și Visa, iar parteneri media — Business Pages și Radio Zum. Pagina evenimentului nu indică restricții de vârstă și nici ora la care se deschid ușile, așa că le poți verifica la organizatori înainte de cumpărare. Regula de returnare este strictă: biletele cumpărate nu se returnează, iar valoarea lor nu se rambursează. Până la Chișinău Arena circulă troleibuzul 32 și autobuzele 2, 37, 47, 48, 52, iar din centru durează circa 30–40 de minute.',
+        ],
+        gallery: ['Chișinău Arena — clădirea unde are loc evenimentul'],
+      },
+    },
+  },
+  {
+    id: 'article-73',
+    slug: 'the-rasmus-chisinau-2027',
+    title: 'The Rasmus у Кишиневі 9 березня: Weirdo Tour на Chișinău Arena',
+    seoTitle: 'The Rasmus у Кишиневі',
+    excerpt:
+      'Дата, час, ціни на квитки, правила для дітей і правила повернення — усе про концерт The Rasmus 9 березня 2027 року.',
+    body: [
+      'The Rasmus виступає в Кишиневі 9 березня 2027 року на Chișinău Arena (Каля Орхеюлуй, 130, Стеучень). Двері відчиняються о 18:00, початок шоу о 20:00. Квитки продаються на LiveTickets, ціни — від 700 до 24 000 лей.',
+      'Фінський рок-гурт повертається до Молдови з новим альбомом «Weirdo». Як повідомляють організатори, у межах європейського туру гурт уперше виконає пісні з цього альбому наживо в регіоні, а поруч із ними прозвучать улюблені хіти — «In the Shadows», «First Day of My Life», «Sail Away» і «Livin\' in a World Without You». Вокаліст Lauri Ylönen каже, що альбом про те, щоб бути прийнятим таким, який ти є, а на концертах фани приходять у костюмах, які показують їхніх «внутрішніх диваків».',
+      'На сторінці події гурт названо найуспішнішим рок-експортом Фінляндії — із шістьма платиновими та вісьмома золотими сертифікаціями. Це самооцінка організаторів, а не незалежний рейтинг, але вона дає уявлення про масштаб колективу, який уже понад два десятиліття виступає на міжнародному рівні.',
+      'Практична частина. Діти до 6 років на подію не допускаються. Дітей від 6 до 14 років пускають лише на трибуни, у супроводі дорослого й за дійсним квитком. З 15 років доступні всі зони за наявності квитка. Повернення коштів можливе протягом 24 годин після купівлі, а також у разі скасування чи перенесення події; запити, подані менш ніж за 5 днів до дати, не розглядаються. Квитки, за словами організаторів, продаються також на Eventation.pro.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/chisinau-arena-exterior.jpg',
+        caption: 'Chișinău Arena — будівля, де проходить захід',
+        credit: {
+          author: 'Melange',
+          license: 'CC BY-SA 4.0',
+          url: 'https://commons.wikimedia.org/wiki/File:Arena_Chi%C8%99in%C4%83u_3.jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'the-rasmus-chisinau-2027',
+    keywords: ['The Rasmus Кишинів 2027', 'концерт The Rasmus Chișinău Arena', 'Weirdo Tour Кишинів', 'концерти Кишинів 9 березня'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'The Rasmus в Кишинёве 9 марта: Weirdo Tour на Chișinău Arena',
+        seoTitle: 'The Rasmus в Кишинёве',
+        excerpt:
+          'Дата, время, цены на билеты, правила для детей и правила возврата — всё о концерте The Rasmus 9 марта 2027 года.',
+        keywords: ['The Rasmus Кишинёв 2027', 'концерт The Rasmus Chișinău Arena', 'Weirdo Tour Кишинёв', 'концерты Кишинёв 9 марта'],
+        body: [
+          'The Rasmus выступает в Кишинёве 9 марта 2027 года на Chișinău Arena (Каля Орхеюлуй, 130, Стэучень). Двери открываются в 18:00, начало шоу в 20:00. Билеты продаются на LiveTickets, цены — от 700 до 24 000 леев.',
+          'Финская рок-группа возвращается в Молдову с новым альбомом «Weirdo». По сообщению организаторов, в рамках европейского тура группа впервые исполнит песни с этого альбома вживую в регионе, а рядом прозвучат любимые хиты — «In the Shadows», «First Day of My Life», «Sail Away» и «Livin\' in a World Without You». Вокалист Lauri Ylönen говорит, что альбом о том, чтобы быть принятым таким, какой ты есть, а на концерты фанаты приходят в костюмах, показывающих их «внутренних чудаков».',
+          'На странице события группа названа самым успешным рок-экспортом Финляндии — с шестью платиновыми и восемью золотыми сертификациями. Это самооценка организаторов, а не независимый рейтинг, но она даёт представление о масштабе коллектива, который уже более двух десятилетий выступает на международном уровне.',
+          'Практическая часть. Дети до 6 лет на событие не допускаются. Детей от 6 до 14 лет пускают только на трибуны, в сопровождении взрослого и по действительному билету. С 15 лет доступны все зоны при наличии билета. Возврат денег возможен в течение 24 часов после покупки, а также в случае отмены или переноса события; запросы, поданные менее чем за 5 дней до даты, не рассматриваются. Билеты, по словам организаторов, продаются также на Eventation.pro.',
+        ],
+        gallery: ['Chișinău Arena — здание, где проходит мероприятие'],
+      },
+      ro: {
+        title: 'The Rasmus la Chișinău pe 9 martie: Weirdo Tour la Chișinău Arena',
+        seoTitle: 'The Rasmus la Chișinău',
+        excerpt:
+          'Data, ora, prețurile biletelor, regulile pentru copii și condițiile de returnare — tot despre concertul The Rasmus din 9 martie 2027.',
+        keywords: ['The Rasmus Chișinău 2027', 'concert The Rasmus Chișinău Arena', 'Weirdo Tour Chișinău', 'concerte Chișinău 9 martie'],
+        body: [
+          'The Rasmus cântă la Chișinău pe 9 martie 2027, la Chișinău Arena (Calea Orheiului 130, Stăuceni). Ușile se deschid la 18:00, iar spectacolul începe la 20:00. Biletele se vând pe LiveTickets, cu prețuri de la 700 la 24 000 de lei.',
+          'Trupa de rock finlandeză revine în Moldova cu noul album „Weirdo”. Potrivit organizatorilor, în cadrul turneului european trupa va cânta pentru prima dată în regiune melodii de pe acest album, alături de hituri îndrăgite — „In the Shadows”, „First Day of My Life”, „Sail Away” și „Livin\' in a World Without You”. Solistul Lauri Ylönen spune că albumul este despre a fi acceptat așa cum ești, iar la concerte fanii vin costumați, arătându-și „ciudatul” din ei.',
+          'Pe pagina evenimentului, trupa este numită cel mai de succes export de rock al Finlandei, cu șase certificări de platină și opt de aur. Este autoevaluarea organizatorilor, nu un clasament independent, dar dă o idee despre amploarea unei formații care cântă pe scene internaționale de peste două decenii.',
+          'Partea practică. Copiii sub 6 ani nu au acces la eveniment. Copiii între 6 și 14 ani intră doar în zona de tribune, însoțiți de un adult și cu bilet valabil. De la 15 ani sunt accesibile toate zonele, cu bilet. Banii pentru bilet pot fi returnați în 24 de ore de la cumpărare, precum și în cazul anulării sau reprogramării evenimentului; cererile depuse cu mai puțin de 5 zile înainte de dată nu se iau în considerare. Potrivit organizatorilor, biletele se vând și pe Eventation.pro.',
+        ],
+        gallery: ['Chișinău Arena — clădirea unde are loc evenimentul'],
+      },
+    },
+  },
+  {
+    id: 'article-74',
+    slug: 'theo-rose-acorduri-ample-chisinau-2027',
+    title: 'Theo Rose «Acorduri Ample» у Кишиневі 18 березня: музично-театральне шоу на Chișinău Arena',
+    seoTitle: 'Theo Rose «Acorduri Ample» у Кишиневі',
+    excerpt:
+      'Дата, час, ціни на квитки й про що шоу — усе про виставу-концерт Theo Rose 18 березня 2027 року.',
+    body: [
+      'Theo Rose представляє в Кишиневі шоу «Acorduri Ample» 18 березня 2027 року на Chișinău Arena (Каля Орхеюлуй, 130, Стеучень). Двері відчиняються о 18:00, початок о 20:00. Квитки продаються на LiveTickets, ціни — від 400 до 19 200 лей.',
+      'За описом організаторів, це більше, ніж концерт: масштабний музично-театральний спектакль, у якому музика, історії та емоції Румунії, позначеної десятиліттями комунізму, оживають на сцені. Поєднуються жива музика, театр, танець і візуальні проєкції. Разом із живим оркестром Theo Rose заново трактує пісні, які пережили кілька поколінь.',
+      'Організатори наголошують, що шоу не ідеалізує минуле, а дивиться на нього чуйно й тверезо: у ньому є ностальгія, гумор, пам\'ять і розмова про людей тієї епохи — про їхні радощі та жертви, любов, сміливість і цензуру. Тобто йдеться про виставу з історичним контекстом, а не про добірку хітів; варто врахувати це, вибираючи, з ким іти.',
+      'Практична частина. Неповнолітні до 6 років у супроводі батьків проходять безкоштовно, якщо займають одне місце з дорослим; дітям до 5 років шоу не рекомендоване, а для дітей радять захисні навушники. Правило повернення суворе: придбані квитки не повертаються, а їхня вартість не відшкодовується. До Chișinău Arena ходять тролейбус 32 і автобуси 2, 37, 47, 48, 52, з центру це приблизно 30–40 хвилин.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/chisinau-arena-sala.jpg',
+        caption: 'Зал Chișinău Arena під час заходу',
+        credit: {
+          author: 'Gikü',
+          license: 'CC0',
+          url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u,_interior_-_dec_2025_-_01.jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'theo-rose-acorduri-ample-chisinau-2027',
+    keywords: ['Theo Rose Кишинів 2027', 'Acorduri Ample Кишинів', 'концерт Chișinău Arena 18 березня', 'Theo Rose квитки Кишинів'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'Theo Rose «Acorduri Ample» в Кишинёве 18 марта: музыкально-театральное шоу на Chișinău Arena',
+        seoTitle: 'Theo Rose «Acorduri Ample» в Кишинёве',
+        excerpt:
+          'Дата, время, цены на билеты и о чём шоу — всё о спектакле-концерте Theo Rose 18 марта 2027 года.',
+        keywords: ['Theo Rose Кишинёв 2027', 'Acorduri Ample Кишинёв', 'концерт Chișinău Arena 18 марта', 'Theo Rose билеты Кишинёв'],
+        body: [
+          'Theo Rose представляет в Кишинёве шоу «Acorduri Ample» 18 марта 2027 года на Chișinău Arena (Каля Орхеюлуй, 130, Стэучень). Двери открываются в 18:00, начало в 20:00. Билеты продаются на LiveTickets, цены — от 400 до 19 200 леев.',
+          'По описанию организаторов, это больше, чем концерт: масштабный музыкально-театральный спектакль, в котором музыка, истории и эмоции Румынии, отмеченной десятилетиями коммунизма, оживают на сцене. Сочетаются живая музыка, театр, танец и визуальные проекции. Вместе с живым оркестром Theo Rose заново трактует песни, которые пережили несколько поколений.',
+          'Организаторы подчёркивают, что шоу не идеализирует прошлое, а смотрит на него чутко и трезво: в нём есть ностальгия, юмор, память и разговор о людях той эпохи — об их радостях и жертвах, любви, смелости и цензуре. То есть речь о спектакле с историческим контекстом, а не о подборке хитов; стоит учесть это, выбирая, с кем идти.',
+          'Практическая часть. Несовершеннолетние до 6 лет в сопровождении родителей проходят бесплатно, если занимают одно место со взрослым; детям до 5 лет шоу не рекомендуется, а детям советуют защитные наушники. Правило возврата строгое: купленные билеты не возвращаются, а их стоимость не возмещается. До Chișinău Arena ходят троллейбус 32 и автобусы 2, 37, 47, 48, 52, из центра это примерно 30–40 минут.',
+        ],
+        gallery: ['Зал Chișinău Arena во время мероприятия'],
+      },
+      ro: {
+        title: 'Theo Rose „Acorduri Ample” la Chișinău pe 18 martie: spectacol muzical-teatral la Chișinău Arena',
+        seoTitle: 'Theo Rose „Acorduri Ample” la Chișinău',
+        excerpt:
+          'Data, ora, prețurile biletelor și despre ce este spectacolul — tot despre show-ul lui Theo Rose din 18 martie 2027.',
+        keywords: ['Theo Rose Chișinău 2027', 'Acorduri Ample Chișinău', 'concert Chișinău Arena 18 martie', 'bilete Theo Rose Chișinău'],
+        body: [
+          'Theo Rose prezintă la Chișinău spectacolul „Acorduri Ample” pe 18 martie 2027, la Chișinău Arena (Calea Orheiului 130, Stăuceni). Ușile se deschid la 18:00, iar începutul este la 20:00. Biletele se vând pe LiveTickets, cu prețuri de la 400 la 19 200 de lei.',
+          'După descrierea organizatorilor, este mai mult decât un concert: un spectacol muzical-teatral de amploare, în care muzica, poveștile și emoțiile unei Românii marcate de deceniile comunismului prind viață pe scenă. Se îmbină muzica live, teatrul, dansul și proiecțiile vizuale. Alături de o orchestră live, Theo Rose reinterpretează melodii care au traversat generații.',
+          'Organizatorii subliniază că spectacolul nu idealizează trecutul, ci îl privește cu sensibilitate și luciditate: are nostalgie, umor, memorie și o discuție despre oamenii acelei epoci — despre bucuriile și sacrificiile lor, despre iubire, curaj și cenzură. Așadar, este un spectacol cu context istoric, nu o simplă înșiruire de hituri; merită să ții cont de asta când alegi cu cine mergi.',
+          'Partea practică. Minorii până la 6 ani, însoțiți de părinți, intră gratuit dacă ocupă același loc cu adultul; spectacolul nu este recomandat copiilor sub 5 ani, iar pentru copii se recomandă căști de protecție. Regula de returnare este strictă: biletele cumpărate nu se returnează, iar valoarea lor nu se rambursează. Până la Chișinău Arena circulă troleibuzul 32 și autobuzele 2, 37, 47, 48, 52, iar din centru durează circa 30–40 de minute.',
+        ],
+        gallery: ['Sala Chișinău Arena în timpul unui eveniment'],
+      },
+    },
+  },
+  {
+    id: 'article-75',
+    slug: 'imany-chisinau-2027',
+    title: 'Imany у Кишиневі 15 квітня 2027: концерт Women Deserve Rage Tour на Chișinău Arena',
+    seoTitle: 'Imany у Кишиневі 15 квітня 2027',
+    excerpt:
+      'Дата, час, ціни на квитки й умови повернення коштів — усе про перший концерт Imany в Кишиневі.',
+    body: [
+      'Співачка Imany виступить у Кишиневі 15 квітня 2027 року на Chișinău Arena (Каля Орхеюлуй, 130, Стеучень) у межах туру Women Deserve Rage Tour. Двері відчиняються о 18:00, початок о 20:00. Квитки продаються на LiveTickets, ціни — від 700 до 30 000 лей.',
+      'За даними організаторів, це перший у кар\'єрі Imany концерт у Кишиневі. Вони пишуть, що її альбоми отримали платиновий і мультиплатиновий статус, а пісні Don\'t Be So Shy, You Will Never Know, Wonderful Life, Silver Lining (Clap Your Hands) і The Good, The Bad & The Crazy стали міжнародними хітами.',
+      'Голос Imany організатори описують як глибокий і душевний: у її звучанні сплітаються соул, блюз, фолк і джаз. Окремо вони згадують проєкт Voodoo Cello, де її вокал супроводжував ансамбль із восьми віолончелей — за їхніми словами, він виріс у світове турне зі ста з лишком виступів. У новому турне, як сказано в анонсі, прозвучать і нові композиції, і пісні, що вже стали сучасною класикою.',
+      'Умови квитків: повернути кошти можна протягом 24 годин після покупки, а також якщо подію скасовано або перенесено; запити, подані менш ніж за 5 днів до концерту, не розглядаються. До Chișinău Arena ходять тролейбус 32 і автобуси 2, 37, 47, 48, 52 — з центру це приблизно 30–40 хвилин.',
+      'До концерту ще кілька місяців, а всі подробиці тут — зі сторінки організаторів. Дату, час і програму варто перевірити ближче до події.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/chisinau-arena-concert.jpg',
+        caption: 'Зал Chișinău Arena під час заходу',
+        credit: {
+          author: 'Gikü',
+          license: 'CC0',
+          url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u,_interior_-_dec_2025_-_02.jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'imany-chisinau-2027',
+    keywords: ['Imany Кишинів', 'Imany концерт Кишинів 2027', 'Women Deserve Rage Tour Кишинів', 'квитки Imany Chișinău Arena'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'Imany в Кишинёве 15 апреля 2027: концерт Women Deserve Rage Tour на Chișinău Arena',
+        seoTitle: 'Imany в Кишинёве 15 апреля 2027',
+        excerpt:
+          'Дата, время, цены на билеты и условия возврата — всё о первом концерте Imany в Кишинёве.',
+        keywords: ['Imany Кишинёв', 'Imany концерт Кишинёв 2027', 'Women Deserve Rage Tour Кишинёв', 'билеты Imany Chișinău Arena'],
+        body: [
+          'Певица Imany выступит в Кишинёве 15 апреля 2027 года на Chișinău Arena (Каля Орхеюлуй, 130, Стэучень) в рамках тура Women Deserve Rage Tour. Двери открываются в 18:00, начало в 20:00. Билеты продаются на LiveTickets, цены — от 700 до 30 000 леев.',
+          'По данным организаторов, это первый в карьере Imany концерт в Кишинёве. Они пишут, что её альбомы получили платиновый и мультиплатиновый статус, а песни Don\'t Be So Shy, You Will Never Know, Wonderful Life, Silver Lining (Clap Your Hands) и The Good, The Bad & The Crazy стали международными хитами.',
+          'Голос Imany организаторы описывают как глубокий и душевный: в её звучании сплетаются соул, блюз, фолк и джаз. Отдельно они упоминают проект Voodoo Cello, где её вокал сопровождал ансамбль из восьми виолончелей — по их словам, он вырос в мировое турне из более чем ста выступлений. В новом туре, как сказано в анонсе, прозвучат и новые композиции, и песни, уже ставшие современной классикой.',
+          'Условия билетов: вернуть деньги можно в течение 24 часов после покупки, а также если событие отменено или перенесено; запросы, поданные менее чем за 5 дней до концерта, не рассматриваются. До Chișinău Arena ходят троллейбус 32 и автобусы 2, 37, 47, 48, 52 — из центра это примерно 30–40 минут.',
+          'До концерта ещё несколько месяцев, а все подробности здесь — со страницы организаторов. Дату, время и программу стоит перепроверить ближе к событию.',
+        ],
+        gallery: ['Зал Chișinău Arena во время мероприятия'],
+      },
+      ro: {
+        title: 'Imany la Chișinău pe 15 aprilie 2027: concertul Women Deserve Rage Tour la Chișinău Arena',
+        seoTitle: 'Imany la Chișinău, 15 aprilie 2027',
+        excerpt:
+          'Data, ora, prețurile biletelor și condițiile de returnare — tot despre primul concert Imany la Chișinău.',
+        keywords: ['Imany Chișinău', 'concert Imany Chișinău 2027', 'Women Deserve Rage Tour Chișinău', 'bilete Imany Chișinău Arena'],
+        body: [
+          'Cântăreața Imany cântă la Chișinău pe 15 aprilie 2027, la Chișinău Arena (Calea Orheiului 130, Stăuceni), în cadrul turneului Women Deserve Rage Tour. Ușile se deschid la 18:00, iar concertul începe la 20:00. Biletele se vând pe LiveTickets, cu prețuri între 700 și 30 000 de lei.',
+          'Potrivit organizatorilor, este primul concert al lui Imany la Chișinău. Ei scriu că albumele ei au obținut statut de platină și multiplatină, iar piesele Don\'t Be So Shy, You Will Never Know, Wonderful Life, Silver Lining (Clap Your Hands) și The Good, The Bad & The Crazy au devenit hituri internaționale.',
+          'Organizatorii îi descriu vocea ca fiind profundă și sufletistă: în sunetul ei se împletesc soul, blues, folk și jazz. Menționează separat proiectul Voodoo Cello, în care vocea ei era însoțită de un ansamblu de opt violoncele — potrivit lor, acesta a devenit un turneu mondial de peste o sută de concerte. În noul turneu, spune anunțul, vor fi cântate atât compoziții noi, cât și piese devenite clasice moderne.',
+          'Condițiile biletelor: banii pot fi returnați în 24 de ore de la cumpărare, precum și dacă evenimentul este anulat sau reprogramat; cererile depuse cu mai puțin de 5 zile înainte de concert nu sunt luate în considerare. Până la Chișinău Arena circulă troleibuzul 32 și autobuzele 2, 37, 47, 48, 52 — din centru durează circa 30–40 de minute.',
+          'Până la concert mai sunt câteva luni, iar toate detaliile de aici provin din pagina organizatorilor. Merită să verifici data, ora și programul mai aproape de eveniment.',
+        ],
+        gallery: ['Sala Chișinău Arena în timpul unui eveniment'],
+      },
+    },
+  },
+  {
+    id: 'article-76',
+    slug: 'peter-bence-chisinau-2027',
+    title: 'Peter Bence у Кишиневі 29 травня 2027: концерт піаніста в Національному палаці',
+    seoTitle: 'Peter Bence у Кишиневі 29 травня 2027',
+    excerpt:
+      'Дата, час, ціни на квитки й вікове обмеження — усе про концерт піаніста Peter Bence в Кишиневі.',
+    body: [
+      'Угорський піаніст Peter Bence виступить у Кишиневі 29 травня 2027 року в Національному палаці «Ніколає Сулак» (вул. Пушкіна, 21). Початок о 19:00, двері відчиняються о 18:00. Квитки продаються на LiveTickets, ціни — від 500 до 1 800 лей; вікове обмеження — 12+.',
+      'Організатори представляють Bence як піаніста, композитора й музичного продюсера, який поєднує класичну освіту з впливами попу, року й кіномузики. За їхніми словами, він навчався в Музичній академії імені Ференца Ліста в Угорщині та в Berklee College of Music у Бостоні, першу п\'єсу написав у сім років, а перший сольний фортепіанний альбом випустив в одинадцять.',
+      'У 2012 році, як зазначено в анонсі, Bence встановив рекорд Гіннеса — 765 ударів по клавішах за хвилину. Широку популярність йому, за даними організаторів, принесла 2015 року аранжування «Bad» Майкла Джексона, яка за кілька днів зібрала 10 мільйонів переглядів на YouTube; загалом його відео, кажуть вони, переглянули понад 2 мільярди разів.',
+      'Умови квитків: куплені квитки поверненню не підлягають. Окремої програми концерту на сторінці події не вказано.',
+      'До концерту ще кілька місяців, а всі подробиці тут — зі сторінки організаторів. Дату, час і склад програми варто перевірити ближче до події.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/palatul-national-chisinau.jpg',
+        caption: 'Національний палац ім. Ніколае Сулака, де проходить захід',
+        credit: {
+          author: 'Tomasz Bladyniec',
+          license: 'CC BY 4.0',
+          url: 'https://commons.wikimedia.org/wiki/File:Palatul_Na%C8%9Bional,_Chi%C8%99in%C4%83u.jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'peter-bence-chisinau-2027',
+    keywords: ['Peter Bence Кишинів', 'Peter Bence концерт 2027', 'піаніст Peter Bence квитки', 'концерт у Національному палаці Кишинів'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'Peter Bence в Кишинёве 29 мая 2027: концерт пианиста в Национальном дворце',
+        seoTitle: 'Peter Bence в Кишинёве 29 мая 2027',
+        excerpt:
+          'Дата, время, цены на билеты и возрастное ограничение — всё о концерте пианиста Peter Bence в Кишинёве.',
+        keywords: ['Peter Bence Кишинёв', 'Peter Bence концерт 2027', 'пианист Peter Bence билеты', 'концерт в Национальном дворце Кишинёв'],
+        body: [
+          'Венгерский пианист Peter Bence выступит в Кишинёве 29 мая 2027 года в Национальном дворце «Николае Сулак» (ул. Пушкина, 21). Начало в 19:00, двери открываются в 18:00. Билеты продаются на LiveTickets, цены — от 500 до 1 800 леев; возрастное ограничение — 12+.',
+          'Организаторы представляют Bence как пианиста, композитора и музыкального продюсера, который сочетает классическое образование с влиянием попа, рока и киномузыки. По их словам, он учился в Музыкальной академии имени Ференца Листа в Венгрии и в Berklee College of Music в Бостоне, первую пьесу написал в семь лет, а первый сольный фортепианный альбом выпустил в одиннадцать.',
+          'В 2012 году, как указано в анонсе, Bence установил рекорд Гиннесса — 765 ударов по клавишам за минуту. Широкую популярность ему, по данным организаторов, принесла в 2015 году аранжировка «Bad» Майкла Джексона, собравшая за несколько дней 10 миллионов просмотров на YouTube; всего его видео, говорят они, посмотрели более 2 миллиардов раз.',
+          'Условия билетов: купленные билеты возврату не подлежат. Отдельной программы концерта на странице события не указано.',
+          'До концерта ещё несколько месяцев, а все подробности здесь — со страницы организаторов. Дату, время и состав программы стоит перепроверить ближе к событию.',
+        ],
+        gallery: ['Национальный дворец им. Николае Сулака, где проходит мероприятие'],
+      },
+      ro: {
+        title: 'Peter Bence la Chișinău pe 29 mai 2027: concert de pian la Palatul Național',
+        seoTitle: 'Peter Bence la Chișinău, 29 mai 2027',
+        excerpt:
+          'Data, ora, prețurile biletelor și restricția de vârstă — tot despre concertul pianistului Peter Bence la Chișinău.',
+        keywords: ['Peter Bence Chișinău', 'concert Peter Bence 2027', 'bilete Peter Bence', 'concert la Palatul Național Chișinău'],
+        body: [
+          'Pianistul maghiar Peter Bence cântă la Chișinău pe 29 mai 2027, la Palatul Național „Nicolae Sulac” (strada Pușkin 21). Începutul este la 19:00, ușile se deschid la 18:00. Biletele se vând pe LiveTickets, cu prețuri între 500 și 1 800 de lei; restricția de vârstă este 12+.',
+          'Organizatorii îl prezintă pe Bence ca pianist, compozitor și producător muzical care îmbină educația clasică cu influențe din pop, rock și muzică de film. Potrivit lor, a studiat la Academia de Muzică „Franz Liszt” din Ungaria și la Berklee College of Music din Boston, a compus prima piesă la șapte ani și a lansat primul album solo de pian la unsprezece.',
+          'În 2012, după cum se arată în anunț, Bence a stabilit un record Guinness — 765 de lovituri de clape într-un minut. Popularitatea largă i-a adus-o, potrivit organizatorilor, în 2015 aranjamentul la „Bad” de Michael Jackson, care a strâns în câteva zile 10 milioane de vizualizări pe YouTube; în total, spun ei, videoclipurile lui au depășit 2 miliarde de vizualizări.',
+          'Condițiile biletelor: biletele cumpărate nu se returnează. Pagina evenimentului nu indică un program separat al concertului.',
+          'Până la concert mai sunt câteva luni, iar toate detaliile de aici provin din pagina organizatorilor. Merită să verifici data, ora și programul mai aproape de eveniment.',
+        ],
+        gallery: ['Palatul Național „Nicolae Sulac”, unde are loc evenimentul'],
+      },
+    },
+  },
+  {
+    id: 'article-77',
+    slug: 'deep-purple-chisinau-2027',
+    title: 'Deep Purple у Кишиневі 13 червня 2027: концерт в Амфітеатрі Chișinău Arena',
+    seoTitle: 'Deep Purple у Кишиневі 13 червня 2027',
+    excerpt:
+      'Дата, час, ціни на квитки й склад гурту — усе про концерт Deep Purple в Кишиневі.',
+    body: [
+      'Британський гурт Deep Purple виступить у Кишиневі 13 червня 2027 року в Амфітеатрі Chișinău Arena (Каля Орхеюлуй, 130, Стеучень). Початок о 20:00. Квитки продаються на LiveTickets, ціни — від 900 до 70 000 лей.',
+      'За даними організаторів, гурт, заснований 1968 року, приїздить до Молдови з SPLAT! — своїм 24-м студійним альбомом, який вийшов у липні 2026 року на earMUSIC. Продюсером платівки, як сказано в анонсі, знову став Боб Езрін, а музиканти записувалися разом у студії.',
+      'В анонсі згадано альбоми Deep Purple in Rock і Machine Head, концертний Made in Japan, а також пісні «Smoke on the Water», «Highway Star» і «Perfect Strangers». Нинішній склад, за даними організаторів: Ian Gillan (вокал), Roger Glover (бас), Ian Paice (ударні), Don Airey (клавіші) і Simon McBride (гітара). 2016 року гурт, як нагадують організатори, ввели до Зали слави рок-н-ролу.',
+      'Умови квитків: повернути кошти можна лише якщо подію скасовано або перенесено; сервісний збір не повертається. Концерт відбудеться просто неба, в Амфітеатрі.',
+      'До концерту ще кілька місяців, а всі подробиці тут — зі сторінки організаторів. Дату, час і склад гурту варто перевірити ближче до події.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/chisinau-arena-exterior.jpg',
+        caption: 'Chișinău Arena — будівля, де проходить захід',
+        credit: {
+          author: 'Melange',
+          license: 'CC BY-SA 4.0',
+          url: 'https://commons.wikimedia.org/wiki/File:Arena_Chi%C8%99in%C4%83u_3.jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'deep-purple-chisinau-2027',
+    keywords: ['Deep Purple Кишинів', 'Deep Purple концерт Кишинів 2027', 'квитки Deep Purple Chișinău Arena', 'Deep Purple 13 червня'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'Deep Purple в Кишинёве 13 июня 2027: концерт в Амфитеатре Chișinău Arena',
+        seoTitle: 'Deep Purple в Кишинёве 13 июня 2027',
+        excerpt:
+          'Дата, время, цены на билеты и состав группы — всё о концерте Deep Purple в Кишинёве.',
+        keywords: ['Deep Purple Кишинёв', 'Deep Purple концерт Кишинёв 2027', 'билеты Deep Purple Chișinău Arena', 'Deep Purple 13 июня'],
+        body: [
+          'Британская группа Deep Purple выступит в Кишинёве 13 июня 2027 года в Амфитеатре Chișinău Arena (Каля Орхеюлуй, 130, Стэучень). Начало в 20:00. Билеты продаются на LiveTickets, цены — от 900 до 70 000 леев.',
+          'По данным организаторов, группа, основанная в 1968 году, приезжает в Молдову с SPLAT! — своим 24-м студийным альбомом, вышедшим в июле 2026 года на earMUSIC. Продюсером пластинки, как сказано в анонсе, снова стал Боб Эзрин, а музыканты записывались вместе в студии.',
+          'В анонсе упомянуты альбомы Deep Purple in Rock и Machine Head, концертный Made in Japan, а также песни «Smoke on the Water», «Highway Star» и «Perfect Strangers». Нынешний состав, по данным организаторов: Ian Gillan (вокал), Roger Glover (бас), Ian Paice (ударные), Don Airey (клавишные) и Simon McBride (гитара). В 2016 году группу, напоминают организаторы, ввели в Зал славы рок-н-ролла.',
+          'Условия билетов: вернуть деньги можно только если событие отменено или перенесено; сервисный сбор не возвращается. Концерт пройдёт под открытым небом, в Амфитеатре.',
+          'До концерта ещё несколько месяцев, а все подробности здесь — со страницы организаторов. Дату, время и состав группы стоит перепроверить ближе к событию.',
+        ],
+        gallery: ['Chișinău Arena — здание, где проходит мероприятие'],
+      },
+      ro: {
+        title: 'Deep Purple la Chișinău pe 13 iunie 2027: concert la Amfiteatrul Chișinău Arena',
+        seoTitle: 'Deep Purple la Chișinău, 13 iunie 2027',
+        excerpt:
+          'Data, ora, prețurile biletelor și componența trupei — tot despre concertul Deep Purple la Chișinău.',
+        keywords: ['Deep Purple Chișinău', 'concert Deep Purple Chișinău 2027', 'bilete Deep Purple Chișinău Arena', 'Deep Purple 13 iunie'],
+        body: [
+          'Trupa britanică Deep Purple cântă la Chișinău pe 13 iunie 2027, la Amfiteatrul Chișinău Arena (Calea Orheiului 130, Stăuceni). Începutul este la 20:00. Biletele se vând pe LiveTickets, cu prețuri între 900 și 70 000 de lei.',
+          'Potrivit organizatorilor, trupa, formată în 1968, vine în Moldova cu SPLAT! — al 24-lea album de studio, lansat în iulie 2026 la earMUSIC. Producător al discului, se spune în anunț, este din nou Bob Ezrin, iar muzicienii au înregistrat împreună în studio.',
+          'Anunțul amintește albumele Deep Purple in Rock și Machine Head, albumul live Made in Japan, precum și piesele „Smoke on the Water”, „Highway Star” și „Perfect Strangers”. Componența actuală, potrivit organizatorilor: Ian Gillan (voce), Roger Glover (bas), Ian Paice (tobe), Don Airey (clape) și Simon McBride (chitară). În 2016, reamintesc organizatorii, trupa a fost inclusă în Rock & Roll Hall of Fame.',
+          'Condițiile biletelor: banii pot fi returnați doar dacă evenimentul este anulat sau reprogramat; taxa de serviciu nu se returnează. Concertul are loc în aer liber, la Amfiteatru.',
+          'Până la concert mai sunt câteva luni, iar toate detaliile de aici provin din pagina organizatorilor. Merită să verifici data, ora și componența trupei mai aproape de eveniment.',
+        ],
+        gallery: ['Chișinău Arena — clădirea unde are loc evenimentul'],
+      },
+    },
+  },
+  {
+    id: 'article-78',
+    slug: 'skillet-chisinau-2027',
+    title: 'Skillet у Кишиневі 25 липня 2027: концерт After the Storm Tour просто неба',
+    seoTitle: 'Skillet у Кишиневі 25 липня 2027',
+    excerpt:
+      'Дата, час, ціна квитка й умови — усе про перший концерт Skillet у Кишиневі.',
+    body: [
+      'Рок-гурт Skillet виступить у Кишиневі 25 липня 2027 року на Chișinău Arena просто неба (Каля Орхеюлуй, 130, Стеучень). Двері відчиняються о 18:00, початок о 20:00. Квитки продаються на LiveTickets, ціна — від 900 лей.',
+      'За даними організаторів, це перший візит Skillet до Кишинева, а концерт входить до європейського туру After the Storm Tour влітку 2027 року. Тур присвячено новому незалежному EP After the Storm: за їхніми словами, шестипісенний міні-альбом вийшов на початку жовтня 2026 року на власному лейблі гурту Hear It Loud.',
+      'Організатори пишуть, що гурт має майже тридцятирічну історію, одинадцять альбомів і дві номінації на «Греммі», а загальні продажі перевищили 22 мільйони копій. В анонсі також сказано, що в Кишиневі прозвучить нова музика разом із піснями, які принесли Skillet популярність.',
+      'Умови квитків: куплені квитки поверненню не підлягають.',
+      'До концерту ще кілька місяців, а всі подробиці тут — зі сторінки організаторів. Дату, час і програму варто перевірити ближче до події.',
+    ],
+    category: 'activities',
+    gallery: [
+      {
+        src: '/images/articles/chisinau-arena-seara.jpg',
+        caption: 'Chișinău Arena — будівля, де проходить захід',
+        credit: {
+          author: 'Gikü',
+          license: 'CC0',
+          url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u_-_oct_2025.jpg',
+        },
+      },
+    ],
+    placeSlugs: [],
+    eventSlug: 'skillet-chisinau-2027',
+    keywords: ['Skillet Кишинів', 'Skillet концерт Кишинів 2027', 'After the Storm Tour Кишинів', 'квитки Skillet Chișinău Arena'],
+    publishedAt: '2026-12-24',
+    i18n: {
+      ru: {
+        title: 'Skillet в Кишинёве 25 июля 2027: концерт After the Storm Tour под открытым небом',
+        seoTitle: 'Skillet в Кишинёве 25 июля 2027',
+        excerpt:
+          'Дата, время, цена билета и условия — всё о первом концерте Skillet в Кишинёве.',
+        keywords: ['Skillet Кишинёв', 'Skillet концерт Кишинёв 2027', 'After the Storm Tour Кишинёв', 'билеты Skillet Chișinău Arena'],
+        body: [
+          'Рок-группа Skillet выступит в Кишинёве 25 июля 2027 года на Chișinău Arena под открытым небом (Каля Орхеюлуй, 130, Стэучень). Двери открываются в 18:00, начало в 20:00. Билеты продаются на LiveTickets, цена — от 900 леев.',
+          'По данным организаторов, это первый визит Skillet в Кишинёв, а концерт входит в европейский тур After the Storm Tour летом 2027 года. Тур посвящён новому независимому EP After the Storm: по их словам, шестипесенный мини-альбом вышел в начале октября 2026 года на собственном лейбле группы Hear It Loud.',
+          'Организаторы пишут, что у группы почти тридцатилетняя история, одиннадцать альбомов и две номинации на «Грэмми», а общие продажи превысили 22 миллиона копий. В анонсе также сказано, что в Кишинёве прозвучит новая музыка вместе с песнями, принёсшими Skillet известность.',
+          'Условия билетов: купленные билеты возврату не подлежат.',
+          'До концерта ещё несколько месяцев, а все подробности здесь — со страницы организаторов. Дату, время и программу стоит перепроверить ближе к событию.',
+        ],
+        gallery: ['Chișinău Arena — здание, где проходит мероприятие'],
+      },
+      ro: {
+        title: 'Skillet la Chișinău pe 25 iulie 2027: concertul After the Storm Tour în aer liber',
+        seoTitle: 'Skillet la Chișinău, 25 iulie 2027',
+        excerpt:
+          'Data, ora, prețul biletului și condițiile — tot despre primul concert Skillet la Chișinău.',
+        keywords: ['Skillet Chișinău', 'concert Skillet Chișinău 2027', 'After the Storm Tour Chișinău', 'bilete Skillet Chișinău Arena'],
+        body: [
+          'Trupa de rock Skillet cântă la Chișinău pe 25 iulie 2027, la Chișinău Arena în aer liber (Calea Orheiului 130, Stăuceni). Ușile se deschid la 18:00, iar concertul începe la 20:00. Biletele se vând pe LiveTickets, cu prețuri de la 900 de lei.',
+          'Potrivit organizatorilor, este prima vizită a trupei Skillet la Chișinău, iar concertul face parte din turneul european After the Storm Tour din vara anului 2027. Turneul este dedicat noului EP independent After the Storm: după spusele lor, mini-albumul cu șase piese a apărut la începutul lui octombrie 2026 la casa de discuri proprie a trupei, Hear It Loud.',
+          'Organizatorii scriu că trupa are o istorie de aproape treizeci de ani, unsprezece albume și două nominalizări la Grammy, iar vânzările totale au depășit 22 de milioane de exemplare. Anunțul mai spune că la Chișinău se va cânta muzică nouă, alături de piesele care i-au adus faima trupei.',
+          'Condițiile biletelor: biletele cumpărate nu se returnează.',
+          'Până la concert mai sunt câteva luni, iar toate detaliile de aici provin din pagina organizatorilor. Merită să verifici data, ora și programul mai aproape de eveniment.',
+        ],
+        gallery: ['Chișinău Arena — clădirea unde are loc evenimentul'],
       },
     },
   },

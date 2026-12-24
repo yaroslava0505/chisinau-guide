@@ -608,7 +608,7 @@ function pagesForLocale(locale: Locale): PageContent[] {
     const path = placePath(place);
     pages.push({
       path,
-      title: `${place.name} — ${place.subcategory}`,
+      title: place.seo_title ?? `${place.name} — ${place.subcategory}`,
       description: place.description.slice(0, 300),
       heading: place.name,
       subtitle: `${place.subcategory} · ${districtLabel(t, place.district)}`,

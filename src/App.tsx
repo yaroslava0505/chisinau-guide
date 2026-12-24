@@ -206,7 +206,7 @@ function Guide() {
       if (!selectedPlace) return;
       const canonical = absoluteUrl(withLocale(path, locale));
       updateSEO({
-        title: `${selectedPlace.name} — ${selectedPlace.subcategory}`,
+        title: selectedPlace.seo_title ?? `${selectedPlace.name} — ${selectedPlace.subcategory}`,
         description: selectedPlace.description.slice(0, 300),
         path,
         locale,
