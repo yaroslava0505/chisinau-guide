@@ -144,3 +144,58 @@ export function occurrenceLabel(event: CityEvent, t: Dictionary, now: Date = new
   if (diffDays === 1) return t.events.tomorrow;
   return formatDate(occurrence, t, occurrence.getFullYear() !== now.getFullYear());
 }
+
+/**
+ * Events for the poster strip on the home page: what is on in the next week,
+ * plus a couple of long-running shows that are open right now, topped up with
+ * the nearest later events so the strip is never nearly empty in a quiet week.
+ * Weekly repeats are left out — they are always "on" and would crowd out
+ * one-off events. Ordered by the day each one becomes relevant.
+ */
+export function featuredEvents(events: CityEvent[], now: Date = new Date(), max = 6): CityEvent[] {
+  const today = startOfDay(now);
+  const weekEnd = new Date(today.getTime() + 7 * DAY_MS);
+
+  const items = upcomingEvents(events, now)
+    .filter((event) => !event.recurring_weekly)
+    .map((event) => {
+      const start = parseIsoDate(event.date_iso);
+      const end = (event.end_date_iso && parseIsoDate(event.end_date_iso)) || start;
+      if (!start || !end) return null;
+      const longRunning = (end.getTime() - start.getTime()) / DAY_MS > 14;
+      const day = start > today ? start : today;
+      return { event, day, end, longRunning };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
+
+  const soon = items
+    .filter((item) => !item.longRunning && item.day <= weekEnd)
+    .sort((a, b) => a.day.getTime() - b.day.getTime());
+  // Open-now shows, the ones closing first: they are the most urgent.
+  const running = items
+    .filter((item) => item.longRunning && item.day <= weekEnd)
+    .sort((a, b) => a.end.getTime() - b.end.getTime())
+    .slice(0, 2);
+  const later = items
+    .filter((item) => !item.longRunning && item.day > weekEnd)
+    .sort((a, b) => a.day.getTime() - b.day.getTime());
+
+  const picked = [...soon.slice(0, max), ...running];
+  for (const item of later) {
+    if (picked.length >= max) break;
+    picked.push(item);
+  }
+
+  return picked
+    .sort((a, b) => a.day.getTime() - b.day.getTime() || Number(a.longRunning) - Number(b.longRunning))
+    .slice(0, max)
+    .map((item) => item.event);
+}
+
+/** "until 17 January" label for a show that has already started, else null. */
+export function runningUntil(event: CityEvent, now: Date = new Date()): Date | null {
+  const start = parseIsoDate(event.date_iso);
+  const end = event.end_date_iso ? parseIsoDate(event.end_date_iso) : null;
+  if (!start || !end || event.recurring_weekly) return null;
+  return start <= startOfDay(now) && end > start ? end : null;
+}

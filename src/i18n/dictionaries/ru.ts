@@ -298,6 +298,14 @@ export const ru: Dictionary = {
     aboutEvent: 'Статья о событии',
     today: 'Сегодня',
     tomorrow: 'Завтра',
+    posters: {
+      title: 'Главное в ближайшие дни',
+      prev: 'Предыдущее событие',
+      next: 'Следующее событие',
+      goTo: (n: number, total: number) => `Событие ${n} из ${total}`,
+      until: 'до',
+      details: 'Подробнее',
+    },
     when: {
       all: 'Все даты',
       today: 'Сегодня',

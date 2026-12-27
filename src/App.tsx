@@ -59,6 +59,7 @@ import {
 import { categoryCopy, categoryName, districtLabel } from './i18n/labels';
 import { Navbar } from './components/Navbar';
 import { HeroSearch } from './components/HeroSearch';
+import { EventPosters } from './components/EventPosters';
 import { TodaySection } from './components/TodaySection';
 import { CategoryFilters } from './components/CategoryFilters';
 import { PlaceCard } from './components/PlaceCard';
@@ -713,6 +714,8 @@ function Guide() {
           )}
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 sm:space-y-14">
+            {isBrowsingHome && <EventPosters events={events} onSelectEvent={selectEvent} />}
+
             {isBrowsingHome && (
               <AiPlanner
                 places={places}

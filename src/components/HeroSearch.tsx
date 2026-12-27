@@ -16,17 +16,18 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({ onScenarioSelect, active
       <div aria-hidden="true" className="absolute inset-0 bg-[url('/images/articles/arcul-de-triumf-chisinau.jpg')] bg-cover bg-[center_45%]" />
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-black/70 via-black/65 to-black/55" />
 
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-20 sm:pb-14 text-center">
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white font-['Outfit',sans-serif] leading-[1.05]">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8 sm:pt-7 sm:pb-8 text-center">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-['Outfit',sans-serif] leading-[1.05]">
           {t.hero.h1}
         </h1>
 
-        <p className="mt-4 sm:mt-5 text-base sm:text-xl text-zinc-100 max-w-2xl mx-auto leading-relaxed">
+        <p className="mt-2 text-sm sm:text-lg text-zinc-100 max-w-2xl mx-auto leading-relaxed">
           {t.hero.subtitle}
         </p>
 
-        <div className="mt-8 sm:mt-10">
-          <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="mt-3 sm:mt-4">
+          <div className="overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+            <div className="mx-auto flex w-max gap-1.5">
             {SCENARIOS.map((scenario) => {
               const isActive = activeScenario === scenario.id;
               return (
@@ -36,7 +37,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({ onScenarioSelect, active
                   onClick={() => onScenarioSelect(scenario.id)}
                   title={t.scenarios[scenario.id].hint}
                   aria-pressed={isActive}
-                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap border transition-all min-h-[44px] ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap border transition-all min-h-[40px] ${
                     isActive
                       ? 'bg-zinc-900 text-white border-white shadow-sm'
                       : 'bg-white text-zinc-800 border-zinc-200 hover:border-zinc-400'
@@ -47,17 +48,16 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({ onScenarioSelect, active
                 </button>
               );
             })}
+            </div>
           </div>
         </div>
       </div>
-      <div className="relative flex justify-end px-4 pb-3 sm:px-6">
-        <a
-          href="https://commons.wikimedia.org/wiki/File:Arcul_de_triumf_(Chi%C8%99in%C4%83u).jpg"
-          className="rounded bg-black/70 px-2 py-1 text-xs text-white underline underline-offset-2"
-        >
-          ValentinVrz · CC BY-SA 4.0
-        </a>
-      </div>
+      <a
+        href="https://commons.wikimedia.org/wiki/File:Arcul_de_triumf_(Chi%C8%99in%C4%83u).jpg"
+        className="absolute bottom-1.5 right-2 rounded bg-black/60 px-1.5 py-0.5 text-[10px] text-white/90 underline underline-offset-2 sm:right-4"
+      >
+        ValentinVrz · CC BY-SA 4.0
+      </a>
     </section>
   );
 };

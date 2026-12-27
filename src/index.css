@@ -31,3 +31,15 @@
 .leaflet-popup-tip {
   background: white !important;
 }
+
+/* Poster strip on the home page: the progress bar of the active dot also
+   drives the autoplay (see EventPosters). */
+@keyframes poster-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.poster-progress {
+  animation-name: poster-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}

@@ -303,6 +303,14 @@ export const uk = {
     aboutEvent: 'Стаття про подію',
     today: 'Сьогодні',
     tomorrow: 'Завтра',
+    posters: {
+      title: 'Головне найближчими днями',
+      prev: 'Попередня подія',
+      next: 'Наступна подія',
+      goTo: (n: number, total: number) => `Подія ${n} з ${total}`,
+      until: 'до',
+      details: 'Детальніше',
+    },
     when: {
       all: 'Усі дати',
       today: 'Сьогодні',

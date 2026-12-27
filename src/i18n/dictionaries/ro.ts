@@ -304,6 +304,14 @@ export const ro: Dictionary = {
     aboutEvent: 'Articol despre eveniment',
     today: 'Azi',
     tomorrow: 'Mâine',
+    posters: {
+      title: 'Principalele evenimente din zilele următoare',
+      prev: 'Evenimentul anterior',
+      next: 'Evenimentul următor',
+      goTo: (n: number, total: number) => `Evenimentul ${n} din ${total}`,
+      until: 'până pe',
+      details: 'Detalii',
+    },
     when: {
       all: 'Toate datele',
       today: 'Azi',
