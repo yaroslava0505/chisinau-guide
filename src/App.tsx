@@ -735,12 +735,6 @@ function Guide() {
                 onToggleFavorite={toggleFavoriteFromCard}
                 onOpenEvents={() => navigate(withLocale('/events', locale))}
                 onSelectEvent={selectEvent}
-                onPickForMe={() => {
-                  // "Pick one for me" = everything open right now, across categories.
-                  setActiveScenario(null);
-                  setFilters({ ...INITIAL_FILTERS, openNowOnly: true });
-                  navigate(categoryPath('all', locale));
-                }}
               />
             )}
 

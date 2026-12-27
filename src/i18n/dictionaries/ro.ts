@@ -79,7 +79,6 @@ export const ro: Dictionary = {
     heading: 'Ce poți face azi în Chișinău',
     openNowCount: (n: number) => `${n} deschise acum`,
     eventsToday: (n: number) => `${n} evenimente azi`,
-    cta: 'Alege un loc pentru mine',
     noData: 'Încă nu avem date despre program',
     title: 'Unde mergem azi?',
     subtitle: 'O selecție rapidă pentru acum — după program și afiș',

@@ -154,7 +154,7 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
               type="button"
               onClick={() => go(current - 1)}
               aria-label={copy.prev}
-              className="absolute left-3 top-[25cqw] z-10 hidden md:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-lg backdrop-blur transition hover:scale-110 hover:bg-white active:scale-95 sm:left-5 sm:h-12 sm:w-12"
+              className="absolute left-3 top-[38%] md:top-[25cqw] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-lg backdrop-blur transition hover:scale-110 hover:bg-white active:scale-95 sm:left-5 sm:h-12 sm:w-12"
             >
               <ChevronLeft className="h-6 w-6" aria-hidden="true" />
             </button>
@@ -162,10 +162,17 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
               type="button"
               onClick={() => go(current + 1)}
               aria-label={copy.next}
-              className="absolute right-3 top-[25cqw] z-10 hidden md:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-lg backdrop-blur transition hover:scale-110 hover:bg-white active:scale-95 sm:right-5 sm:h-12 sm:w-12"
+              className="absolute right-3 top-[38%] md:top-[25cqw] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-lg backdrop-blur transition hover:scale-110 hover:bg-white active:scale-95 sm:right-5 sm:h-12 sm:w-12"
             >
               <ChevronRight className="h-6 w-6" aria-hidden="true" />
             </button>
+
+            <span
+              aria-hidden="true"
+              className="absolute left-3 top-3 z-10 rounded-lg bg-black/55 px-2 py-1 text-[11px] font-bold tabular-nums text-white backdrop-blur-sm md:hidden"
+            >
+              {current + 1} / {total}
+            </span>
 
             <div className="absolute inset-x-0 bottom-4 md:bottom-auto md:top-[calc(50cqw-1.75rem)] z-10 flex justify-center gap-2 px-16">
               {slides.map((event, i) => {

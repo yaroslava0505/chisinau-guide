@@ -17,8 +17,6 @@ interface TodaySectionProps {
   onToggleFavorite: (id: string, event: React.MouseEvent) => void;
   onOpenEvents: () => void;
   onSelectEvent: (event: CityEvent) => void;
-  /** Sends the visitor to the feed filtered to what is open right now. */
-  onPickForMe: () => void;
 }
 
 const TABS: { id: TabId; icon: React.ElementType }[] = [
@@ -40,7 +38,6 @@ export const TodaySection: React.FC<TodaySectionProps> = ({
   onToggleFavorite,
   onOpenEvents,
   onSelectEvent,
-  onPickForMe,
 }) => {
   const t = useT();
   const [tab, setTab] = useState<TabId>('open');
@@ -95,17 +92,7 @@ export const TodaySection: React.FC<TodaySectionProps> = ({
             )}
           </p>
         </div>
-
-
       </div>
-
-      <button
-        type="button"
-        onClick={onPickForMe}
-        className="w-full sm:w-auto mb-6 px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-bold transition-colors min-h-[52px]"
-      >
-        {t.today.cta}
-      </button>
 
       <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 mb-6 -mx-1 px-1">
         {TABS.map(({ id, icon: Icon }) => (
