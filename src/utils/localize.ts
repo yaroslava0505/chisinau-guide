@@ -64,6 +64,7 @@ export function localizeArticle(article: Article, locale: Locale): Article {
     body: translation.body && translation.body.length > 0 ? translation.body : article.body,
     keywords:
       translation.keywords && translation.keywords.length > 0 ? translation.keywords : article.keywords,
+    imageCaption: translation.imageCaption || article.imageCaption,
     gallery: article.gallery?.map((image, index) => ({
       ...image,
       caption: translation.gallery?.[index] || image.caption,

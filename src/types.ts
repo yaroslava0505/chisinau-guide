@@ -386,6 +386,8 @@ export interface ArticleTranslation {
    * this the uk list is reused as a fallback.
    */
   keywords?: string[];
+  /** Caption under the cover photo. */
+  imageCaption?: string;
   /**
    * Captions for `Article.gallery`, in the same order. Only the words are
    * translated: the photos and their attribution are the same everywhere.

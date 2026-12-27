@@ -7205,7 +7205,7 @@ export const INITIAL_EVENTS: CityEvent[] = [
     price: '300–350 лей',
     free_entry: false,
     description: 'Концерт інді-виконавиці Гречка в Club Skal: пісні про кохання, родину, страхи, внутрішній бунт і пошук себе. Двері відчиняються о 18:00, початок о 19:00. Квитки на вхід коштують 300–350 лей; квиток Meet & Greet не є вхідним і купується додатково.',
-    image: '',
+    image: '/images/articles/ilustratie-concert-club.jpg',
     ticket_url: 'https://livetickets.md/ro/event/708--grechka-la-chisinau',
     tags: ['концерт', 'інді', 'Club Skal'],
     i18n: {

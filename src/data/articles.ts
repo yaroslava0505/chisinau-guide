@@ -26,9 +26,17 @@ export const INITIAL_ARTICLES: Article[] = [
       'poetry-coffeeshop-julius-meinl',
       'tucano-coffee-kenya',
     ],
+    image: '/images/articles/tucano-cafe-interior.jpg',
+    imageCredit: {
+      author: 'Adam Jones',
+      license: 'CC BY-SA 2.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Interior_of_Tucano_Cafe_-_Chisinau_-_Moldova_(36892533705).jpg',
+    },
+    imageCaption: 'Tucano Cafe в Кишиневі, 2017 рік',
     publishedAt: '2026-10-22',
     i18n: {
       ru: {
+        imageCaption: 'Tucano Cafe в Кишинёве, 2017 год',
         title: 'Где выпить кофе в Кишинёве: кофейни для неспешного разговора',
         excerpt:
           'Спешелти, мусс-десерты или просто тихий кофе с утра — короткий гид по кофейням Кишинёва, которые стоит знать.',
@@ -40,6 +48,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Tucano Cafe din Chișinău, anul 2017',
         title: 'Unde bei o cafea bună în Chișinău',
         excerpt:
           'Specialty, deserturi mousse sau pur și simplu o cafea liniștită dimineața — un ghid scurt al cafenelelor din Chișinău pe care merită să le cunoști.',
@@ -71,6 +80,7 @@ export const INITIAL_ARTICLES: Article[] = [
       'naringi-banulescu-bodoni',
       'totem-coworking-decebal',
     ],
+    image: '/images/articles/ilustratie-birou.jpg',
     publishedAt: '2026-10-22',
     i18n: {
       ru: {
@@ -116,9 +126,17 @@ export const INITIAL_ARTICLES: Article[] = [
       'valea-trandafirilor-chisinau',
       'strada-eugen-doga-chisinau',
     ],
+    image: '/images/articles/strada-eugen-doga-sculpturi.jpg',
+    imageCredit: {
+      author: 'Gikü',
+      license: 'CC0',
+      url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Eugen_Doga_street_-_sculptural_composition_-_02.jpg',
+    },
+    imageCaption: 'Скульптури на пішохідній вулиці Євгена Доги',
     publishedAt: '2026-10-22',
     i18n: {
       ru: {
+        imageCaption: 'Скульптуры на пешеходной улице Евгения Доги',
         title: 'Лучшие маршруты для прогулок по Кишинёву',
         excerpt:
           'От набережной Вале Морилор до уличных музыкантов на Еуджен Дога — куда пойти пешком, если хочется просто побыть в городе.',
@@ -130,6 +148,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Sculpturi pe strada pietonală Eugen Doga',
         title: 'Cele mai bune trasee de plimbare prin Chișinău',
         excerpt:
           'De la faleza Valea Morilor până la muzicanții stradali de pe strada Eugen Doga — unde mergi pe jos când vrei doar să fii prin oraș.',
@@ -162,6 +181,7 @@ export const INITIAL_ARTICLES: Article[] = [
       'unic-stefan-cel-mare-chisinau',
       'sun-city-pushkin-chisinau',
     ],
+    image: '/images/articles/ilustratie-centru-comercial.jpg',
     publishedAt: '2026-10-26',
     i18n: {
       ru: {
@@ -487,9 +507,17 @@ export const INITIAL_ARTICLES: Article[] = [
       'fuior-gourmet-chisinau',
       'torro-burgers-puskin',
     ],
+    image: '/images/articles/la-placinte-sarmale.jpg',
+    imageCredit: {
+      author: 'MOs810',
+      license: 'CC BY 4.0',
+      url: 'https://commons.wikimedia.org/wiki/File:La_Pl%C4%83cinte,_Kiev_Street_12,_Kiszyni%C3%B3w_(4).jpg',
+    },
+    imageCaption: 'Страва в ресторані La Plăcinte, Кишинів',
     publishedAt: '2026-11-02',
     i18n: {
       ru: {
+        imageCaption: 'Блюдо в ресторане La Plăcinte, Кишинёв',
         title: 'Где поесть в Кишинёве: от плацинд до стейка',
         excerpt:
           'Молдавская классика, грузинская кухня, суши, бургеры и винные ужины — как ориентироваться в ресторанах Кишинёва и выбирать под повод, а не наугад.',
@@ -502,6 +530,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Un fel de mâncare la restaurantul La Plăcinte, Chișinău',
         title: 'Unde mănânci în Chișinău: de la plăcinte la friptură',
         excerpt:
           'Clasici moldovenești, bucătărie georgiană, sushi, burgeri și cine cu vin — cum te orientezi printre restaurantele Chișinăului și alegi după ocazie, nu la întâmplare.',
@@ -600,9 +629,17 @@ export const INITIAL_ARTICLES: Article[] = [
       'Lăutarii Ботгрос концерт',
       'Colindăm cu drag tot neamul квитки',
     ],
+    image: '/images/articles/chisinau-arena-seara.jpg',
+    imageCredit: {
+      author: 'Gikü',
+      license: 'CC0',
+      url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u_-_oct_2025.jpg',
+    },
+    imageCaption: 'Chișinău Arena, де проходить подія',
     publishedAt: '2026-11-10',
     i18n: {
       ru: {
+        imageCaption: 'Chișinău Arena, где проходит событие',
         title: 'Колядки с «Lăutarii»: концерт Иона Палади 12 декабря',
         excerpt:
           'Самый большой вечер колядок декабря — Ион Палади с Национальным оркестром народной музыки «Lăutarii» и Николае Ботгросом на Chișinău Arena. Цены, время и как добраться.',
@@ -614,6 +651,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Chișinău Arena, unde are loc evenimentul',
         title: 'Colinde cu „Lăutarii”: concertul lui Ion Paladi pe 12 decembrie',
         excerpt:
           'Cea mai mare seară de colinde a lunii decembrie — Ion Paladi cu Orchestra Națională de Muzică Populară „Lăutarii” și Nicolae Botgros, la Chișinău Arena. Prețuri, ore și cum ajungi.',
@@ -694,9 +732,17 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'quiet_places',
     placeSlugs: ['biblioteca-hasdeu', 'biblioteca-nationala-chisinau', 'scuarul-mateevici', 'padurea-parc-schinoasa'],
     keywords: ['тихі місця Кишинів', 'де попрацювати в тиші', 'бібліотеки Кишинева', 'тихі парки', 'читальна зала'],
+    image: '/images/articles/biblioteca-nationala-chisinau.jpg',
+    imageCredit: {
+      author: 'Bagriton',
+      license: 'CC BY-SA 3.0',
+      url: 'https://commons.wikimedia.org/wiki/File:National_library_in_Chisinau.JPG',
+    },
+    imageCaption: 'Національна бібліотека Республіки Молдова',
     publishedAt: '2026-11-10',
     i18n: {
       ru: {
+        imageCaption: 'Национальная библиотека Республики Молдова',
         title: 'Где побыть в тишине в Кишинёве: библиотеки, скверы и тихие парки',
         seoTitle: 'Тихие места Кишинёва',
         excerpt:
@@ -709,6 +755,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Biblioteca Națională a Republicii Moldova',
         title: 'Unde găsești liniște în Chișinău: biblioteci, scuaruri și parcuri liniștite',
         seoTitle: 'Locuri liniștite în Chișinău',
         excerpt:
@@ -738,6 +785,7 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'remote_work',
     placeSlugs: ['tucano-coffee-brasil', 'coffee-molka-chisinau', 'rozmarin-urban-cafe', 'tekwill-studentilor'],
     keywords: ['безкоштовний Wi-Fi Кишинів', 'кафе з Wi-Fi', 'де працювати з ноутбуком', 'інтернет Кишинів', 'коворкінг Кишинів'],
+    image: '/images/articles/ilustratie-wifi.jpg',
     publishedAt: '2026-11-10',
     i18n: {
       ru: {
@@ -782,9 +830,17 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'cafes',
     placeSlugs: ['la-placinte-chisinau', 'biorganic-raw-cafe', 'the-moss-caffe-strisca', 'andys-pizza-moscova'],
     keywords: ['кафе з терасою Кишинів', 'ресторан з терасою', 'літня тераса Кишинів', 'де посидіти надворі'],
+    image: '/images/articles/bonjour-cafe-seara.jpg',
+    imageCredit: {
+      author: 'RFMONLINE.DE',
+      license: 'CC BY-SA 4.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Bonjour_Cafe_in_Stephen_the_Great_Central_Park_at_night.jpg',
+    },
+    imageCaption: 'Bonjour Cafe в парку Штефана чел Маре ввечері, 2021',
     publishedAt: '2026-11-10',
     i18n: {
       ru: {
+        imageCaption: 'Bonjour Cafe в парке Штефана чел Маре вечером, 2021',
         title: 'Кофейни и рестораны Кишинёва с террасой',
         seoTitle: 'Кафе с террасой в Кишинёве',
         excerpt:
@@ -797,6 +853,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Bonjour Cafe din parcul Ștefan cel Mare, seara, 2021',
         title: 'Cafenele și restaurante cu terasă în Chișinău',
         seoTitle: 'Cafenele cu terasă în Chișinău',
         excerpt:
@@ -826,9 +883,17 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'walks',
     placeSlugs: ['parcul-valea-morilor-chisinau', 'strada-eugen-doga-chisinau', 'gradina-catedralei', 'valea-trandafirilor-chisinau'],
     keywords: ['безкоштовно Кишинів', 'що подивитися в Кишиневі', 'парки Кишинева', 'прогулянка центром', 'куди піти безкоштовно'],
+    image: '/images/articles/valea-morilor-lac.jpg',
+    imageCredit: {
+      author: 'Gikü',
+      license: 'CC BY-SA 4.0',
+      url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Valea_Morilor_-_may_2016_-_04.jpg',
+    },
+    imageCaption: 'Озеро в парку Valea Morilor',
     publishedAt: '2026-11-10',
     i18n: {
       ru: {
+        imageCaption: 'Озеро в парке Valea Morilor',
         title: 'Что посмотреть в Кишинёве бесплатно',
         seoTitle: 'Бесплатный Кишинёв',
         excerpt:
@@ -841,6 +906,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Lacul din parcul Valea Morilor',
         title: 'Ce poți vedea gratuit în Chișinău',
         seoTitle: 'Chișinău gratuit',
         excerpt:
@@ -870,9 +936,17 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'food',
     placeSlugs: ['la-placinte-chisinau', 'oliva-moscova', 'gradina-zoologica-chisinau', 'atrium-albisoara-chisinau'],
     keywords: ['з дитиною Кишинів', 'кафе з дитячою кімнатою', 'дитяче меню Кишинів', 'куди піти з дітьми', 'зоопарк Кишинів'],
+    image: '/images/articles/gradina-zoologica-indicator.jpg',
+    imageCredit: {
+      author: 'Criss90kf',
+      license: 'CC BY-SA 4.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Zoo_IMG_1305.jpg',
+    },
+    imageCaption: 'Вказівник у Кишинівському зоопарку',
     publishedAt: '2026-11-10',
     i18n: {
       ru: {
+        imageCaption: 'Указатель в Кишинёвском зоопарке',
         title: 'Куда пойти с ребёнком в Кишинёве',
         seoTitle: 'С ребёнком в Кишинёве',
         excerpt:
@@ -885,6 +959,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Indicator în Grădina Zoologică din Chișinău',
         title: 'Unde mergi cu copilul în Chișinău',
         seoTitle: 'Cu copilul în Chișinău',
         excerpt:
@@ -914,6 +989,7 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'cafes',
     placeSlugs: ['coffee-molka-chisinau', 'miro-cafe-petru-movila', 'oliva-moscova', 'star-kebab-grigore-vieru'],
     keywords: ['сніданок Кишинів', 'де поснідати', 'кафе зі сніданками', 'ранкова кава Кишинів', 'бранч'],
+    image: '/images/articles/ilustratie-mic-dejun.jpg',
     publishedAt: '2026-11-10',
     i18n: {
       ru: {
@@ -958,6 +1034,7 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'food',
     placeSlugs: ['andys-pizza-moscova', 'esushi-dacia', 'torro-burgers-puskin', 'citypizza-mircea-cel-batran'],
     keywords: ['доставка їжі Кишинів', 'доставка піци Кишинів', 'доставка суші', 'замовити їжу додому', 'доставка цілодобово'],
+    image: '/images/articles/ilustratie-livrare.jpg',
     publishedAt: '2026-11-10',
     i18n: {
       ru: {
@@ -1002,9 +1079,17 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'food',
     placeSlugs: ['covrigo-zelinski', 'la-mamuca-stefan-cel-mare', 'citypizza-mircea-cel-batran', 'cafe-mon-ami'],
     keywords: ['недорого поїсти Кишинів', 'дешеве кафе Кишинів', 'бізнес-ланч Кишинів', 'плацинди', 'бюджетний обід'],
+    image: '/images/articles/chisinau-dumplings.jpg',
+    imageCredit: {
+      author: 'MOs810',
+      license: 'CC BY 4.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Cheese_dumplings_Chisinau_(3).jpg',
+    },
+    imageCaption: 'Галушки із солодким сиром у La Plăcinte, Кишинів',
     publishedAt: '2026-11-10',
     i18n: {
       ru: {
+        imageCaption: 'Галушки со сладким творогом в La Plăcinte, Кишинёв',
         title: 'Где недорого поесть в Кишинёве',
         seoTitle: 'Недорого поесть в Кишинёве',
         excerpt:
@@ -1017,6 +1102,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Colțunași cu brânză dulce la La Plăcinte, Chișinău',
         title: 'Unde mănânci ieftin în Chișinău',
         seoTitle: 'Mâncare ieftină în Chișinău',
         excerpt:
@@ -1059,9 +1145,17 @@ export const INITIAL_ARTICLES: Article[] = [
       'куди піти в погану погоду',
       'Кишинів у грудні',
     ],
+    image: '/images/articles/muzeul-etnografie-chisinau.jpg',
+    imageCredit: {
+      author: 'Diego Delso',
+      license: 'CC BY-SA 4.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Museo_nacional_de_etnograf%C3%ADa_e_historia_natural,_Chisin%C3%A1u,_Moldavia,_2023-11-03,_DD_57.jpg',
+    },
+    imageCaption: 'Національний музей етнографії та природничої історії',
     publishedAt: '2026-11-20',
     i18n: {
       ru: {
+        imageCaption: 'Национальный музей этнографии и естественной истории',
         title: 'Куда пойти в Кишинёве, когда холодно: музеи, театры и концертные залы',
         seoTitle: 'Куда пойти в Кишинёве зимой',
         excerpt:
@@ -1075,6 +1169,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Muzeul Național de Etnografie și Istorie Naturală',
         title: 'Unde mergi în Chișinău când e frig: muzee, teatre și săli de concert',
         seoTitle: 'Unde mergi în Chișinău iarna',
         excerpt:
@@ -1118,9 +1213,17 @@ export const INITIAL_ARTICLES: Article[] = [
       'прогулянка центром Кишинева',
       'Кишинів у грудні',
     ],
+    image: '/images/articles/lac-inghetat-riscani.jpg',
+    imageCredit: {
+      author: 'Iurieph',
+      license: 'CC0',
+      url: 'https://commons.wikimedia.org/wiki/File:Frozen_Lake_Nr1_of_Dumitru_Rascanu_park_04.jpg',
+    },
+    imageCaption: 'Замерзле озеро в парку Ришкань, січень 2024',
     publishedAt: '2026-11-24',
     i18n: {
       ru: {
+        imageCaption: 'Замёрзшее озеро в парке Рышкань, январь 2024',
         title: 'Прогулки по Кишинёву зимой: куда пойти, когда холодно и рано темнеет',
         seoTitle: 'Зимние прогулки по Кишинёву',
         excerpt:
@@ -1134,6 +1237,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Lacul înghețat din parcul Râșcani, ianuarie 2024',
         title: 'Plimbări prin Chișinău iarna: unde mergi când e frig și se întunecă devreme',
         seoTitle: 'Plimbări de iarnă prin Chișinău',
         excerpt:
@@ -1164,6 +1268,7 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'activities',
     placeSlugs: ['odeon-eminescu', 'poetry-coffeeshop-julius-meinl', 'la-mamuca-stefan-cel-mare'],
     keywords: ['MOLDOX 2026', 'документальне кіно Кишинів', 'фестиваль кіно', 'Cineplex Loteanu'],
+    image: '/images/articles/ilustratie-cinema.jpg',
     publishedAt: '2026-11-25',
     i18n: {
       ru: {
@@ -1253,9 +1358,17 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'activities',
     placeSlugs: ['fuior-gourmet-chisinau', 'oliva-moscova', 'tiflis-studentilor'],
     keywords: ['Chefs Forum Moldova', 'гастрономічний форум Кишинів', 'HoReCa Молдова', 'подія для рестораторів'],
+    image: '/images/articles/chisinau-arena-exterior.jpg',
+    imageCredit: {
+      author: 'Melange',
+      license: 'CC BY-SA 4.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Arena_Chi%C8%99in%C4%83u_3.jpg',
+    },
+    imageCaption: 'Chișinău Arena, де проходить подія',
     publishedAt: '2026-11-25',
     i18n: {
       ru: {
+        imageCaption: 'Chișinău Arena, где проходит событие',
         title: 'Chef’s Forum Moldova 2026: гастрономический форум 28 ноября',
         seoTitle: 'Chef’s Forum Moldova 2026',
         excerpt:
@@ -1268,6 +1381,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Chișinău Arena, unde are loc evenimentul',
         title: 'Chef’s Forum Moldova 2026: forum gastronomic pe 28 noiembrie',
         seoTitle: 'Chef’s Forum Moldova 2026',
         excerpt:
@@ -1297,6 +1411,7 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'activities',
     placeSlugs: ['malldova-shopping-center', 'oliva-moscova', 'andys-pizza-moscova'],
     keywords: ['K-POP Кишинів', 'K-POP FOREVER', 'концерт Chișinău Arena', 'корейська музика'],
+    image: '/images/articles/ilustratie-k-pop.jpg',
     publishedAt: '2026-11-25',
     i18n: {
       ru: {
@@ -1341,9 +1456,17 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'activities',
     placeSlugs: ['teatrul-opera-balet', 'la-mamuca-stefan-cel-mare', 'poetry-coffeeshop-julius-meinl'],
     keywords: ['Ріголетто Кишинів', 'опера Кишинів', 'TNOB афіша', 'Верді', 'квитки в оперу'],
+    image: '/images/articles/opera-chisinau-fatada.jpg',
+    imageCredit: {
+      author: 'Rob from United Kingdom',
+      license: 'CC BY 2.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Opera_and_Ballet_Palace,_Chisinau,_Moldova_(7992620895).jpg',
+    },
+    imageCaption: 'Національний театр опери та балету ім. Марії Бієшу',
     publishedAt: '2026-11-25',
     i18n: {
       ru: {
+        imageCaption: 'Национальный театр оперы и балета им. Марии Биешу',
         title: 'Опера «Риголетто» в Кишинёве 4 декабря',
         seoTitle: 'Опера «Риголетто» в Кишинёве',
         excerpt:
@@ -1356,6 +1479,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Teatrul Național de Operă și Balet „Maria Bieșu”',
         title: 'Opera „Rigoletto” la Chișinău pe 4 decembrie',
         seoTitle: 'Opera „Rigoletto” la Chișinău',
         excerpt:
@@ -1385,6 +1509,7 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'activities',
     placeSlugs: ['malldova-shopping-center', 'la-placinte-chisinau', 'gradina-publica-stefan-cel-mare'],
     keywords: ['благодійний ярмарок Кишинів', 'Moldexpo', 'різдвяний ярмарок', 'куди піти з дітьми', 'IWCM'],
+    image: '/images/articles/ilustratie-targ-caritabil.jpg',
     publishedAt: '2026-11-25',
     i18n: {
       ru: {
@@ -1429,6 +1554,7 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'activities',
     placeSlugs: ['chisinau-bouldering-project', 'global-fitness-mircea', 'energy-fitness-dacia'],
     keywords: ['бокс Кишинів', 'Chisinau Boxing Night', 'WBF титул', 'спортивні події Кишинева'],
+    image: '/images/articles/ilustratie-box.jpg',
     publishedAt: '2026-11-25',
     i18n: {
       ru: {
@@ -1473,9 +1599,17 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'activities',
     placeSlugs: ['teatrul-opera-balet', 'la-mamuca-stefan-cel-mare', 'fuior-gourmet-chisinau'],
     keywords: ['ансамбль JOC', 'народний танець Молдови', 'концерт Кишинів', 'опера афіша'],
+    image: '/images/articles/opera-chisinau-fantani.jpg',
+    imageCredit: {
+      author: 'Serhio',
+      license: 'Public domain',
+      url: 'https://commons.wikimedia.org/wiki/File:OperaAndBaletPalaceChisinau.JPG',
+    },
+    imageCaption: 'Національний театр опери та балету ім. Марії Бієшу',
     publishedAt: '2026-11-25',
     i18n: {
       ru: {
+        imageCaption: 'Национальный театр оперы и балета им. Марии Биешу',
         title: 'Ансамбль «JOC» в Кишинёве 5 и 6 декабря',
         seoTitle: 'Концерт ансамбля «JOC»',
         excerpt:
@@ -1488,6 +1622,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Teatrul Național de Operă și Balet „Maria Bieșu”',
         title: 'Ansamblul „JOC” la Chișinău, 5 și 6 decembrie',
         seoTitle: 'Concertul ansamblului „JOC”',
         excerpt:
@@ -1517,6 +1652,7 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'activities',
     placeSlugs: ['teatrul-cehov', 'bellucci-cafe-kogalniceanu', 'coffee-molka-chisinau'],
     keywords: ['театр Чехова Кишинів', 'Ultimul avertisment', 'вистава Кишинів', 'Cooltura'],
+    image: '/images/articles/ilustratie-teatru.jpg',
     publishedAt: '2026-11-25',
     i18n: {
       ru: {
@@ -1891,9 +2027,17 @@ export const INITIAL_ARTICLES: Article[] = [
       'події Кишинів грудень',
       'що робити в Кишиневі взимку',
     ],
+    image: '/images/articles/catedrala-iarna.jpg',
+    imageCredit: {
+      author: 'Keith Ruffles',
+      license: 'CC BY 3.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Chi%C5%9Fin%C4%83u_orthodox_cathedral_-_panoramio_(1).jpg',
+    },
+    imageCaption: 'Кафедральний собор узимку',
     publishedAt: '2026-12-01',
     i18n: {
       ru: {
+        imageCaption: 'Кафедральный собор зимой',
         title: 'Куда пойти в Кишинёве в декабре 2026: главные события месяца',
         seoTitle: 'Куда пойти в декабре в Кишинёве',
         excerpt:
@@ -1906,6 +2050,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Catedrala Mitropolitană iarna',
         title: 'Unde să mergi la Chișinău în decembrie 2026: evenimentele lunii',
         seoTitle: 'Unde să mergi în decembrie la Chișinău',
         excerpt:
@@ -1935,9 +2080,17 @@ export const INITIAL_ARTICLES: Article[] = [
     category: 'activities',
     placeSlugs: ['andys-pizza-moscova', 'oliva-moscova', 'malldova-shopping-center'],
     keywords: ['NAVAI Кишинів', 'NAVAI концерт квитки', 'Chișinău Arena грудень', 'концерт Кишинів 8 грудня'],
+    image: '/images/articles/chisinau-arena-concert.jpg',
+    imageCredit: {
+      author: 'Gikü',
+      license: 'CC0',
+      url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u,_interior_-_dec_2025_-_02.jpg',
+    },
+    imageCaption: 'Зал Chișinău Arena під час концерту',
     publishedAt: '2026-12-01',
     i18n: {
       ru: {
+        imageCaption: 'Зал Chișinău Arena во время концерта',
         title: 'Концерт NAVAI в Кишинёве 8 декабря',
         seoTitle: 'NAVAI в Кишинёве',
         excerpt:
@@ -1950,6 +2103,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Sala Chișinău Arena în timpul unui concert',
         title: 'Concert NAVAI la Chișinău pe 8 decembrie',
         seoTitle: 'NAVAI la Chișinău',
         excerpt:
@@ -1984,9 +2138,17 @@ export const INITIAL_ARTICLES: Article[] = [
       'безкоштовний спорт Кишинів',
       'Chișinău Arena спорт',
     ],
+    image: '/images/articles/chisinau-arena-sala.jpg',
+    imageCredit: {
+      author: 'Gikü',
+      license: 'CC0',
+      url: 'https://commons.wikimedia.org/wiki/File:MD.C.C_-_Arena_Chi%C8%99in%C4%83u,_interior_-_dec_2025_-_01.jpg',
+    },
+    imageCaption: 'Chișinău Arena, де проходить подія',
     publishedAt: '2026-12-01',
     i18n: {
       ru: {
+        imageCaption: 'Chișinău Arena, где проходит событие',
         title: 'Чемпионат Европы по борьбе трынта в Кишинёве 6 декабря — вход свободный',
         seoTitle: 'Чемпионат Европы по трынте',
         excerpt:
@@ -1999,6 +2161,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Chișinău Arena, unde are loc evenimentul',
         title: 'Campionatul European la trântă la Chișinău pe 6 decembrie — intrare liberă',
         seoTitle: 'Campionatul European la trântă',
         excerpt:
@@ -2798,9 +2961,17 @@ export const INITIAL_ARTICLES: Article[] = [
       'Старий Новий рік Кишинів',
       'канікули з дітьми Кишинів',
     ],
+    image: '/images/articles/chisinau-ianuarie-2026.jpg',
+    imageCredit: {
+      author: 'Rakoon',
+      license: 'CC0',
+      url: 'https://commons.wikimedia.org/wiki/File:20260106_121310_January_2026_in_Chi%C8%99in%C4%83u.jpg',
+    },
+    imageCaption: 'Кишинів, січень 2026',
     publishedAt: '2026-12-15',
     i18n: {
       ru: {
+        imageCaption: 'Кишинёв, январь 2026',
         title: 'Куда пойти в Кишинёве в январе 2027: каникулы, концерты и выставки',
         seoTitle: 'Кишинёв в январе 2027',
         excerpt:
@@ -2813,6 +2984,7 @@ export const INITIAL_ARTICLES: Article[] = [
         ],
       },
       ro: {
+        imageCaption: 'Chișinău, ianuarie 2026',
         title: 'Unde mergi la Chișinău în ianuarie 2027: vacanță, concerte și expoziții',
         seoTitle: 'Chișinăul în ianuarie 2027',
         excerpt:
@@ -3398,6 +3570,7 @@ export const INITIAL_ARTICLES: Article[] = [
       "centrul-expozitional-brancusi",
       "art-labyrinth-sciusev",
     ],
+    image: '/images/articles/ilustratie-cina-doi.jpg',
     publishedAt: '2026-12-22',
     i18n: {
       ru: {
@@ -4390,6 +4563,7 @@ export const INITIAL_ARTICLES: Article[] = [
       'Port Mall ковзанка',
       'торговий центр Чокана',
     ],
+    image: '/images/articles/ilustratie-port-mall.jpg',
     publishedAt: '2026-12-27',
     i18n: {
       ru: {
