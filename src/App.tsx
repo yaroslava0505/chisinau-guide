@@ -59,6 +59,7 @@ import {
 import { categoryCopy, categoryName, districtLabel } from './i18n/labels';
 import { Navbar } from './components/Navbar';
 import { EventPosters } from './components/EventPosters';
+import { ScenarioChips } from './components/ScenarioChips';
 import { TodaySection } from './components/TodaySection';
 import { CategoryFilters } from './components/CategoryFilters';
 import { PlaceCard } from './components/PlaceCard';
@@ -465,6 +466,20 @@ function Guide() {
     [locale],
   );
 
+  const selectScenario = useCallback(
+    (id: ScenarioId) => {
+      const scenario = SCENARIOS.find((item) => item.id === id);
+      if (!scenario) return;
+
+      setActiveScenario(id);
+      setFilters({ ...INITIAL_FILTERS, ...scenario.filters });
+      // "A date" is a whole evening — dinner, an event, a walk — so it gets a
+      // page of its own instead of one category's feed.
+      navigate(id === 'date' ? withLocale('/date', locale) : categoryPath(scenario.category, locale));
+    },
+    [locale],
+  );
+
   /** Same page, other language — remembered for the visitor's next visit. */
   const selectLocale = useCallback((next: Locale) => {
     rememberLocale(next);
@@ -698,6 +713,12 @@ function Guide() {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 sm:space-y-14">
             {isBrowsingHome && <EventPosters events={events} onSelectEvent={selectEvent} />}
+
+            {isBrowsingHome && (
+              <div className="-mt-5 sm:-mt-8">
+                <ScenarioChips onScenarioSelect={selectScenario} activeScenario={activeScenario} />
+              </div>
+            )}
 
             {isBrowsingHome && (
               <AiPlanner
