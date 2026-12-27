@@ -51,6 +51,21 @@ const CATEGORY_ICONS: Record<string, React.ElementType> = {
   events: Calendar,
 };
 
+/** Tinted pill + coloured icon per category; same hues as the category badges. */
+const CATEGORY_TINTS: Record<string, { pill: string; icon: string }> = {
+  all: { pill: 'bg-zinc-100 border-zinc-200 hover:bg-zinc-200', icon: 'text-zinc-700' },
+  remote_work: { pill: 'bg-emerald-100 border-emerald-200 hover:bg-emerald-200', icon: 'text-emerald-700' },
+  quiet_places: { pill: 'bg-amber-100 border-amber-200 hover:bg-amber-200', icon: 'text-amber-700' },
+  cafes: { pill: 'bg-rose-100 border-rose-200 hover:bg-rose-200', icon: 'text-rose-700' },
+  food: { pill: 'bg-orange-100 border-orange-200 hover:bg-orange-200', icon: 'text-orange-700' },
+  walks: { pill: 'bg-sky-100 border-sky-200 hover:bg-sky-200', icon: 'text-sky-700' },
+  activities: { pill: 'bg-indigo-100 border-indigo-200 hover:bg-indigo-200', icon: 'text-indigo-700' },
+  shopping_centers: { pill: 'bg-fuchsia-100 border-fuchsia-200 hover:bg-fuchsia-200', icon: 'text-fuchsia-700' },
+  events: { pill: 'bg-purple-100 border-purple-200 hover:bg-purple-200', icon: 'text-purple-700' },
+};
+
+const tintOf = (id: string) => CATEGORY_TINTS[id] ?? CATEGORY_TINTS.all;
+
 export const NAV_ITEMS: { id: CategoryId; icon: React.ElementType }[] = [
   { id: 'all', icon: Grid },
   ...CATEGORY_META.map((category) => ({
@@ -269,7 +284,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          <nav aria-label={t.nav.categories} className="hidden lg:flex items-center gap-1 py-2 border-t border-zinc-100 overflow-x-auto no-scrollbar">
+          <nav aria-label={t.nav.categories} className="hidden lg:flex items-center gap-1.5 py-2 border-t border-zinc-100 overflow-x-auto no-scrollbar">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = isBrowsing && activeCategory === item.id;
@@ -280,13 +295,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   id={`nav-item-${item.id}`}
                   onClick={(event) => handleNavClick(event, item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-full border text-sm font-semibold whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'bg-zinc-900 text-white font-semibold'
-                      : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100'
+                      ? 'bg-zinc-900 text-white border-zinc-900'
+                      : `text-zinc-900 ${tintOf(item.id).pill}`
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-amber-300' : 'text-zinc-400'}`} aria-hidden="true" />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-amber-300' : tintOf(item.id).icon}`} aria-hidden="true" />
                   {item.id === 'all' ? t.nav.all : categoryName(t, item.id)}
                 </a>
               );
@@ -313,7 +328,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     isActive ? 'bg-zinc-900 text-white font-semibold' : 'text-zinc-700 hover:bg-zinc-100'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-amber-300' : 'text-zinc-400'}`} aria-hidden="true" />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-amber-300' : tintOf(item.id).icon}`} aria-hidden="true" />
                   {item.id === 'all' ? t.nav.all : categoryName(t, item.id)}
                 </a>
               );
@@ -353,7 +368,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors min-h-[44px] flex items-center ${
                     isActive
                       ? 'bg-zinc-900 text-white border-zinc-900'
-                      : 'bg-white text-zinc-700 border-zinc-200'
+                      : `text-zinc-900 ${tintOf(item.id).pill}`
                   }`}
                 >
                   {item.id === 'all' ? t.nav.all : categoryName(t, item.id)}

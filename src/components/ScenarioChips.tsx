@@ -8,14 +8,14 @@ interface ScenarioChipsProps {
   activeScenario: ScenarioId | null;
 }
 
-/** Small "what do you feel like" shortcuts under the poster strip. */
+/** "What do you feel like" shortcuts: eight equal tiles, 2×4 on phones and 4×2 from tablets up. */
 export const ScenarioChips: React.FC<ScenarioChipsProps> = ({ onScenarioSelect, activeScenario }) => {
   const t = useT();
 
   return (
     <nav aria-label={t.hero.scenariosLabel}>
       <p className="mb-2.5 text-xs font-semibold text-zinc-500">{t.hero.scenariosLabel}</p>
-      <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
         {SCENARIOS.map((scenario) => {
           const isActive = activeScenario === scenario.id;
           return (
@@ -25,10 +25,10 @@ export const ScenarioChips: React.FC<ScenarioChipsProps> = ({ onScenarioSelect, 
               onClick={() => onScenarioSelect(scenario.id)}
               title={t.scenarios[scenario.id].hint}
               aria-pressed={isActive}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap border transition-colors ${
+              className={`flex items-center justify-center gap-2 min-h-[48px] px-2 py-2 rounded-2xl text-[13px] sm:text-sm font-semibold leading-tight border transition-colors ${
                 isActive
                   ? 'bg-zinc-900 text-white border-zinc-900'
-                  : 'bg-white text-zinc-800 border-zinc-200 hover:border-zinc-400'
+                  : 'bg-zinc-50 text-zinc-900 border-zinc-200 hover:bg-white hover:border-zinc-400'
               }`}
             >
               <span aria-hidden="true">{scenario.emoji}</span>
