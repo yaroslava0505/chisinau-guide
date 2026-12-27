@@ -716,18 +716,14 @@ function Guide() {
             {isBrowsingHome && <EventPosters events={events} onSelectEvent={selectEvent} />}
 
             {isBrowsingHome && (
-              <div className="-mt-5 sm:-mt-8">
-                <ScenarioChips onScenarioSelect={selectScenario} activeScenario={activeScenario} />
-              </div>
-            )}
-
-            {isBrowsingHome && (
               <AiPlanner
                 places={places}
                 favorites={favorites}
                 onToggleFavorite={toggleFavoriteFromCard}
                 onSelectPlace={selectPlace}
-              />
+              >
+                <ScenarioChips onScenarioSelect={selectScenario} activeScenario={activeScenario} />
+              </AiPlanner>
             )}
 
             {isBrowsingHome && (

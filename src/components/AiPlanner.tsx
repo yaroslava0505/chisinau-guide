@@ -10,6 +10,8 @@ interface AiPlannerProps {
   favorites: string[];
   onToggleFavorite: (id: string, event: React.MouseEvent) => void;
   onSelectPlace: (place: Place) => void;
+  /** Extra content inside the same card, under the question field. */
+  children?: React.ReactNode;
 }
 
 type Status = 'idle' | 'loading' | 'done' | 'error';
@@ -17,6 +19,7 @@ type Status = 'idle' | 'loading' | 'done' | 'error';
 const MAX_QUERY_LENGTH = 300;
 
 export const AiPlanner: React.FC<AiPlannerProps> = ({
+  children,
   places,
   favorites,
   onToggleFavorite,
@@ -87,6 +90,8 @@ export const AiPlanner: React.FC<AiPlannerProps> = ({
           {status === 'loading' ? t.aiPlanner.loading : t.aiPlanner.submit}
         </button>
       </form>
+
+      {children && <div className="mt-5 pt-5 border-t border-zinc-100">{children}</div>}
 
       {status === 'error' && (
         <p className="mt-4 text-sm text-rose-600">{t.aiPlanner.errorText}</p>

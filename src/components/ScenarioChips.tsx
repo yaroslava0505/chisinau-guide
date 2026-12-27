@@ -13,7 +13,8 @@ export const ScenarioChips: React.FC<ScenarioChipsProps> = ({ onScenarioSelect, 
   const t = useT();
 
   return (
-    <nav aria-label={t.hero.scenariosLabel} className="-mx-4 px-4 sm:mx-0 sm:px-0">
+    <nav aria-label={t.hero.scenariosLabel}>
+      <p className="mb-2.5 text-xs font-semibold text-zinc-500">{t.hero.scenariosLabel}</p>
       <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap">
         {SCENARIOS.map((scenario) => {
           const isActive = activeScenario === scenario.id;
