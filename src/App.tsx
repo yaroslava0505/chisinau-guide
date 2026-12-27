@@ -709,16 +709,6 @@ function Guide() {
             )}
 
             {isBrowsingHome && (
-              <EventsSection
-                events={events}
-                onSelectEvent={selectEvent}
-                variant="home"
-                limit={2}
-                onOpenAllEvents={() => navigate(withLocale('/events', locale))}
-              />
-            )}
-
-            {isBrowsingHome && (
               <TodaySection
                 places={places}
                 events={events}
