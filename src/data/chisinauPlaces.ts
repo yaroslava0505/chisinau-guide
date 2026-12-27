@@ -5786,7 +5786,7 @@ export const INITIAL_PLACES: Place[] = [
     is_demo: false,
   },
   {
-    id: 'place-445',
+    id: 'place-457',
     name: 'Don Cezar Pizza & Grill',
     slug: 'don-cezar-independentei',
     description: 'Піца й гриль на Ботаніці, str. Independenței 21/1. Відчинено з 08:00 до 24:00. За сайтом мережі — тераса, парковка, дитячий майданчик і аніматор. У меню на сайті піца коштує 125–145 леїв, страви — від 48 до 150 леїв; великі плато для компанії — дорожче.',
@@ -5835,7 +5835,7 @@ export const INITIAL_PLACES: Place[] = [
     is_demo: false,
   },
   {
-    id: 'place-446',
+    id: 'place-458',
     name: 'Don Cezar Pizza & Grill',
     slug: 'don-cezar-riscanu',
     description: 'Піца й гриль на Ришканівці, str. Dumitru Rîșcanu 7/1 — заклад мережі з найдовшим графіком: з 08:00 до 03:00 ночі. За сайтом мережі — тераса, парковка, дитячий майданчик і аніматор. Піца в меню на сайті — 125–145 леїв, страви — від 48 до 150 леїв.',
@@ -5884,7 +5884,7 @@ export const INITIAL_PLACES: Place[] = [
     is_demo: false,
   },
   {
-    id: 'place-447',
+    id: 'place-459',
     name: 'Caffè delle Colonne',
     slug: 'caffe-delle-colonne',
     description: 'Італійська кавʼярня й винний бар на bd. Ștefan cel Mare 148. Щодня з 08:00 до 22:00, середній рахунок — 100–300 леїв (за сайтом закладу). Удень — кава, паніні й піньса, бізнес-ланч за 225 леїв (12:00–16:00); увечері — аперитиво, спритц і фондю для двох за 429 леїв. Столик можна забронювати на сайті.',

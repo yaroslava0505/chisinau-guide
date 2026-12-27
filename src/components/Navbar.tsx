@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Calendar,
   Coffee,
@@ -129,6 +129,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [isSearchOpen, setSearchOpen] = useState(false);
   const [draftQuery, setDraftQuery] = useState(searchQuery);
 
+  // Keep the field in step when the query is changed or cleared elsewhere.
+  useEffect(() => {
+    setDraftQuery(searchQuery);
+  }, [searchQuery]);
+
   const isBrowsing = !isMapActive && !isFavoritesActive && !isAdminActive && !isStaticPageActive;
 
   const handleNavClick = (event: React.MouseEvent, category: CategoryId) => {
@@ -169,6 +174,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className="hidden font-sans text-xs text-zinc-500 sm:block">{t.common.tagline}</span>
               </span>
             </a>
+
+            <form
+              onSubmit={submitSearch}
+              role="search"
+              className="hidden lg:flex flex-1 max-w-md min-w-[220px] items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-3 transition-colors focus-within:border-zinc-900 focus-within:bg-white"
+            >
+              <Search className="w-4 h-4 text-zinc-400 shrink-0" aria-hidden="true" />
+              <input
+                type="search"
+                value={draftQuery}
+                onChange={(event) => setDraftQuery(event.target.value)}
+                placeholder={t.nav.search}
+                aria-label={t.hero.placeholder}
+                title={t.hero.placeholder}
+                className="flex-1 min-w-0 py-2.5 bg-transparent text-sm focus:outline-none"
+              />
+            </form>
 
             <div className="flex shrink-0 items-center gap-2">
               <button
