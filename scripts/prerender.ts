@@ -42,6 +42,7 @@ import {
   socialImageUrl,
   websiteJsonLd,
 } from '../src/utils/seo';
+import { PLACE_DETAILS } from '../src/data/placeDetails';
 import { formatOpeningHours } from '../src/utils/openingHours';
 import { formatPriceRange } from '../src/utils/priceRange';
 import { isPastEvent, occurrenceLabel, upcomingEvents } from '../src/utils/events';
@@ -371,7 +372,9 @@ function placeDetail(place: Place, locale: Locale): string {
   const localizedNearby = localizePlaces(nearby, locale);
   const copy = categoryCopy(getDictionary(locale), place.category);
 
-  return `<p>${esc(place.description)}</p>
+  const details = PLACE_DETAILS[place.slug]?.[locale];
+
+  return `<p>${esc(place.description)}</p>${details ? `\n    <p>${esc(details)}</p>` : ''}
     <dl>
 ${definitions}
     </dl>

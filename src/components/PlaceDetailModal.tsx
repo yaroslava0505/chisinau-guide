@@ -32,6 +32,7 @@ import { absoluteUrl, buildPath, categoryPath } from '../router';
 import { Breadcrumbs } from './ui/Breadcrumbs';
 import { AdSlot } from './ui/AdSlot';
 import { useLocale } from '../i18n';
+import type { Locale } from '../i18n/types';
 import {
   atmosphereLabel,
   categoryName,
@@ -65,6 +66,7 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
   const { locale, t } = useLocale();
   const [photoIndex, setPhotoIndex] = useState(0);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [details, setDetails] = useState<Record<Locale, string> | null>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const leafletMapRef = useRef<L.Map | null>(null);
 
@@ -81,6 +83,22 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
     setPhotoIndex(0);
     setCopiedLink(false);
   }, [place.id]);
+
+  // The longer text is a separate chunk: nobody browsing the lists needs it.
+  useEffect(() => {
+    let cancelled = false;
+    setDetails(null);
+    import('../data/placeDetails')
+      .then(({ PLACE_DETAILS }) => {
+        if (!cancelled) setDetails(PLACE_DETAILS[place.slug] ?? null);
+      })
+      .catch(() => {
+        // Offline or a stale tab after a deploy: the short description stays.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [place.slug]);
 
   // Mini map with a single marker for the place.
   useEffect(() => {
@@ -275,6 +293,11 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
           <p className="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed">
             {place.description}
           </p>
+          {details && (
+            <p className="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed">
+              {details[locale]}
+            </p>
+          )}
         </header>
 
         {/* Why here */}

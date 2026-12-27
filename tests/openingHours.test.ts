@@ -19,6 +19,17 @@ const cases: [string, string, string][] = [
   ['Sa-Su 08:00 - 19:00', '2026-09-07T12:00:00', 'closed'],   // Monday
   ['Sa-Su 08:00 - 19:00', '2026-09-05T12:00:00', 'open'],     // Saturday
   ['09:00 - 20:00 (Пн-Пт)', '2026-09-05T12:00:00', 'closed'], // Saturday
+  // Hours that differ by day: the weekend range must not read as "closed".
+  ['Пн-Пт 09:00 – 22:00, Сб-Нд 10:00 – 22:00', '2026-09-05T12:00:00', 'open'],   // Saturday
+  ['Пн-Пт 09:00 – 22:00, Сб-Нд 10:00 – 22:00', '2026-09-05T09:30:00', 'closed'], // Saturday
+  ['Пн-Пт 09:00 – 22:00, Сб-Нд 10:00 – 22:00', '2026-09-04T09:30:00', 'open'],   // Friday
+  ['Пн-Пт 07:00 – 22:00, Сб 07:00 – 20:00, Нд 08:00 – 20:00', '2026-09-06T07:30:00', 'closed'], // Sunday
+  ['Пн-Чт 09:00 – 19:00, Пт та Нд 10:00 – 18:00 (Вихідний: Сб)', '2026-09-05T12:00:00', 'closed'], // Saturday
+  ['Пн-Чт 09:00 – 19:00, Пт та Нд 10:00 – 18:00 (Вихідний: Сб)', '2026-09-06T12:00:00', 'open'],   // Sunday
+  // Past midnight it is still the previous working day.
+  ['09:00 – 03:00', '2026-09-05T02:00:00', 'open'],
+  ['09:00 – 03:00 (Пн-Пт)', '2026-09-05T02:00:00', 'open'],   // Friday night
+  ['09:00 – 03:00 (Пн-Пт)', '2026-09-07T02:00:00', 'closed'], // Sunday night
 ];
 let failed = 0;
 for (const [hours, when, expected] of cases) {
