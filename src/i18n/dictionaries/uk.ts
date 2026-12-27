@@ -327,6 +327,12 @@ export const uk = {
     ],
   },
 
+  cafesSection: {
+    title: 'Кафе на сьогодні',
+    subtitle: 'Підбірка змінюється при кожному заході',
+    all: 'Усі кафе',
+  },
+
   favorites: {
     title: 'Моє обране',
     subtitle: (count: number) =>

@@ -60,6 +60,7 @@ import { categoryCopy, categoryName, districtLabel } from './i18n/labels';
 import { Navbar } from './components/Navbar';
 import { EventPosters } from './components/EventPosters';
 import { ScenarioChips } from './components/ScenarioChips';
+import { CafesSection } from './components/CafesSection';
 import { TodaySection } from './components/TodaySection';
 import { CategoryFilters } from './components/CategoryFilters';
 import { PlaceCard } from './components/PlaceCard';
@@ -754,6 +755,16 @@ function Guide() {
                 variant="home"
                 limit={3}
                 onOpenAllArticles={() => navigate(withLocale('/articles', locale))}
+              />
+            )}
+
+            {isBrowsingHome && (
+              <CafesSection
+                places={places}
+                favorites={favorites}
+                onSelectPlace={selectPlace}
+                onToggleFavorite={toggleFavoriteFromCard}
+                onOpenCafes={() => navigate(categoryPath('cafes', locale))}
               />
             )}
 

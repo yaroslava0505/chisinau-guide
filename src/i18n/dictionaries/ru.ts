@@ -322,6 +322,12 @@ export const ru: Dictionary = {
     ],
   },
 
+  cafesSection: {
+    title: 'Кафе на сегодня',
+    subtitle: 'Подборка меняется при каждом заходе',
+    all: 'Все кафе',
+  },
+
   favorites: {
     title: 'Моё избранное',
     subtitle: (count: number) =>

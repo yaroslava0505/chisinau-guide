@@ -328,6 +328,12 @@ export const ro: Dictionary = {
     ],
   },
 
+  cafesSection: {
+    title: 'Cafenele pentru azi',
+    subtitle: 'Selecția se schimbă la fiecare vizită',
+    all: 'Toate cafenelele',
+  },
+
   favorites: {
     title: 'Favoritele mele',
     subtitle: (count: number) =>
