@@ -30,6 +30,14 @@ export const Sheet: React.FC<SheetProps> = ({
   const panelRef = useRef<HTMLDivElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
 
+  // Callers pass an inline handler, new on every render. Read it through a ref
+  // so typing in a field inside the panel does not re-run the effect below and
+  // pull focus (and the phone keyboard) away after each letter.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
   useEffect(() => {
     previouslyFocused.current = document.activeElement as HTMLElement | null;
     const { overflow } = document.body.style;
@@ -38,19 +46,20 @@ export const Sheet: React.FC<SheetProps> = ({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        onClose();
+        onCloseRef.current();
       }
     };
     document.addEventListener('keydown', onKeyDown);
 
-    panelRef.current?.focus();
+    // An `autoFocus` field inside already has the focus: leave it there.
+    if (!panelRef.current?.contains(document.activeElement)) panelRef.current?.focus();
 
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = overflow;
       previouslyFocused.current?.focus?.();
     };
-  }, [onClose]);
+  }, []);
 
   const panelPosition =
     variant === 'sheet'

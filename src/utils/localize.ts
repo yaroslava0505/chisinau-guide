@@ -21,6 +21,7 @@ export function localizePlace(place: Place, locale: Locale): Place {
     name: translation.name || place.name,
     description: translation.description || place.description,
     subcategory: translation.subcategory || place.subcategory,
+    search_aliases: { name: place.name, text: `${place.subcategory} ${place.district}` },
     photo_caption: translation.photo_caption || place.photo_caption,
     seo_title: translation.seo_title || place.seo_title,
     // Keep both languages' tags so a search term from either one still matches.

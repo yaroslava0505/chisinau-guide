@@ -247,6 +247,8 @@ export interface Place {
   /** Structured route info, only meaningful when `walk_type === 'route'`. */
   route?: WalkRoute;
 
+  /** Ukrainian name and labels, kept on a translated copy so search still finds them. */
+  search_aliases?: { name: string; text: string };
   /** Free-form search tags (Ukrainian + latin), improves discoverability. */
   tags?: string[];
 

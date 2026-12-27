@@ -1,4 +1,5 @@
 import type { FilterState, Place, PlaceCategoryId } from '../types';
+import { foldWords, similar } from './fold';
 
 /**
  * Search is intentionally more than a name match: people type what they want
@@ -121,6 +122,65 @@ function haystack(place: Place): string {
     .toLowerCase();
 }
 
+interface FoldedPlace {
+  name: string[];
+  rest: string[];
+}
+
+const foldedPlaces = new WeakMap<Place, FoldedPlace>();
+
+/** Folded words of a place in every language it is written in, computed once. */
+function foldedPlace(place: Place): FoldedPlace {
+  const cached = foldedPlaces.get(place);
+  if (cached) return cached;
+
+  const names = foldWords(
+    [place.name, place.search_aliases?.name, place.i18n?.ru?.name, place.i18n?.ro?.name].filter(Boolean).join(' '),
+  );
+  // "порт мол" typed as one word, "сити пицца" typed as two.
+  const joined = names.slice(1).map((word, index) => names[index] + word);
+  const rest = foldWords(
+    [
+      place.subcategory,
+      place.district,
+      place.address,
+      ...(place.tags ?? []),
+      place.search_aliases?.text ?? '',
+      ...(place.i18n?.ru?.tags ?? []),
+      ...(place.i18n?.ro?.tags ?? []),
+    ].join(' '),
+  );
+  const folded = { name: [...new Set([...names, ...joined])], rest: [...new Set(rest)] };
+  foldedPlaces.set(place, folded);
+  return folded;
+}
+
+const best = (typed: string, words: string[]) =>
+  words.reduce((top, word) => (top === 1 ? top : Math.max(top, similar(typed, word))), 0);
+
+/**
+ * How well a query matches by sound: `name` is 0–1 when every word is found in
+ * the venue's name, `anywhere` tells whether the words are spread over the
+ * name, tags, district and address.
+ */
+function soundMatch(place: Place, query: string): { name: number; anywhere: boolean } {
+  const all = foldWords(query);
+  const long = all.filter((word) => word.length > 2);
+  const words = long.length > 0 ? long : all;
+  if (words.length === 0) return { name: 0, anywhere: false };
+
+  const { name, rest } = foldedPlace(place);
+  const inName = words.map((word) => best(word, name));
+  const whole = all.length > 1 ? best(all.join(''), name) : 0;
+  const every = inName.every((value) => value > 0);
+  return {
+    name: Math.max(whole, every ? inName.reduce((sum, value) => sum + value, 0) / words.length : 0),
+    anywhere: words.every(
+      (word, index) => inName[index] > 0 || rest.some((item) => word.length > 2 && item.startsWith(word)),
+    ),
+  };
+}
+
 /**
  * Relevance score for one place against one query.
  * Returns 0 when the place does not match at all.
@@ -150,6 +210,11 @@ export function scorePlace(place: Place, rawQuery: string, intent?: QueryIntent)
     const text = haystack(place);
     if (words.every((word) => text.includes(word))) score += 20;
   }
+
+  const sound = soundMatch(place, query);
+  // The fewer other words in the name, the likelier it is the place meant.
+  if (sound.name > 0) score += Math.round(50 * sound.name + 8 / foldWords(place.name).length);
+  else if (sound.anywhere) score += 14;
 
   // A rule that states a requirement ("with Wi-Fi") filters rather than
   // boosts: a place whose Wi-Fi nobody confirmed must not surface just because
