@@ -39,10 +39,6 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
 
   return (
     <section aria-roledescription="carousel" aria-label={copy.title} className="space-y-4">
-      <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 font-['Outfit',sans-serif]">
-        {copy.title}
-      </h2>
-
       <div
         className="group/posters relative overflow-hidden rounded-3xl bg-zinc-900 shadow-xl shadow-zinc-900/10 select-none [container-type:inline-size]"
         onMouseEnter={() => setPaused(true)}
@@ -87,9 +83,9 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                   type="button"
                   tabIndex={active ? 0 : -1}
                   onClick={() => onSelectEvent(event)}
-                  className="flex w-full flex-col bg-zinc-900 text-left cursor-pointer md:aspect-[2.6/1] md:flex-row"
+                  className="block w-full bg-zinc-900 text-left cursor-pointer"
                 >
-                  <span className="relative block aspect-[16/9] shrink-0 overflow-hidden md:order-2 md:h-full">
+                  <span className="relative block aspect-[16/9] overflow-hidden md:aspect-[2/1]">
                     <img
                       src={getEventImage(event)}
                       alt={
@@ -104,9 +100,9 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute inset-y-0 left-0 hidden w-14 bg-linear-to-r from-zinc-900 to-transparent md:block"
+                      className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-black/60 to-transparent"
                     />
-                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-lg bg-black/55 px-2 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-lg bg-black/55 px-2 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
                       {event.image_credit ? (
                         `${t.common.photo}: ${event.image_credit.author} · ${event.image_credit.license}`
                       ) : (
@@ -119,23 +115,25 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                   </span>
 
                   <span
-                    className={`relative flex flex-1 flex-col justify-center px-5 pt-5 pb-12 text-white transition-all duration-700 delay-300 motion-reduce:transition-none md:py-6 md:pl-20 md:pr-4 ${
-                      active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+                    className={`flex flex-col gap-3 px-5 pt-4 pb-5 text-white transition-all duration-700 delay-300 motion-reduce:transition-none md:flex-row md:items-center md:justify-between md:gap-8 md:px-9 md:py-5 ${
+                      active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                   >
-                    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-zinc-900">
-                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                      {until ? `${copy.until} ${formatDate(until, t)}` : occurrenceLabel(event, t)}
-                      {event.time && !until ? <span className="text-zinc-500">· {event.time}</span> : null}
+                    <span className="min-w-0">
+                      <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-zinc-900">
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                        {until ? `${copy.until} ${formatDate(until, t)}` : occurrenceLabel(event, t)}
+                        {event.time && !until ? <span className="text-zinc-500">· {event.time}</span> : null}
+                      </span>
+                      <span className="mt-2 block text-xl font-extrabold leading-tight font-['Outfit',sans-serif] [text-wrap:balance] sm:text-2xl md:text-3xl line-clamp-2">
+                        {event.title}
+                      </span>
+                      <span className="mt-1.5 flex items-center gap-1.5 text-sm text-white/75">
+                        <MapPin className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+                        <span className="truncate">{event.location_name}</span>
+                      </span>
                     </span>
-                    <span className="mt-3 block text-xl font-extrabold leading-tight font-['Outfit',sans-serif] [text-wrap:balance] sm:text-2xl lg:text-3xl line-clamp-4">
-                      {event.title}
-                    </span>
-                    <span className="mt-2 flex items-center gap-1.5 text-sm text-white/80">
-                      <MapPin className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
-                      <span className="truncate">{event.location_name}</span>
-                    </span>
-                    <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-zinc-900 transition-all group-hover/posters:gap-3">
+                    <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-zinc-900 transition-all group-hover/posters:gap-3">
                       {copy.details}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </span>
@@ -152,7 +150,7 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
               type="button"
               onClick={() => go(current - 1)}
               aria-label={copy.prev}
-              className="absolute left-3 top-[28cqw] md:top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-lg backdrop-blur transition hover:scale-110 hover:bg-white active:scale-95 sm:left-5 sm:h-12 sm:w-12"
+              className="absolute left-3 top-[28cqw] md:top-[25cqw] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-lg backdrop-blur transition hover:scale-110 hover:bg-white active:scale-95 sm:left-5 sm:h-12 sm:w-12"
             >
               <ChevronLeft className="h-6 w-6" aria-hidden="true" />
             </button>
@@ -160,12 +158,12 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
               type="button"
               onClick={() => go(current + 1)}
               aria-label={copy.next}
-              className="absolute right-3 top-[28cqw] md:top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-lg backdrop-blur transition hover:scale-110 hover:bg-white active:scale-95 sm:right-5 sm:h-12 sm:w-12"
+              className="absolute right-3 top-[28cqw] md:top-[25cqw] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-lg backdrop-blur transition hover:scale-110 hover:bg-white active:scale-95 sm:right-5 sm:h-12 sm:w-12"
             >
               <ChevronRight className="h-6 w-6" aria-hidden="true" />
             </button>
 
-            <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-2 px-16 md:bottom-5 md:justify-start md:pl-20 md:pr-0">
+            <div className="absolute inset-x-0 top-[calc(56.25cqw-1.5rem)] md:top-[calc(50cqw-1.75rem)] z-10 flex justify-center gap-2 px-16">
               {slides.map((event, i) => {
                 const active = i === current;
                 return (

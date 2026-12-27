@@ -301,6 +301,7 @@ export const ro: Dictionary = {
     whenWhere: 'Când și unde',
     tickets: 'Cumpără bilete',
     pastEventNote: 'Acest eveniment a trecut deja.',
+    aboutText: 'Despre eveniment',
     aboutEvent: 'Articol despre eveniment',
     today: 'Azi',
     tomorrow: 'Mâine',

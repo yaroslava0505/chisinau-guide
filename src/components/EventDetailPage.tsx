@@ -148,6 +148,23 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
         )}
       </div>
 
+      {relatedArticles.length > 0 && (
+        // The full write-up lives on the event's own page too, so the page that
+        // people land on from search carries the whole text, not a teaser.
+        <section className="space-y-4">
+          <h2 className="text-xl font-extrabold text-zinc-900 font-['Outfit',sans-serif]">
+            {t.events.aboutText}
+          </h2>
+          {relatedArticles.flatMap((article) =>
+            article.body.map((paragraph, index) => (
+              <p key={`${article.id}-${index}`} className="text-base text-zinc-700 leading-relaxed">
+                {paragraph}
+              </p>
+            )),
+          )}
+        </section>
+      )}
+
       <AdSlot compact className="max-w-3xl" />
 
       {otherEvents.length > 0 && (

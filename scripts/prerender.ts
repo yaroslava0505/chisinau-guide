@@ -304,6 +304,12 @@ function eventDetail(event: CityEvent, locale: Locale): string {
     INITIAL_ARTICLES.filter((article) => article.eventSlug === event.slug),
     locale,
   );
+  const fullText = related.length
+    ? `\n    <h2>${esc(t.events.aboutText)}</h2>\n    ${related
+        .flatMap((article) => article.body)
+        .map((paragraph) => `<p>${esc(paragraph)}</p>`)
+        .join('\n    ')}`
+    : '';
   const articlesBlock = related.length
     ? `\n    <h2>${esc(t.events.aboutEvent)}</h2>
     <ul>${related
@@ -330,7 +336,7 @@ function eventDetail(event: CityEvent, locale: Locale): string {
   return `<p>${esc(event.description)}</p>
     <dl>
 ${definitions}
-    </dl>${tickets}${articlesBlock}${othersBlock}`;
+    </dl>${tickets}${fullText}${articlesBlock}${othersBlock}`;
 }
 
 /** The detail page's own facts, as a definition list. */

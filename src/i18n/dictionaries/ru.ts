@@ -295,6 +295,7 @@ export const ru: Dictionary = {
     whenWhere: 'Когда и где',
     tickets: 'Купить билеты',
     pastEventNote: 'Это событие уже прошло.',
+    aboutText: 'О событии',
     aboutEvent: 'Статья о событии',
     today: 'Сегодня',
     tomorrow: 'Завтра',

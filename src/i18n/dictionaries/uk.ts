@@ -300,6 +300,7 @@ export const uk = {
     whenWhere: 'Коли і де',
     tickets: 'Купити квитки',
     pastEventNote: 'Ця подія вже минула.',
+    aboutText: 'Про подію',
     aboutEvent: 'Стаття про подію',
     today: 'Сьогодні',
     tomorrow: 'Завтра',
