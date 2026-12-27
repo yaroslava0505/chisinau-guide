@@ -51,21 +51,6 @@ const CATEGORY_ICONS: Record<string, React.ElementType> = {
   events: Calendar,
 };
 
-/** Tinted pill + coloured icon per category; same hues as the category badges. */
-const CATEGORY_TINTS: Record<string, { pill: string; icon: string }> = {
-  all: { pill: 'bg-zinc-100 border-zinc-200 hover:bg-zinc-200', icon: 'text-zinc-700' },
-  remote_work: { pill: 'bg-emerald-100 border-emerald-200 hover:bg-emerald-200', icon: 'text-emerald-700' },
-  quiet_places: { pill: 'bg-amber-100 border-amber-200 hover:bg-amber-200', icon: 'text-amber-700' },
-  cafes: { pill: 'bg-rose-100 border-rose-200 hover:bg-rose-200', icon: 'text-rose-700' },
-  food: { pill: 'bg-orange-100 border-orange-200 hover:bg-orange-200', icon: 'text-orange-700' },
-  walks: { pill: 'bg-sky-100 border-sky-200 hover:bg-sky-200', icon: 'text-sky-700' },
-  activities: { pill: 'bg-indigo-100 border-indigo-200 hover:bg-indigo-200', icon: 'text-indigo-700' },
-  shopping_centers: { pill: 'bg-fuchsia-100 border-fuchsia-200 hover:bg-fuchsia-200', icon: 'text-fuchsia-700' },
-  events: { pill: 'bg-purple-100 border-purple-200 hover:bg-purple-200', icon: 'text-purple-700' },
-};
-
-const tintOf = (id: string) => CATEGORY_TINTS[id] ?? CATEGORY_TINTS.all;
-
 export const NAV_ITEMS: { id: CategoryId; icon: React.ElementType }[] = [
   { id: 'all', icon: Grid },
   ...CATEGORY_META.map((category) => ({
@@ -85,7 +70,7 @@ const LanguageSwitcher: React.FC<{
   current: Locale;
   onSelect: (locale: Locale) => void;
   label: string;
-  size?: 'compact' | 'comfortable';
+  size?: 'compact' | 'comfortable' | 'mobile';
   className?: string;
 }> = ({ current, onSelect, label, size = 'compact', className = '' }) => (
   <div
@@ -114,7 +99,9 @@ const LanguageSwitcher: React.FC<{
           className={`rounded-lg text-xs font-bold transition-colors ${
             size === 'comfortable'
               ? 'flex-1 text-center px-4 min-h-[44px] leading-[44px]'
-              : 'px-2.5 py-1.5'
+              : size === 'mobile'
+                ? 'px-2 min-h-[36px] leading-[36px]'
+                : 'px-2.5 py-1.5'
           } ${isActive ? 'bg-white text-zinc-900 shadow-sm' : 'text-zinc-500 hover:text-zinc-900'}`}
         >
           {LOCALE_META[locale].short}
@@ -179,11 +166,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               id="navbar-brand-logo"
               className="group flex min-w-0 items-center gap-2 py-1 font-['Manrope',sans-serif] sm:gap-3"
             >
-              <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-[15px] bg-zinc-900 text-[33px] font-extrabold leading-none tracking-tight text-white transition-transform group-hover:scale-105">
+              <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-zinc-900 text-[23px] sm:size-14 sm:rounded-[15px] sm:text-[33px] font-extrabold leading-none tracking-tight text-white transition-transform group-hover:scale-105">
                 CH
               </span>
-              <span className="min-w-0">
-                <span className="block text-lg font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-[30px]">
+              <span className="min-w-0 max-[359px]:sr-only">
+                <span className="block text-base font-extrabold leading-[1.1] tracking-tight text-zinc-900 sm:text-[30px]">
                   {t.common.siteName}
                 </span>
                 <span className="hidden font-sans text-xs text-zinc-500 sm:block">{t.common.tagline}</span>
@@ -207,14 +194,22 @@ export const Navbar: React.FC<NavbarProps> = ({
               />
             </form>
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
+              <LanguageSwitcher
+                current={locale}
+                onSelect={onSelectLocale}
+                label={t.nav.language}
+                size="mobile"
+                className="inline-flex lg:hidden"
+              />
+
               <button
                 type="button"
                 onClick={() => {
                   setDraftQuery(searchQuery);
                   setSearchOpen(true);
                 }}
-                className="lg:hidden p-3 rounded-xl text-zinc-700 hover:bg-zinc-100 transition-colors"
+                className="lg:hidden p-2.5 sm:p-3 rounded-xl text-zinc-700 hover:bg-zinc-100 transition-colors"
                 aria-label={t.nav.search}
               >
                 <Search className="w-5 h-5" aria-hidden="true" />
@@ -275,7 +270,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
                 id="navbar-mobile-toggle"
-                className="lg:hidden p-3 rounded-xl text-zinc-700 hover:bg-zinc-100 transition-colors"
+                className="lg:hidden p-2.5 sm:p-3 rounded-xl text-zinc-700 hover:bg-zinc-100 transition-colors"
                 aria-label={t.nav.menu}
                 aria-expanded={isMenuOpen}
               >
@@ -298,10 +293,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className={`flex items-center gap-1.5 px-3 py-2 rounded-full border text-sm font-semibold whitespace-nowrap transition-colors ${
                     isActive
                       ? 'bg-zinc-900 text-white border-zinc-900'
-                      : `text-zinc-900 ${tintOf(item.id).pill}`
+                      : 'text-zinc-900 border-transparent hover:bg-zinc-100'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-amber-300' : tintOf(item.id).icon}`} aria-hidden="true" />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-amber-300' : 'text-zinc-900'}`} aria-hidden="true" />
                   {item.id === 'all' ? t.nav.all : categoryName(t, item.id)}
                 </a>
               );
@@ -328,7 +323,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     isActive ? 'bg-zinc-900 text-white font-semibold' : 'text-zinc-700 hover:bg-zinc-100'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-amber-300' : tintOf(item.id).icon}`} aria-hidden="true" />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-amber-300' : 'text-zinc-900'}`} aria-hidden="true" />
                   {item.id === 'all' ? t.nav.all : categoryName(t, item.id)}
                 </a>
               );
@@ -355,7 +350,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile category strip — horizontal scroll, always reachable */}
       {isBrowsing && (
-        <div className="lg:hidden sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-zinc-200">
+        <div className="lg:hidden sticky top-[76px] sm:top-[84px] z-30 bg-white/95 backdrop-blur-md border-b border-zinc-200">
           <div className="flex gap-2 overflow-x-auto no-scrollbar px-4 py-2.5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeCategory === item.id;
@@ -368,7 +363,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors min-h-[44px] flex items-center ${
                     isActive
                       ? 'bg-zinc-900 text-white border-zinc-900'
-                      : `text-zinc-900 ${tintOf(item.id).pill}`
+                      : 'bg-white text-zinc-900 border-zinc-300'
                   }`}
                 >
                   {item.id === 'all' ? t.nav.all : categoryName(t, item.id)}

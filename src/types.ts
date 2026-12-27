@@ -309,6 +309,8 @@ export interface CityEvent {
    * shot would be a quiet lie.
    */
   image_caption?: string;
+  /** CSS object-position for the tall phone poster, when the subject is off-centre. */
+  image_focus?: string;
   /** The event's own page on a ticketing platform or the venue's site. */
   ticket_url?: string;
   tags: string[];
@@ -432,6 +434,8 @@ export interface Article {
    * of the place.
    */
   imageCredit?: ImageCredit;
+  /** What the photo shows, when that is not the subject itself. */
+  imageCaption?: string;
   /** Real photographs shown under the text, each with its own attribution. */
   gallery?: ArticleImage[];
   /** Pins for a map placed inside the text. */

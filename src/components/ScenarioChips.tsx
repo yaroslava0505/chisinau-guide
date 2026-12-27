@@ -25,7 +25,7 @@ export const ScenarioChips: React.FC<ScenarioChipsProps> = ({ onScenarioSelect, 
               onClick={() => onScenarioSelect(scenario.id)}
               title={t.scenarios[scenario.id].hint}
               aria-pressed={isActive}
-              className={`flex items-center justify-center gap-2 min-h-[48px] px-2 py-2 rounded-2xl text-[13px] sm:text-sm font-semibold leading-tight border transition-colors ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 min-h-[48px] px-1 sm:px-2 py-2 rounded-2xl text-[13px] sm:text-sm font-semibold leading-tight border transition-colors ${
                 isActive
                   ? 'bg-zinc-900 text-white border-zinc-900'
                   : 'bg-zinc-50 text-zinc-900 border-zinc-200 hover:bg-white hover:border-zinc-400'

@@ -22,7 +22,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, onSelectArtic
       >
         <img
           src={getArticleImage(article)}
-          alt={article.image ? article.title : `${t.common.illustrative}: ${categoryName(t, article.category)}`}
+          alt={article.image ? article.imageCaption || article.title : `${t.common.illustrative}: ${categoryName(t, article.category)}`}
           loading="lazy"
           className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
         />

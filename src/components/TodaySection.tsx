@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, Calendar, Clock, Coffee, Flame } from 'lucide-react';
 import type { CityEvent, Place } from '../types';
+import { getEventImage } from '../utils/illustrations';
 import { PlaceCard } from './PlaceCard';
 import { servesNow } from '../utils/filters';
 import { matchesWhen, occurrenceLabel, sortEvents } from '../utils/events';
@@ -138,7 +139,7 @@ export const TodaySection: React.FC<TodaySectionProps> = ({
                 className="w-full text-left flex items-center gap-4 p-3 rounded-2xl border border-zinc-200 hover:border-zinc-400 transition-colors"
               >
                 <img
-                  src={event.image}
+                  src={getEventImage(event)}
                   alt=""
                   loading="lazy"
                   className="w-20 h-16 rounded-xl object-cover shrink-0"

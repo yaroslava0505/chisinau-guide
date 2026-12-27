@@ -61,25 +61,25 @@ export const AiPlanner: React.FC<AiPlannerProps> = ({
     .filter((place): place is Place => Boolean(place));
 
   return (
-    <section className="bg-white rounded-3xl border border-zinc-200 shadow-sm shadow-zinc-200/60 p-6 sm:p-10">
-      <div className="flex items-center gap-3 mb-3">
-        <span className="w-11 h-11 rounded-2xl bg-zinc-900 text-white flex items-center justify-center shrink-0">
+    <section className="bg-white rounded-3xl border border-zinc-200 shadow-sm shadow-zinc-200/60 p-4 sm:p-10">
+      <div className="flex items-center gap-2.5 mb-2 sm:gap-3 sm:mb-3">
+        <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-zinc-900 text-white flex items-center justify-center shrink-0">
           <Sparkles className="w-5 h-5" aria-hidden="true" />
         </span>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 font-['Outfit',sans-serif]">
+        <h2 className="text-xl sm:text-3xl font-extrabold text-zinc-900 font-['Outfit',sans-serif]">
           {t.aiPlanner.title}
         </h2>
       </div>
-      <p className="text-sm sm:text-base text-zinc-600 mb-6 max-w-2xl">{t.aiPlanner.subtitle}</p>
+      <p className="text-sm sm:text-base text-zinc-600 mb-4 sm:mb-6 max-w-2xl">{t.aiPlanner.subtitle}</p>
 
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
         <textarea
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t.aiPlanner.placeholder}
           rows={2}
           maxLength={MAX_QUERY_LENGTH}
-          className="flex-1 bg-zinc-50 border border-zinc-200 rounded-2xl px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 focus:ring-4 focus:ring-zinc-900/5 resize-none transition-all"
+          className="flex-1 bg-zinc-50 border border-zinc-200 rounded-2xl px-4 py-3 text-base sm:text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 focus:ring-4 focus:ring-zinc-900/5 resize-none transition-all"
         />
         <button
           type="submit"
@@ -91,7 +91,7 @@ export const AiPlanner: React.FC<AiPlannerProps> = ({
         </button>
       </form>
 
-      {children && <div className="mt-5 pt-5 border-t border-zinc-100">{children}</div>}
+      {children && <div className="mt-4 pt-4 sm:mt-5 sm:pt-5 border-t border-zinc-100">{children}</div>}
 
       {status === 'error' && (
         <p className="mt-4 text-sm text-rose-600">{t.aiPlanner.errorText}</p>

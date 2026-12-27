@@ -188,7 +188,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
       <div className="relative aspect-[16/9] rounded-3xl overflow-hidden bg-zinc-100">
         <img
           src={getArticleImage(article)}
-          alt={article.image ? article.title : `${t.common.illustrative}: ${categoryName(t, article.category)}`}
+          alt={article.image ? article.imageCaption || article.title : `${t.common.illustrative}: ${categoryName(t, article.category)}`}
           loading="lazy"
           className="w-full h-full object-cover"
         />
@@ -208,6 +208,9 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
           </span>
         )}
       </div>
+      {article.imageCaption && (
+        <p className="-mt-3 text-xs text-zinc-500">{article.imageCaption}</p>
+      )}
 
       {relatedEvent && (
         <section className="bg-zinc-900 text-white rounded-3xl p-5 sm:p-6 space-y-3">

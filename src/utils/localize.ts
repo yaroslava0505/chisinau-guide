@@ -1,3 +1,4 @@
+import { INITIAL_EVENTS } from '../data/chisinauPlaces';
 import type { Article, CityEvent, Place } from '../types';
 import { DEFAULT_LOCALE, type Locale } from '../i18n/types';
 
@@ -80,5 +81,24 @@ export const localizePlaces = (places: Place[], locale: Locale): Place[] =>
 export const localizeEvents = (events: CityEvent[], locale: Locale): CityEvent[] =>
   locale === DEFAULT_LOCALE ? events : events.map((event) => localizeEvent(event, locale));
 
+/**
+ * A piece about an event with no cover of its own borrows the event's picture,
+ * credit and caption, so the article never shows a generic stock photo while
+ * the event page shows the real performer.
+ */
+function withEventCover(article: Article, locale: Locale): Article {
+  if (article.image || !article.eventSlug) return article;
+  const source = INITIAL_EVENTS.find((event) => event.slug === article.eventSlug);
+  if (!source?.image.startsWith('/')) return article;
+
+  const event = localizeEvent(source, locale);
+  return {
+    ...article,
+    image: event.image,
+    imageCredit: event.image_credit,
+    imageCaption: event.image_caption,
+  };
+}
+
 export const localizeArticles = (articles: Article[], locale: Locale): Article[] =>
-  locale === DEFAULT_LOCALE ? articles : articles.map((article) => localizeArticle(article, locale));
+  articles.map((article) => withEventCover(localizeArticle(article, locale), locale));
