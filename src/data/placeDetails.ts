@@ -759,4 +759,19 @@ export const PLACE_DETAILS: Record<string, Record<Locale, string>> = {
     ru: "День здесь поделён по итальянскому образцу: в будни до 12:00 — завтрак с кофе, корнетто и апельсиновым соком, с 13:00 до 18:30 — скидка 20% на коктейли и спритцы, а с 18:30 к спритцу подают закуски. В бизнес-ланч входит бокал вина или просекко. Для компаний до 50 гостей устраивают корпоративное аперитиво.",
     ro: "Ziua e împărțită după model italian: în zilele lucrătoare până la 12:00 — mic dejun cu cafea, cornetto și suc de portocale, între 13:00 și 18:30 — reducere de 20% la cocktailuri și spritz, iar de la 18:30 spritzul vine cu gustări. Business lunch-ul include un pahar de vin sau Prosecco. Pentru grupuri de până la 50 de invitați se organizează aperitivo corporate.",
   },
+  'don-cezar-mircea-cel-batran': {
+    uk: "Чоканська філія мережі стоїть на головному бульварі сектора, тож сюди зручно зайти дорогою додому. Меню те саме, що в інших закладах Don Cezar: піца, гриль, мамалига з бринзою, млинці й плато для компанії. Зранку подають сніданки, удень — бізнес-ланч; для дітей є майданчик і аніматор. Кухня працює до 23:00.",
+    ru: "Чеканская филия сети стоит на главном бульваре сектора, поэтому сюда удобно зайти по дороге домой. Меню то же, что в других заведениях Don Cezar: пицца, гриль, мамалыга с брынзой, блины и плато для компании. Утром подают завтраки, днём — бизнес-ланч; для детей есть площадка и аниматор. Кухня работает до 23:00.",
+    ro: "Filiala din Ciocana a rețelei e pe bulevardul principal al sectorului, deci e la îndemână în drum spre casă. Meniul e același ca în celelalte localuri Don Cezar: pizza, grill, mămăligă cu brânză, clătite și platouri pentru grup. Dimineața se servește mic dejun, la prânz — business lunch; pentru copii sunt loc de joacă și animator. Bucătăria lucrează până la 23:00.",
+  },
+  'don-cezar-trandafirilor': {
+    uk: "Заклад мережі на Ботаніці, поруч із парком Валя Трандафірілор: після прогулянки біля озера сюди кілька хвилин пішки. Меню таке саме, як в інших Don Cezar, — піца, гриль, мамалига, млинці й великі плато. За сайтом мережі є парковка, тераса, дитячий майданчик і аніматор, а зачиняються о 23:00.",
+    ru: "Заведение сети на Ботанике, рядом с парком Валя Трандафирилор: после прогулки у озера сюда несколько минут пешком. Меню такое же, как в других Don Cezar, — пицца, гриль, мамалыга, блины и большие плато. По сайту сети есть парковка, терраса, детская площадка и аниматор, а закрываются в 23:00.",
+    ro: "Localul rețelei din Botanica, lângă parcul Valea Trandafirilor: după o plimbare pe lângă lac ajungi aici în câteva minute pe jos. Meniul e același ca la celelalte Don Cezar — pizza, grill, mămăligă, clătite și platouri mari. Potrivit site-ului rețelei, are parcare, terasă, loc de joacă și animator, iar închide la 23:00.",
+  },
+  'pizzeria-caruso-stefan-cel-mare': {
+    uk: "Піцерія на головному бульварі міста з італійським меню без скорочень: окремо класична піца, піца з буйволиною моцарелою й авторська, а ще антипасті, паста, різото, мʼясо, риба й десерти. Є розділ сніданків і дитяче меню, у барі — вино, просекко й коктейлі. Для тих, хто приїжджає машиною, заклад має власну парковку.",
+    ru: "Пиццерия на главном бульваре города с итальянским меню без сокращений: отдельно классическая пицца, пицца с моцареллой из молока буйволицы и авторская, а ещё антипасти, паста, ризотто, мясо, рыба и десерты. Есть раздел завтраков и детское меню, в баре — вино, просекко и коктейли. Для тех, кто приезжает на машине, у заведения своя парковка.",
+    ro: "O pizzerie pe bulevardul principal al orașului, cu meniu italian complet: separat pizza clasică, pizza cu mozzarella di bufala și pizza gourmet, plus antipasti, paste, risotto, carne, pește și deserturi. Are secțiune de mic dejun și meniu pentru copii, iar la bar — vin, prosecco și cocktailuri. Cine vine cu mașina are la dispoziție parcarea proprie a localului.",
+  },
 };
