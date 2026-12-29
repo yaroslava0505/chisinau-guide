@@ -8,14 +8,18 @@ import { useT } from '../i18n';
 /** How long one poster stays on screen before the strip moves on. */
 const SLIDE_MS = 6500;
 
+const ARROW =
+  'flex h-11 w-11 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900 transition hover:border-zinc-900 active:scale-95';
+
 interface EventPostersProps {
   events: CityEvent[];
   onSelectEvent: (event: CityEvent) => void;
 }
 
 /**
- * The poster strip under the hero: the main events of the coming days, one big
- * poster at a time. It moves on by itself (the progress bar under the active
+ * The main events of the coming days at the top of the home page, one at a time.
+ * There is no card: the photo dissolves into the page background (.poster-fade)
+ * and the text sits on the page itself. It moves on by itself (the progress bar under the active
  * dot drives it, so there is no timer to drift), stops while the pointer or
  * keyboard focus is on it, and does not autoplay at all for people who asked
  * their system for reduced motion.
@@ -38,143 +42,124 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   return (
-    <section aria-roledescription="carousel" aria-label={copy.title} className="-mx-4 -mt-8 md:mx-0 md:mt-0">
-      <div
-        className="group/posters relative overflow-hidden bg-zinc-900 select-none touch-pan-y [container-type:inline-size] md:rounded-3xl md:shadow-xl md:shadow-zinc-900/10"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocusCapture={() => setPaused(true)}
-        onBlurCapture={() => setPaused(false)}
-        onTouchStart={(e) => {
-          touchX.current = e.touches[0].clientX;
-          setPaused(true);
-        }}
-        onTouchEnd={(e) => {
-          const start = touchX.current;
-          touchX.current = null;
-          setPaused(false);
-          if (start === null || !many) return;
-          const dx = e.changedTouches[0].clientX - start;
-          if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
-        }}
-        onKeyDown={(e) => {
-          if (!many) return;
-          if (e.key === 'ArrowRight') go(current + 1);
-          if (e.key === 'ArrowLeft') go(current - 1);
-        }}
-      >
-        {/* Phones: slides are stacked and cross-fade in place. From md up: a sliding strip. */}
-        <div
-          className="grid md:flex md:translate-x-[var(--poster-x)] md:transition-transform md:duration-[900ms] md:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-          style={{ '--poster-x': `-${current * 100}%` } as React.CSSProperties}
-        >
-          {slides.map((event, i) => {
-            const active = i === current;
-            const until = runningUntil(event);
-            return (
-              <div
-                key={event.id}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={copy.goTo(i + 1, total)}
-                aria-hidden={!active}
-                className={`relative w-full min-w-0 [grid-area:1/1] transition-opacity duration-700 motion-reduce:transition-none md:shrink-0 md:basis-full md:opacity-100 ${
-                  active ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                }`}
+    <section
+      aria-roledescription="carousel"
+      aria-label={copy.title}
+      className="group/posters relative overflow-hidden select-none touch-pan-y"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      onTouchStart={(e) => {
+        touchX.current = e.touches[0].clientX;
+        setPaused(true);
+      }}
+      onTouchEnd={(e) => {
+        const start = touchX.current;
+        touchX.current = null;
+        setPaused(false);
+        if (start === null || !many) return;
+        const dx = e.changedTouches[0].clientX - start;
+        if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+      }}
+      onKeyDown={(e) => {
+        if (!many) return;
+        if (e.key === 'ArrowRight') go(current + 1);
+        if (e.key === 'ArrowLeft') go(current - 1);
+      }}
+    >
+      {/* Slides are stacked in one grid cell and cross-fade in place. */}
+      <div className="grid">
+        {slides.map((event, i) => {
+          const active = i === current;
+          const until = runningUntil(event);
+          return (
+            <div
+              key={event.id}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={copy.goTo(i + 1, total)}
+              aria-hidden={!active}
+              className={`min-w-0 [grid-area:1/1] ${active ? '' : 'pointer-events-none'}`}
+            >
+              <button
+                type="button"
+                tabIndex={active ? 0 : -1}
+                onClick={() => onSelectEvent(event)}
+                className="relative flex h-full w-full flex-col justify-start text-left cursor-pointer"
               >
-                <button
-                  type="button"
-                  tabIndex={active ? 0 : -1}
-                  onClick={() => onSelectEvent(event)}
-                  className="block w-full bg-zinc-900 text-left cursor-pointer"
+                <span
+                  className={`poster-fade relative block h-[230px] w-full overflow-hidden transition-opacity duration-1000 motion-reduce:transition-none sm:h-[280px] md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[66%] md:max-w-[1100px] 2xl:right-[calc(50%-48rem)] ${
+                    active ? 'opacity-100' : 'opacity-0'
+                  }`}
                 >
-                  <span className="relative block h-[calc(100svh-13.5rem)] min-h-[400px] max-h-[640px] overflow-hidden md:h-auto md:min-h-0 md:max-h-none md:aspect-[2/1]">
-                    <img
-                      src={getEventImage(event)}
-                      alt={
-                        event.image_caption ||
-                        (event.image_credit ? event.title : `${t.common.illustrative}: ${event.category}`)
-                      }
-                      loading={i === 0 ? 'eager' : 'lazy'}
-                      draggable={false}
-                      style={{ objectPosition: event.image_focus }}
-                      className={`h-full w-full object-cover transition-transform ease-out duration-[8000ms] motion-reduce:transition-none ${
-                        active ? 'scale-100' : 'scale-110'
-                      }`}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-black/90 via-black/55 to-transparent md:h-1/4 md:from-black/60 md:via-transparent"
-                    />
-                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-lg bg-black/55 px-2 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
-                      {event.image_credit ? (
-                        `${t.common.photo}: ${event.image_credit.author} · ${event.image_credit.license}`
-                      ) : (
-                        <>
-                          <ImageOff className="h-3 w-3" aria-hidden="true" />
-                          {t.common.illustrative}
-                        </>
-                      )}
-                    </span>
-                  </span>
-
-                  <span
-                    className={`absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 px-4 pb-9 text-white transition-all duration-700 delay-300 motion-reduce:transition-none md:static md:items-center md:gap-8 md:px-9 md:py-5 ${
-                      active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                  <img
+                    src={getEventImage(event)}
+                    alt={
+                      event.image_caption ||
+                      (event.image_credit ? event.title : `${t.common.illustrative}: ${event.category}`)
+                    }
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    draggable={false}
+                    style={{ objectPosition: event.image_focus }}
+                    className={`h-full w-full object-cover transition-transform ease-out duration-[8000ms] motion-reduce:transition-none ${
+                      active ? 'scale-100' : 'scale-105'
                     }`}
-                  >
-                    <span className="min-w-0">
-                      <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-zinc-900">
-                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                        {until ? `${copy.until} ${formatDate(until, t)}` : occurrenceLabel(event, t)}
-                        {event.time && !until ? <span className="text-zinc-500">· {event.time}</span> : null}
-                      </span>
-                      <span className="mt-2 block text-xl font-extrabold leading-tight font-['Outfit',sans-serif] [text-wrap:balance] sm:text-2xl md:text-3xl line-clamp-3 md:line-clamp-2">
-                        {event.title}
-                      </span>
-                      <span className="mt-1.5 flex items-center gap-1.5 text-sm text-white/75">
-                        <MapPin className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
-                        <span className="truncate">{event.location_name}</span>
-                      </span>
+                  />
+                </span>
+
+                <span
+                  className={`relative mx-auto block w-full max-w-7xl px-4 transition-all motion-reduce:transition-none sm:px-6 md:flex md:h-[360px] md:items-center md:pb-14 lg:px-8 ${
+                    active ? 'opacity-100 translate-y-0 duration-700 delay-300' : 'opacity-0 translate-y-3 duration-200'
+                  }`}
+                >
+                  <span className="-mt-6 block md:mt-0 md:w-[44%] md:max-w-lg">
+                    <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-bold text-zinc-900">
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      {until ? `${copy.until} ${formatDate(until, t)}` : occurrenceLabel(event, t)}
+                      {event.time && !until ? <span className="text-zinc-500">· {event.time}</span> : null}
                     </span>
-                    <span className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-bold md:gap-2 md:px-5 md:py-2.5 md:text-sm text-zinc-900 transition-all group-hover/posters:gap-3">
+                    <span className="mt-2.5 block text-xl font-extrabold leading-tight text-zinc-900 font-['Outfit',sans-serif] [text-wrap:balance] sm:text-2xl lg:text-[2rem] line-clamp-3">
+                      {event.title}
+                    </span>
+                    <span className="mt-2 flex items-center gap-1.5 text-sm text-zinc-600">
+                      <MapPin className="h-4 w-4 shrink-0 text-rose-500" aria-hidden="true" />
+                      <span className="truncate">{event.location_name}</span>
+                    </span>
+                    <span className="mt-3 inline-flex w-fit items-center gap-1.5 text-sm font-bold text-zinc-900 underline decoration-zinc-300 decoration-2 underline-offset-4 transition-all group-hover/posters:gap-2.5 group-hover/posters:decoration-zinc-900">
                       {copy.details}
-                      <ArrowRight className="h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </span>
-                </button>
-              </div>
-            );
-          })}
-        </div>
+                </span>
 
-        {many && (
-          <>
-            <button
-              type="button"
-              onClick={() => go(current - 1)}
-              aria-label={copy.prev}
-              className="absolute left-3 top-[38%] md:top-[25cqw] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-lg backdrop-blur transition hover:scale-110 hover:bg-white active:scale-95 sm:left-5 sm:h-12 sm:w-12"
-            >
-              <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+                <span
+                  className={`absolute right-3 top-3 2xl:right-[calc(50%-38rem)] inline-flex items-center gap-1 rounded-md bg-white/75 px-2 py-0.5 text-[10px] font-medium text-zinc-700 backdrop-blur-sm transition-opacity duration-700 ${
+                    active ? 'opacity-100' : 'opacity-0'
+                  }`}
+                >
+                  {event.image_credit ? (
+                    `${t.common.photo}: ${event.image_credit.author} · ${event.image_credit.license}`
+                  ) : (
+                    <>
+                      <ImageOff className="h-3 w-3" aria-hidden="true" />
+                      {t.common.illustrative}
+                    </>
+                  )}
+                </span>
+              </button>
+            </div>
+          );
+        })}
+      </div>
+
+      {many && (
+        <div className="pointer-events-none relative mx-auto mt-3 max-w-7xl px-4 sm:px-6 md:absolute md:inset-x-0 md:bottom-3 md:mt-0 lg:px-8">
+          <div className="pointer-events-auto flex w-full items-center justify-between gap-3 md:w-fit md:justify-start">
+            <button type="button" onClick={() => go(current - 1)} aria-label={copy.prev} className={ARROW}>
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
-            <button
-              type="button"
-              onClick={() => go(current + 1)}
-              aria-label={copy.next}
-              className="absolute right-3 top-[38%] md:top-[25cqw] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-lg backdrop-blur transition hover:scale-110 hover:bg-white active:scale-95 sm:right-5 sm:h-12 sm:w-12"
-            >
-              <ChevronRight className="h-6 w-6" aria-hidden="true" />
-            </button>
-
-            <span
-              aria-hidden="true"
-              className="absolute left-3 top-3 z-10 rounded-lg bg-black/55 px-2 py-1 text-[11px] font-bold tabular-nums text-white backdrop-blur-sm md:hidden"
-            >
-              {current + 1} / {total}
-            </span>
-
-            <div className="absolute inset-x-0 bottom-4 md:bottom-auto md:top-[calc(50cqw-1.75rem)] z-10 flex justify-center gap-2 px-16">
+            <div className="flex items-center gap-2">
               {slides.map((event, i) => {
                 const active = i === current;
                 return (
@@ -184,14 +169,14 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                     onClick={() => go(i)}
                     aria-label={copy.goTo(i + 1, total)}
                     aria-current={active}
-                    className={`relative h-1.5 overflow-hidden rounded-full bg-white/40 transition-all duration-500 ${
-                      active ? 'w-10' : 'w-4 hover:bg-white/70'
+                    className={`relative h-1.5 overflow-hidden rounded-full bg-zinc-300 transition-all duration-500 ${
+                      active ? 'w-10' : 'w-4 hover:bg-zinc-400'
                     }`}
                   >
                     {active && (
                       <span
                         key={`${current}-${reduceMotion ? 'still' : 'run'}`}
-                        className={`absolute inset-y-0 left-0 rounded-full bg-white ${
+                        className={`absolute inset-y-0 left-0 rounded-full bg-zinc-900 ${
                           reduceMotion ? 'w-full' : 'poster-progress'
                         }`}
                         style={{
@@ -205,9 +190,12 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                 );
               })}
             </div>
-          </>
-        )}
-      </div>
+            <button type="button" onClick={() => go(current + 1)} aria-label={copy.next} className={ARROW}>
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

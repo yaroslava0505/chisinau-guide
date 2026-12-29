@@ -712,9 +712,9 @@ function Guide() {
         <main className="flex-1 w-full">
           {isHome && <h1 className="sr-only">{t.hero.h1}</h1>}
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 sm:space-y-14">
-            {isBrowsingHome && <EventPosters events={events} onSelectEvent={selectEvent} />}
+          {isBrowsingHome && <EventPosters events={events} onSelectEvent={selectEvent} />}
 
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 sm:space-y-14">
             {isBrowsingHome && (
               <AiPlanner
                 places={places}
