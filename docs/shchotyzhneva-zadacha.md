@@ -64,6 +64,25 @@ Node: `export PATH="/Users/vlad/.local/opt/node-v24.20.0-darwin-arm64/bin:$PATH"
 Națională, Teatrul Mihai Eminescu, Sala cu Orgă, Arena Chișinău), їхні
 сторінки й афіші. Ціни й дати — тільки звідти, нічого не вигадувати.
 
+Точні адреси афіш (перевірено 31.12.2026, інших доменів не вгадувати):
+
+| Майданчик | Афіша |
+|---|---|
+| Опера й балет | `https://www.tnob.md/ro/afis` |
+| Органна зала | `https://organhall.md/ro/events/` |
+| Театр Емінеску | `https://tnme.md/`, квитки — `https://tickets.tnme.md/` |
+| Satiricus | `https://satiricus.md/home` |
+| Chișinău Arena | `https://arenachisinau.md/ro/evenimente` |
+| Філармонія | `https://filarmonica.md/index.php/ro/` |
+| Музей історії | `https://www.nationalmuseum.md/` |
+| Ціни й час | `https://iticket.md/event/<slug>` |
+
+Подію, на яку всі квитки продані, не додавати. Перед додаванням перевірити,
+що такої ще немає в `INITIAL_EVENTS`.
+
+Якщо сайти відповідають 403 від проксі — у хмарному середовищі не дозволені
+ці домени. Це пишеться **першим рядком** звіту: «Афіша не оновлена, бо…».
+
 Картинка: справжня афіша події або власний постер. Стокова картинка
 замість афіші — ні.
 
