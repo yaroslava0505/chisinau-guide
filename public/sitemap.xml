@@ -2693,7 +2693,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/food/biorganic-raw-cafe"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/food/biorganic-raw-cafe"/>
     <image:image><image:loc>https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1200&h=630&fit=crop</image:loc></image:image>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2703,7 +2703,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/food/biorganic-raw-cafe"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/food/biorganic-raw-cafe"/>
     <image:image><image:loc>https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1200&h=630&fit=crop</image:loc></image:image>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2713,7 +2713,7 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/food/biorganic-raw-cafe"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/food/biorganic-raw-cafe"/>
     <image:image><image:loc>https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1200&h=630&fit=crop</image:loc></image:image>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -4994,6 +4994,36 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/food/pizzeria-caruso-stefan-cel-mare"/>
     <image:image><image:loc>https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&h=630&fit=crop</image:loc></image:image>
     <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chisinau-guide.com/ru/food/dor-restaurant-codru</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chisinau-guide.com/ru/food/dor-restaurant-codru"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/food/dor-restaurant-codru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/food/dor-restaurant-codru"/>
+    <image:image><image:loc>https://dorchisinau.md/uploads/header/1792829728160-x2wr8r3jalb.png?q=80&w=1200&h=630&fit=crop</image:loc></image:image>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chisinau-guide.com/ro/food/dor-restaurant-codru</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chisinau-guide.com/ru/food/dor-restaurant-codru"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/food/dor-restaurant-codru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/food/dor-restaurant-codru"/>
+    <image:image><image:loc>https://dorchisinau.md/uploads/header/1792829728160-x2wr8r3jalb.png?q=80&w=1200&h=630&fit=crop</image:loc></image:image>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chisinau-guide.com/food/dor-restaurant-codru</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chisinau-guide.com/ru/food/dor-restaurant-codru"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/food/dor-restaurant-codru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/food/dor-restaurant-codru"/>
+    <image:image><image:loc>https://dorchisinau.md/uploads/header/1792829728160-x2wr8r3jalb.png?q=80&w=1200&h=630&fit=crop</image:loc></image:image>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -7310,6 +7340,36 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/articles/late-night-food-chisinau"/>
     <image:image><image:loc>https://chisinau-guide.com/images/articles/ilustratie-noaptea-tarziu-og.jpg</image:loc></image:image>
     <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://chisinau-guide.com/ru/articles/vegetarian-chisinau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chisinau-guide.com/ru/articles/vegetarian-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/articles/vegetarian-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/articles/vegetarian-chisinau"/>
+    <image:image><image:loc>https://chisinau-guide.com/images/articles/ilustratie-vegetarian-og.jpg</image:loc></image:image>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://chisinau-guide.com/ro/articles/vegetarian-chisinau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chisinau-guide.com/ru/articles/vegetarian-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/articles/vegetarian-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/articles/vegetarian-chisinau"/>
+    <image:image><image:loc>https://chisinau-guide.com/images/articles/ilustratie-vegetarian-og.jpg</image:loc></image:image>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://chisinau-guide.com/articles/vegetarian-chisinau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chisinau-guide.com/ru/articles/vegetarian-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/articles/vegetarian-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/articles/vegetarian-chisinau"/>
+    <image:image><image:loc>https://chisinau-guide.com/images/articles/ilustratie-vegetarian-og.jpg</image:loc></image:image>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
