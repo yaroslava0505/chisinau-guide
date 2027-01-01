@@ -200,7 +200,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
         <img
           src={getArticleImage(article)}
           alt={article.image ? article.imageCaption || article.title : `${t.common.illustrative}: ${categoryName(t, article.category)}`}
-          loading="lazy"
+          fetchPriority="high"
           className="w-full h-full object-cover"
         />
         {article.imageCredit ? (

@@ -84,7 +84,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
             event.image_caption ||
             (event.image_credit ? event.title : `${t.common.illustrative}: ${event.category}`)
           }
-          loading="lazy"
+          fetchPriority="high"
           className="w-full h-full object-cover"
         />
         {event.image_credit ? (
