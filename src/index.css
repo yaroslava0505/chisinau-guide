@@ -46,8 +46,7 @@
 
 /* The event photo has no frame: its edges fade into the page background.
    On phones the picture runs on behind the text and fades there, over a fixed
-   142px, so no empty white band is left between the picture and the title; from md up the left edge fades too, and on screens
-   wider than the photo reaches, the right one as well. */
+   142px, so no empty white band is left between the picture and the title; from md up the left edge fades too, as does the right edge. */
 .poster-fade {
   --fade-x: linear-gradient(#000, #000);
   --fade-y: linear-gradient(to top, transparent, rgb(0 0 0 / 0.02) 14px, rgb(0 0 0 / 0.07) 28px, rgb(0 0 0 / 0.15) 42px, rgb(0 0 0 / 0.26) 56px, rgb(0 0 0 / 0.41) 70px, rgb(0 0 0 / 0.58) 84px, rgb(0 0 0 / 0.75) 98px, rgb(0 0 0 / 0.89) 112px, rgb(0 0 0 / 0.97) 126px, #000 142px);
@@ -67,17 +66,13 @@
       #000 38%, #000000f9 44%, #000000e7 50%, #000000cb 56%,
       #000000a7 62%, #00000080 68%, #00000058 74%, #00000034 80%,
       #00000018 86%, #00000006 92%, transparent 98%);
-    --left-fade: transparent 1%, #00000006 8%, #00000018 15%,
-      #00000034 22%, #00000058 29%, #00000080 36%, #000000a7 43%,
-      #000000cb 50%, #000000e7 57%, #000000f9 64%, #000 71%;
-    --fade-x: linear-gradient(to right, var(--left-fade));
-  }
-}
-@media (width >= 96rem) {
-  .poster-fade {
-    --fade-x: linear-gradient(to right, var(--left-fade),
-      #000000f9 74%, #000000e7 77%, #000000cb 80%, #000000a7 83%,
-      #00000080 86%, #00000058 89%, #00000034 92%, #00000018 95%,
-      #00000006 98%, transparent);
+    /* Keep the focal point clear while fading both sides on every desktop. */
+    --poster-sides: linear-gradient(to right,
+      transparent 1%, #00000008 7%, #00000020 13%, #00000049 19%,
+      #00000080 25%, #000000b7 31%, #000000df 37%, #000000f7 43%,
+      #000 49%, #000 61%, #000000f7 66%, #000000df 71%,
+      #000000b7 76%, #00000080 81%, #00000049 86%, #00000020 91%,
+      #00000008 96%, transparent 99%);
+    --fade-x: var(--poster-sides);
   }
 }
