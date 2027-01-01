@@ -209,6 +209,17 @@ export function toggleStoredFavorite(placeId: string): string[] {
   return updated;
 }
 
+/** Adds to what is already saved — a shared list never replaces one's own. */
+export function addStoredFavorites(placeIds: string[]): string[] {
+  const updated = [...new Set([...getStoredFavorites(), ...placeIds])];
+  try {
+    localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(updated));
+  } catch (err) {
+    console.error('Error saving favorites', err);
+  }
+  return updated;
+}
+
 export function clearStoredFavorites(): void {
   try {
     localStorage.removeItem(FAVORITES_STORAGE_KEY);

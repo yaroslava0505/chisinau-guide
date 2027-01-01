@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from
 import { ArrowRight, Compass, MapPin } from 'lucide-react';
 import type { Article, CategoryId, CityEvent, FilterState, Place } from './types';
 import {
+  addStoredFavorites,
   clearLegacyStorage,
   clearStoredFavorites,
   getStoredEvents,
@@ -33,7 +34,9 @@ import { getEventImage, getPlaceImage } from './utils/illustrations';
 import { INITIAL_FILTERS, countActiveFilters, filterPlaces, usefulAmenityFilters } from './utils/filters';
 import { analyzeQuery } from './utils/search';
 import { localizeArticles, localizeEvents, localizePlaces } from './utils/localize';
-import { isPastEvent } from './utils/events';
+import { isPastEvent, sortEvents, upcomingEvents } from './utils/events';
+import { addSavedEvents, clearSavedEvents, useSavedEvents } from './utils/savedEvents';
+import { parseSharedList } from './utils/sharedList';
 import { relatedArticles as pickRelatedArticles, relatedEvents as pickRelatedEvents } from './utils/related';
 import { CATEGORY_META } from './data/taxonomy';
 import { DISTRICT_IDS } from './data/chisinauPlaces';
@@ -66,6 +69,8 @@ import { PlaceCard } from './components/PlaceCard';
 import { PlaceDetailModal } from './components/PlaceDetailModal';
 import { EventsSection } from './components/EventsSection';
 import { FavoritesView } from './components/FavoritesView';
+import { SavedStrip } from './components/SavedStrip';
+import { UpdatesSection } from './components/UpdatesSection';
 import { AddPlaceForm } from './components/AddPlaceForm';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { ContactsPage } from './components/ContactsPage';
@@ -198,6 +203,22 @@ function Guide() {
     () => places.filter((place) => favorites.includes(place.id)),
     [places, favorites],
   );
+  const savedEventSlugs = useSavedEvents();
+  const savedEvents = useMemo(
+    () => sortEvents(upcomingEvents(events.filter((event) => savedEventSlugs.includes(event.slug)))),
+    [events, savedEventSlugs],
+  );
+
+  // `/favorites?list=…` is somebody else's list, shown instead of one's own.
+  const search = query.toString();
+  const shared = useMemo(() => {
+    const list = route.view === 'favorites' ? parseSharedList(new URLSearchParams(search)) : null;
+    if (!list) return null;
+    return {
+      places: places.filter((place) => list.places.includes(place.slug)),
+      events: sortEvents(upcomingEvents(events.filter((event) => list.events.includes(event.slug)))),
+    };
+  }, [route.view, search, places, events]);
 
   /* ----------------------------- SEO per route ----------------------------- */
 
@@ -508,7 +529,7 @@ function Guide() {
       <Navbar
         activeCategory={activeCategory}
         onSelectCategory={selectCategory}
-        favoritesCount={favorites.length}
+        favoritesCount={favoritePlaces.length + savedEvents.length}
         onOpenFavorites={() => navigate(withLocale('/favorites', locale))}
         onOpenMap={() => navigate(withLocale('/map', locale))}
         onSearch={runSearch}
@@ -566,18 +587,30 @@ function Guide() {
       ) : isFavoritesActive ? (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1">
           <FavoritesView
-            favoritesPlaces={favoritePlaces}
+            favoritesPlaces={shared?.places ?? favoritePlaces}
+            savedEvents={shared?.events ?? savedEvents}
+            favorites={favorites}
+            shared={shared !== null}
+            onSaveShared={() => {
+              if (!shared) return;
+              setFavorites(addStoredFavorites(shared.places.map((place) => place.id)));
+              addSavedEvents(shared.events.map((event) => event.slug));
+              navigate(withLocale('/favorites', locale));
+            }}
+            onOpenOwn={() => navigate(withLocale('/favorites', locale))}
             onSelectPlace={selectPlace}
+            onSelectEvent={selectEvent}
             onToggleFavorite={toggleFavorite}
             onClearAll={() => {
               clearStoredFavorites();
+              clearSavedEvents();
               setFavorites([]);
             }}
             onBackToExplore={() => navigate(withLocale('/', locale))}
           />
           {/* An empty favourites page is one short line of text: nothing to
               hang an ad on, and Google counts that as a thin page. */}
-          {favoritePlaces.length > 0 && (
+          {(shared?.places ?? favoritePlaces).length > 0 && (
             <AdSlot size="compact" slot={AD_SLOTS.home} className="max-w-3xl mx-auto pb-8" />
           )}
         </main>
@@ -706,6 +739,10 @@ function Guide() {
           {isBrowsingHome && <EventPosters events={events} onSelectEvent={selectEvent} />}
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 sm:space-y-14">
+            {isBrowsingHome && (
+              <SavedStrip placesCount={favoritePlaces.length} savedEvents={savedEvents} />
+            )}
+
             {isBrowsingHome && <AdSlot size="wide" slot={AD_SLOTS.home} houseFallback />}
 
             {isBrowsingHome && (
@@ -739,6 +776,8 @@ function Guide() {
                 onOpenCafes={() => navigate(categoryPath('cafes', locale))}
               />
             )}
+
+            {isBrowsingHome && <UpdatesSection />}
 
             {isBrowsingHome && <AdSlot size="wide" slot={AD_SLOTS.home} />}
 

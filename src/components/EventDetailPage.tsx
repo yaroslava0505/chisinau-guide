@@ -1,9 +1,11 @@
 import React from 'react';
-import { ArrowLeft, Calendar, Clock, ImageOff, MapPin, Ticket } from 'lucide-react';
+import { ArrowLeft, Calendar, CalendarPlus, Clock, ImageOff, MapPin, Ticket } from 'lucide-react';
 import type { Article, CityEvent } from '../types';
 import { Breadcrumbs } from './ui/Breadcrumbs';
 import { isPastEvent, occurrenceLabel } from '../utils/events';
-import { useT } from '../i18n';
+import { useLocale } from '../i18n';
+import { calendarEventPath } from '../utils/calendar';
+import { SaveEventButton } from './ui/SaveEventButton';
 import { getEventImage } from '../utils/illustrations';
 import { ArticleCard } from './ArticleCard';
 import { EventCard } from './EventsSection';
@@ -28,7 +30,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
   onSelectArticle,
   onSelectEvent,
 }) => {
-  const t = useT();
+  const { locale, t } = useLocale();
   const past = isPastEvent(event);
 
   return (
@@ -125,16 +127,28 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
           <span className="text-zinc-700">{event.price}</span>
         </p>
 
-        {event.ticket_url && !past && (
-          <a
-            href={event.ticket_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm px-5 py-3 rounded-2xl transition-colors"
-          >
-            <Ticket className="w-4 h-4" aria-hidden="true" />
-            {t.events.tickets}
-          </a>
+        {!past && (
+          <div className="flex flex-wrap gap-2">
+            {event.ticket_url && (
+              <a
+                href={event.ticket_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm px-5 py-3 rounded-2xl transition-colors"
+              >
+                <Ticket className="w-4 h-4" aria-hidden="true" />
+                {t.events.tickets}
+              </a>
+            )}
+            <SaveEventButton event={event} variant="button" />
+            <a
+              href={calendarEventPath(event.slug, locale)}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold border border-zinc-200 bg-white text-zinc-800 hover:border-zinc-400 transition-colors"
+            >
+              <CalendarPlus className="w-4 h-4" aria-hidden="true" />
+              {t.calendar.add}
+            </a>
+          </div>
         )}
 
         {event.tags.length > 0 && (

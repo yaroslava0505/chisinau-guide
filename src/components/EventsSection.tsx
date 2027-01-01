@@ -7,6 +7,8 @@ import { useT } from '../i18n';
 import type { Dictionary } from '../i18n/dictionaries/uk';
 import { eventTypeOptions } from '../i18n/labels';
 import { ToggleChip } from './ui/Chip';
+import { SaveEventButton } from './ui/SaveEventButton';
+import { CalendarSubscribe } from './CalendarSubscribe';
 import { getEventImage } from '../utils/illustrations';
 
 interface EventsSectionProps {
@@ -31,7 +33,7 @@ export const EventCard: React.FC<{ event: CityEvent; t: Dictionary; onSelectEven
   return (
     <article
       id={`event-card-${event.slug}`}
-      className={`group bg-white rounded-3xl border border-zinc-200/80 overflow-hidden hover:shadow-xl hover:shadow-zinc-200/60 transition-all duration-300 flex flex-col ${
+      className={`group relative bg-white rounded-3xl border border-zinc-200/80 overflow-hidden hover:shadow-xl hover:shadow-zinc-200/60 transition-all duration-300 flex flex-col ${
         past ? 'opacity-60' : ''
       }`}
     >
@@ -62,7 +64,7 @@ export const EventCard: React.FC<{ event: CityEvent; t: Dictionary; onSelectEven
             </>
           )}
         </span>
-        <div className="absolute top-3 left-3 flex items-center gap-1.5">
+        <div className="absolute top-3 left-3 right-16 flex items-center gap-1.5">
           <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-zinc-900 backdrop-blur-md">
             {occurrenceLabel(event, t)}
           </span>
@@ -137,6 +139,8 @@ export const EventCard: React.FC<{ event: CityEvent; t: Dictionary; onSelectEven
           )}
         </div>
       </div>
+
+      {!past && <SaveEventButton event={event} variant="overlay" />}
     </article>
   );
 };
@@ -232,6 +236,12 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
             )),
             ad,
           )}
+        </div>
+      )}
+
+      {isPage && (
+        <div className="mt-10">
+          <CalendarSubscribe />
         </div>
       )}
     </section>

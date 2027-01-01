@@ -46,6 +46,9 @@ import { PLACE_DETAILS } from '../src/data/placeDetails';
 import { formatOpeningHours } from '../src/utils/openingHours';
 import { formatPriceRange } from '../src/utils/priceRange';
 import { isPastEvent, occurrenceLabel, upcomingEvents } from '../src/utils/events';
+import { buildCalendar, calendarEventPath, calendarFeedPath } from '../src/utils/calendar';
+import { recentUpdates } from '../src/data/updates';
+import { cityNow } from '../src/utils/cityTime';
 import { getEventImage, getPlaceImage } from '../src/utils/illustrations';
 import { dateActivities, dateEvents, dateFood, dateWalks } from '../src/utils/datePlan';
 import { relatedArticles as pickRelatedArticles, relatedEvents as pickRelatedEvents } from '../src/utils/related';
@@ -389,6 +392,16 @@ ${definitions}
 /* Page definitions                                                    */
 /* ------------------------------------------------------------------ */
 
+function updatesList(locale: Locale): string {
+  const updates = recentUpdates(cityNow());
+  if (updates.length === 0) return '';
+  const month = Number(updates[0].date.slice(5, 7)) - 1;
+  return `<h2>${esc(getDictionary(locale).updates.title(month))}</h2>
+    <ul>${updates
+      .map((update) => `<li><a href="${esc(withLocale(update.path, locale))}">${esc(update.text[locale])}</a></li>`)
+      .join('')}</ul>`;
+}
+
 function pagesForLocale(locale: Locale): PageContent[] {
   const t = getDictionary(locale);
   const places = localizePlaces(INITIAL_PLACES, locale);
@@ -417,6 +430,7 @@ function pagesForLocale(locale: Locale): PageContent[] {
         ? `<h2>${esc(t.articles.homeTitle)}</h2>\n    ${articleList(articles, locale)}`
         : ''
     }
+    ${updatesList(locale)}
     ${placeList(places, locale)}`,
     jsonLd: websiteJsonLd(locale),
   });
@@ -738,6 +752,19 @@ LOCALES.forEach((locale) => {
     });
     written += 1;
   });
+});
+
+// The afisha as calendar files: a feed per language and a file per event.
+LOCALES.forEach((locale) => {
+  const name = getDictionary(locale).calendar.feedName;
+  const upcoming = localizeEvents(upcomingEvents(INITIAL_EVENTS), locale);
+  const write = (path: string, events: CityEvent[]) => {
+    const target = join(distDir, path);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, buildCalendar(events, name, locale), 'utf8');
+  };
+  write(calendarFeedPath(locale), upcoming);
+  upcoming.forEach((event) => write(calendarEventPath(event.slug, locale), [event]));
 });
 
 // A real 404 for any path that isn't one of the pages above (see

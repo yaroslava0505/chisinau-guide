@@ -42,6 +42,20 @@ export const ro: Dictionary = {
     anyOption: '— nespecificat —',
   },
 
+  calendar: {
+    title: 'Afișul în calendarul tău',
+    text: 'Te abonezi o singură dată, iar evenimentele noi apar singure în telefon: cu oră, adresă și link.',
+    google: 'Google Calendar',
+    apple: 'Apple și altele',
+    add: 'În calendar',
+    feedName: 'Afișul Chișinăului',
+  },
+
+  updates: {
+    title: (month: number) =>
+      `Actualizat în ${['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'][month]}`,
+  },
+
   work: {
     title: 'De lucru cu laptopul',
     labels: { wifi: 'Wi-Fi', outlets: 'Prize', quiet: 'Zgomot', laptops: 'Ședere lungă' },
@@ -373,14 +387,23 @@ export const ro: Dictionary = {
   favorites: {
     title: 'Favoritele mele',
     subtitle: (count: number) =>
-      `${count} locații salvate — se păstrează în browserul tău, fără înregistrare`,
+      `Salvate: ${count}. Lista se păstrează în browserul tău, fără înregistrare`,
     subtitleEmpty: 'Se păstrează în browserul tău, fără înregistrare',
     clearAll: 'Șterge tot',
     backToGuide: 'Înapoi la ghid',
     emptyTitle: 'Deocamdată este gol aici',
     emptyText:
-      'Salvează locurile pe care vrei să le vizitezi — apasă ♡ pe orice card și locația va apărea aici.',
+      'Salvează locuri și evenimente: apasă ♡ pe fișă și vor apărea aici. Lista gata o poți trimite printr-un link.',
     explore: 'Explorează Chișinăul',
+    eventsTitle: 'Evenimente',
+    share: 'Trimite lista',
+    shareTitle: 'Lista mea de weekend la Chișinău',
+    linkCopied: 'Link copiat',
+    sharedTitle: 'O listă pentru tine',
+    sharedSubtitle: (count: number) => `Locuri și evenimente în listă: ${count}. Salveaz-o ca să n-o pierzi`,
+    saveShared: 'Salvează la mine',
+    strip: (count: number) => `În lista ta: ${count}.`,
+    stripNext: (title: string, when: string) => `Urmează: ${title}, ${when}`,
   },
 
   map: {

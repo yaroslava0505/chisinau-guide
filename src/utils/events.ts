@@ -135,6 +135,10 @@ export function occurrenceLabel(event: CityEvent, t: Dictionary, now: Date = cit
   const occurrence = nextOccurrence(event, now);
   if (!occurrence) return event.date;
 
+  // A show already on: the day it closes matters, the day it opened does not.
+  const until = runningUntil(event, now);
+  if (until) return `${t.events.posters.until} ${formatDate(until, t)}`;
+
   const today = startOfDay(now);
   const diffDays = Math.round((occurrence.getTime() - today.getTime()) / DAY_MS);
 
