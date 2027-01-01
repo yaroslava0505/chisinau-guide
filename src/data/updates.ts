@@ -18,6 +18,42 @@ export interface GuideUpdate {
 export const GUIDE_UPDATES: GuideUpdate[] = [
   {
     date: '2027-01-01',
+    path: '/articles/sarbatori-7-8-ianuarie-2027-chisinau',
+    text: {
+      uk: 'Свята 7–8 січня: що зачинено, що відкрито і чого ще не оголосили',
+      ru: 'Праздники 7–8 января: что закрыто, что открыто и чего ещё не объявили',
+      ro: 'Sărbătorile de 7–8 ianuarie: ce e închis, ce e deschis și ce nu s-a anunțat încă',
+    },
+  },
+  {
+    date: '2027-01-01',
+    path: '/articles/walking-routes-chisinau',
+    text: {
+      uk: 'Маршрут центром: 3 години, цілий день, дощ і з дітьми — з картою',
+      ru: 'Маршрут по центру: 3 часа, целый день, дождь и с детьми — с картой',
+      ro: 'Traseu prin centru: 3 ore, o zi, pe ploaie și cu copii — cu hartă',
+    },
+  },
+  {
+    date: '2027-01-01',
+    path: '/articles/mozaicuri-sovietice-chisinau',
+    text: {
+      uk: 'Новий маршрут: вісім радянських мозаїк за одну прогулянку',
+      ru: 'Новый маршрут: восемь советских мозаик за одну прогулку',
+      ro: 'Traseu nou: opt mozaicuri sovietice într-o singură plimbare',
+    },
+  },
+  {
+    date: '2027-01-01',
+    path: '/articles/monasteries-near-chisinau',
+    text: {
+      uk: 'Монастирі біля Кишинева: відстані й готові маршрути на день',
+      ru: 'Монастыри возле Кишинёва: расстояния и готовые маршруты на день',
+      ro: 'Mănăstiri lângă Chișinău: distanțe și trasee gata făcute pentru o zi',
+    },
+  },
+  {
+    date: '2027-01-01',
     path: '/activities/gradina-zoologica-chisinau',
     text: {
       uk: 'Зоопарк: нові ціни з 1 січня, зимовий графік і точна адреса входу',

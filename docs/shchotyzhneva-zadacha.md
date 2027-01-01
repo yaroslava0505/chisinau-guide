@@ -36,6 +36,7 @@ main і пушить поверх. Кожен прогін робить свою
 |---|---|
 | Місця й події | `src/data/chisinauPlaces.ts` — `INITIAL_PLACES`, `INITIAL_EVENTS` |
 | Статті | `src/data/articles.ts` |
+| «Оновлено в січні» на головній | `src/data/updates.ts` — після кожної нової статті чи важливої зміни (ціна, графік) додати рядок трьома мовами; дописують обидві задачі, кожна про своє |
 | Переклади інтерфейсу | `src/i18n/dictionaries/{uk,ru,ro}.ts` |
 | ТЗ на статтю | `docs/tz-stattia.md` |
 | Картинки статей | `public/images/articles/` |

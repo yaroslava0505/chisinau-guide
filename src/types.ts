@@ -485,6 +485,8 @@ export interface Article {
   partner?: PartnerId;
   /** ISO date, e.g. `2026-10-20`. */
   publishedAt: string;
+  /** ISO date of the last rewrite, when the text is no longer the one first published. */
+  updatedAt?: string;
   /** Russian and Romanian versions of the text fields. */
   i18n?: ArticleI18n;
 }

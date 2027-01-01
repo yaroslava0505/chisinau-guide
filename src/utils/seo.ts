@@ -337,6 +337,7 @@ export function articleJsonLd(
     url: canonical,
     inLanguage: LOCALE_META[locale].htmlLang,
     datePublished: article.publishedAt,
+    ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
     author: { '@type': 'Organization', name: t.common.siteName },
     publisher: { '@type': 'Organization', name: t.common.siteName },
     mainEntityOfPage: canonical,

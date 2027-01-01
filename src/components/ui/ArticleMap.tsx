@@ -55,7 +55,7 @@ export const ArticleMap: React.FC<ArticleMapProps> = ({ points }) => {
 
     map.fitBounds(
       L.latLngBounds(points.map((point) => [point.latitude, point.longitude] as [number, number])),
-      { padding: [36, 36], maxZoom: 12 },
+      { padding: [36, 36], maxZoom: points.length > 1 ? 15 : 12 },
     );
     mapRef.current = map;
 
