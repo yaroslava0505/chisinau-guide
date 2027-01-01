@@ -36,6 +36,43 @@ export const ru: Dictionary = {
     anyOption: '— не указано —',
   },
 
+  work: {
+    title: 'Поработать с ноутбуком',
+    labels: { wifi: 'Wi-Fi', outlets: 'Розетки', quiet: 'Шум', laptops: 'Сидеть долго' },
+    yes: 'есть',
+    no: 'нет',
+    unknown: 'не проверяли',
+    quiet: { quiet: 'тихо', zone: 'есть тихая зона', noisy: 'во время программ шумно' },
+    laptops: {
+      desks: 'да, рабочие места',
+      welcome: 'с ноутбуком рады',
+      discouraged: 'с ноутбуком не поощряют',
+    },
+  },
+
+  holidays: {
+    names: {
+      newYear: 'Новый год',
+      orthodoxChristmas: 'Рождество по старому стилю',
+      womensDay: '8 Марта',
+      easter: 'Пасха',
+      memorialEaster: 'Родительский понедельник',
+      labourDay: 'День труда',
+      victoryDay: '9 мая',
+      childrensDay: 'День защиты детей',
+      independenceDay: 'День Независимости',
+      languageDay: 'День румынского языка',
+      cityDay: 'День города',
+      christmas: 'Рождество',
+    },
+    usualCount: (n: number) => `${n} работают в это время по обычному графику`,
+    todayNote: (name: string) =>
+      `Сегодня выходной — ${name}. Многие заведения закрыты или работают меньше, поэтому перед выходом лучше позвонить.`,
+    placeNote: (name: string) =>
+      `Сегодня выходной (${name}), график может отличаться — лучше уточнить.`,
+    usuallyUntil: (time: string) => `Обычно до ${time} · сегодня праздник`,
+  },
+
   nav: {
     all: 'Места',
     map: 'Карта',
@@ -72,7 +109,7 @@ export const ru: Dictionary = {
   today: {
     heading: 'Что можно сделать сегодня в Кишинёве',
     openNowCount: (n: number) => `${n} открыто сейчас`,
-    eventsToday: (n: number) => `${n} событий сегодня`,
+    eventsToday: (n: number) => `Сегодня событий: ${n}`,
     noData: 'Данных о графике пока нет',
     title: 'Куда пойти сегодня?',
     subtitle: 'Быстрая подборка на сейчас — по графику работы и афише',
@@ -146,7 +183,7 @@ export const ru: Dictionary = {
     activityType: 'Тип активности',
     anyActivityType: 'Все активности',
     chips: {
-      wheelchair: 'Доступно для коляски',
+      wheelchair: 'Доступно для инвалидной коляски',
       quiet: 'Тихо (4+)',
       comfort: 'Комфорт (4+)',
       calls: 'Удобно для звонков',
@@ -196,7 +233,7 @@ export const ru: Dictionary = {
 
   reasons: {
     wifi: 'Есть Wi-Fi',
-    wheelchair: 'Доступно для коляски',
+    wheelchair: 'Доступно для инвалидной коляски',
     route: (min: number) => `Маршрут на ${min} мин`,
     knownHours: 'График работы известен',
     wifiVeryFast: 'Очень быстрый Wi-Fi',
@@ -223,7 +260,7 @@ export const ru: Dictionary = {
     wifi: 'Wi-Fi',
     terrace: 'Терраса',
     airConditioning: 'Кондиционер',
-    wheelchair: 'Доступно для коляски',
+    wheelchair: 'Доступно для инвалидной коляски',
     pet: 'Можно с животным',
     kids: 'Можно с ребёнком',
     freeEntry: 'Бесплатный вход',

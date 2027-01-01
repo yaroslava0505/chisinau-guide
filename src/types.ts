@@ -18,6 +18,7 @@ export interface EventTranslation {
   category?: string;
   price?: string;
   date?: string;
+  time?: string;
   /** Venue name and address — they carry Ukrainian wording in the source record. */
   location_name?: string;
   address?: string;
@@ -145,6 +146,14 @@ export interface WalkRoute {
   cafes_on_route: string[];
 }
 
+export interface WorkInfo {
+  outlets?: boolean;
+  /** `zone` — there is a separate quiet room or area. */
+  quiet?: 'quiet' | 'zone' | 'noisy';
+  /** `desks` — the venue rents out workplaces, so staying all day is the point. */
+  laptops?: 'desks' | 'welcome' | 'discouraged';
+}
+
 export interface Place {
   id: string;
   name: string;
@@ -167,6 +176,12 @@ export interface Place {
   website: string;
   instagram: string;
   opening_hours: string;
+  /**
+   * Hours a venue announced for particular dates, mostly public holidays:
+   * `{ '2027-01-01': '14:00 – 22:00' }`, or an empty string for "closed".
+   * Only from a published source — never the usual hours carried over.
+   */
+  special_hours?: Record<string, string>;
   price_level: 1 | 2 | 3; // 1 = $, 2 = $$, 3 = $$$
   /** Approximate prices in MDL as published on the venue's own site or menu. */
   price_range?: { from: number; to: number; kind: PriceKind };
@@ -227,6 +242,12 @@ export interface Place {
   live_music?: boolean;
   atmosphere?: Atmosphere;
   venue_type?: VenueType;
+  /**
+   * What matters to somebody coming with a laptop. Only what the venue, its
+   * visitors or our own visit established; an absent key is shown to the
+   * reader as "not checked", never guessed.
+   */
+  work_info?: WorkInfo;
 
   // Scenario helpers ("удвох", "з дітьми", "великий стіл", "коворкінг")
   good_for_date?: boolean;

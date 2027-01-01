@@ -22,8 +22,8 @@ import L from 'leaflet';
 // see the matching import in InteractiveMap.tsx.
 import 'leaflet/dist/leaflet.css';
 import type { Place } from '../types';
-import { getConfirmedAmenities, getRatingItems, getWhyHere } from '../utils/placeMetrics';
-import { formatOpeningHours, getOpenState } from '../utils/openingHours';
+import { getConfirmedAmenities, getRatingItems, getWhyHere, getWorkRows } from '../utils/placeMetrics';
+import { formatOpeningHours, getTodayStatus } from '../utils/openingHours';
 import { formatPriceRange } from '../utils/priceRange';
 import { PlaceComments } from './PlaceComments';
 import { PlacePhoto } from './ui/PlacePhoto';
@@ -73,7 +73,8 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
   const ratings = getRatingItems(place, t);
   const reasons = getWhyHere(place, t);
   const amenities = getConfirmedAmenities(place, t);
-  const openState = getOpenState(place.opening_hours);
+  const workRows = getWorkRows(place, t);
+  const { state: openState, until: openUntil, holiday } = getTodayStatus(place);
   const priceRange = formatPriceRange(place, t);
   const openStateLabel = openState === 'open' ? t.common.openNowLong : t.common.closedNow;
   const districtShort = districtLabel(t, place.district);
@@ -360,6 +361,26 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
           </section>
         )}
 
+        {/* Laptop questions: unknown answers are shown as unknown. */}
+        {workRows.length > 0 && (
+          <section>
+            <h2 className="text-sm font-bold text-zinc-900 mb-3">{t.work.title}</h2>
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 border-t border-zinc-200">
+              {workRows.map((row) => (
+                <div
+                  key={row.id}
+                  className="flex items-baseline justify-between gap-4 py-2.5 border-b border-zinc-200 text-sm"
+                >
+                  <dt className="text-zinc-500">{row.label}</dt>
+                  <dd className={`text-right ${row.known ? 'font-semibold text-zinc-900' : 'text-zinc-400'}`}>
+                    {row.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
         {/* Confirmed amenities — nothing unverified is listed. */}
         {amenities.length > 0 && (
           <section>
@@ -434,9 +455,15 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
               <Clock className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
               <span>
                 {formatOpeningHours(place.opening_hours, t.common)}
-                {openState !== 'unknown' && (
+                {(openState === 'open' || openState === 'closed') && (
                   <span className={`ml-2 font-semibold ${openState === 'open' ? 'text-emerald-700' : 'text-zinc-500'}`}>
                     · {openStateLabel}
+                    {openState === 'open' && holiday && openUntil && ` (${t.common.openUntil(openUntil)})`}
+                  </span>
+                )}
+                {openState === 'usual' && holiday && (
+                  <span className="block mt-1 text-zinc-500">
+                    {t.holidays.placeNote(t.holidays.names[holiday])}
                   </span>
                 )}
                 {place.all_night_service && (

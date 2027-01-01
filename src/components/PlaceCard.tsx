@@ -2,7 +2,7 @@ import React from 'react';
 import { Heart, MapPin } from 'lucide-react';
 import type { Place } from '../types';
 import { getCardChips } from '../utils/placeMetrics';
-import { getOpenState, getOpenUntil } from '../utils/openingHours';
+import { getTodayStatus } from '../utils/openingHours';
 import { buildPath } from '../router';
 import { PlacePhoto } from './ui/PlacePhoto';
 import { useLocale } from '../i18n';
@@ -26,8 +26,9 @@ export const PlaceCard: React.FC<PlaceCardProps> = ({
 }) => {
   const { locale, t } = useLocale();
   const chips = getCardChips(place, t);
-  const openState = getOpenState(place.opening_hours);
-  const openUntil = getOpenUntil(place.opening_hours);
+  const { state: openState, until: openUntil } = getTodayStatus(place);
+  // A park or a street has no door to close; "hours not stated" there is noise.
+  const hoursLabelNeeded = openState !== 'unknown' || place.category !== 'walks';
   const href = buildPath({ view: 'place', category: place.category, slug: place.slug }, locale);
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -107,7 +108,7 @@ export const PlaceCard: React.FC<PlaceCardProps> = ({
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                 {place.all_night_service} 24/7
               </span>
-            ) : (
+            ) : hoursLabelNeeded && (
               <span
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
                   openState === 'open'
@@ -119,6 +120,8 @@ export const PlaceCard: React.FC<PlaceCardProps> = ({
               >
                 {openState === 'open'
                   ? (openUntil ? t.common.openUntil(openUntil) : t.common.openNow)
+                  : openState === 'usual'
+                    ? t.holidays.usuallyUntil(openUntil ?? '')
                   : openState === 'closed'
                     ? t.common.closedNow
                     : t.common.hoursUnknown}

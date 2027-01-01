@@ -8,7 +8,7 @@
 import { readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const testsDir = resolve(here, '..', 'tests');
@@ -18,17 +18,29 @@ const verbose = process.argv.includes('--verbose');
 
 let failed = 0;
 
-for (const file of files) {
-  const result = spawnSync('npx', ['tsx', join(testsDir, file)], { encoding: 'utf8' });
-  const output = `${result.stdout ?? ''}`;
-  const summary = output.trim().split('\n').filter(Boolean).pop() ?? '(no output)';
-  const ok = result.status === 0 && !/failing case/.test(output);
+const run = (file) =>
+  new Promise((done) => {
+    execFile('npx', ['tsx', join(testsDir, file)], { encoding: 'utf8', maxBuffer: 1 << 26 }, (error, stdout, stderr) =>
+      done({ file, ok: !error && !/failing case/.test(stdout), output: stdout, stderr }),
+    );
+  });
 
+// A few at a time: each file boots its own Node, and four keep a laptop usable.
+const results = [];
+const queue = [...files];
+await Promise.all(
+  Array.from({ length: 4 }, async () => {
+    for (let file = queue.shift(); file; file = queue.shift()) results.push(await run(file));
+  }),
+);
+
+for (const { file, ok, output, stderr } of results.sort((a, b) => a.file.localeCompare(b.file))) {
+  const summary = output.trim().split('\n').filter(Boolean).pop() ?? '(no output)';
   if (!ok) failed += 1;
   console.log(`${ok ? '✓' : '✗'} ${file.padEnd(24)} ${summary}`);
   if (verbose || !ok) {
     console.log(output.split('\n').map((l) => `    ${l}`).join('\n'));
-    if (result.stderr && !ok) console.log(result.stderr);
+    if (stderr && !ok) console.log(stderr);
   }
 }
 

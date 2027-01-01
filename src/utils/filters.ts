@@ -1,5 +1,5 @@
 import type { CategoryId, FilterState, Place } from '../types';
-import { isAlwaysOpen, isOpenNow } from './openingHours';
+import { getTodayStatus, isAlwaysOpen } from './openingHours';
 import { isConfirmed } from './placeMetrics';
 import { analyzeQuery, matchesQuery, scorePlace } from './search';
 
@@ -52,7 +52,8 @@ export function servesAroundTheClock(place: Place): boolean {
  * filtering by "open now" at 3 a.m. is looking for exactly that.
  */
 export function servesNow(place: Place, now?: Date): boolean {
-  return isOpenNow(place.opening_hours, now) || Boolean(place.all_night_service);
+  const { state } = getTodayStatus(place, now);
+  return state === 'open' || state === 'usual' || Boolean(place.all_night_service);
 }
 
 export interface FilterContext {
@@ -139,4 +140,35 @@ export function countActiveFilters(filters: FilterState): number {
     if (key === 'searchQuery') return count;
     return filters[key] !== INITIAL_FILTERS[key] ? count + 1 : count;
   }, 0);
+}
+
+/** Filters that are a plain yes/no about a place. */
+export type AmenityFilter =
+  | 'aroundTheClock'
+  | 'hasWifi'
+  | 'hasTerrace'
+  | 'hasAirConditioning'
+  | 'wheelchair'
+  | 'freeOnly';
+
+const AMENITY_FILTERS: AmenityFilter[] = [
+  'aroundTheClock',
+  'hasWifi',
+  'hasTerrace',
+  'hasAirConditioning',
+  'wheelchair',
+  'freeOnly',
+];
+
+/**
+ * The yes/no filters that would find something in this category. A chip that
+ * leads to an empty page reads as "no café here is accessible", while the truth
+ * is that nobody has checked yet — so it is not offered at all.
+ */
+export function usefulAmenityFilters(places: Place[], activeCategory: CategoryId): Set<AmenityFilter> {
+  return new Set(
+    AMENITY_FILTERS.filter((key) =>
+      places.some((place) => placeMatchesFilters(place, activeCategory, { ...INITIAL_FILTERS, [key]: true })),
+    ),
+  );
 }

@@ -4,6 +4,8 @@ import type { CityEvent, Place } from '../types';
 import { getEventImage } from '../utils/illustrations';
 import { PlaceCard } from './PlaceCard';
 import { servesNow } from '../utils/filters';
+import { publicHoliday } from '../utils/holidays';
+import { cityNow } from '../utils/cityTime';
 import { matchesWhen, occurrenceLabel, sortEvents } from '../utils/events';
 import { useT } from '../i18n';
 
@@ -65,6 +67,8 @@ export const TodaySection: React.FC<TodaySectionProps> = ({
     return (today.length > 0 ? today : upcoming).slice(0, 3);
   }, [events]);
 
+  const holiday = publicHoliday(cityNow());
+
   const shownPlaces = tab === 'open' ? openNow : tab === 'coffee' ? coffee : tab === 'popular' ? popular : [];
 
   const emptyMessage = tab === 'open' ? t.today.emptyOpen : t.today.emptyGeneric;
@@ -81,8 +85,13 @@ export const TodaySection: React.FC<TodaySectionProps> = ({
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-xs font-semibold text-zinc-700">
             {openNowAll.length > 0 ? (
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                {t.today.openNowCount(openNowAll.length)}
+                <span
+                  className={`w-2 h-2 rounded-full ${holiday ? 'bg-zinc-400' : 'bg-emerald-500'}`}
+                  aria-hidden="true"
+                />
+                {holiday
+                  ? t.holidays.usualCount(openNowAll.length)
+                  : t.today.openNowCount(openNowAll.length)}
               </span>
             ) : (
               <span className="text-zinc-400">{t.today.noData}</span>
@@ -91,6 +100,11 @@ export const TodaySection: React.FC<TodaySectionProps> = ({
               <span className="text-zinc-500">{t.today.eventsToday(todayEvents.length)}</span>
             )}
           </p>
+          {holiday && (
+            <p className="mt-2 text-sm text-zinc-600 max-w-2xl">
+              {t.holidays.todayNote(t.holidays.names[holiday])}
+            </p>
+          )}
         </div>
       </div>
 

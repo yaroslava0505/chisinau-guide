@@ -109,6 +109,44 @@ export function getRatingItems(place: Place, t: Dictionary): RatingItem[] {
 }
 
 /* ------------------------------------------------------------------ */
+/* Working with a laptop                                               */
+/* ------------------------------------------------------------------ */
+
+export interface WorkRow {
+  id: 'wifi' | 'outlets' | 'quiet' | 'laptops';
+  label: string;
+  value: string;
+  known: boolean;
+}
+
+/**
+ * The questions somebody with a laptop asks, answered or honestly left open.
+ * Shown for work places and for anywhere at least one answer is known.
+ */
+export function getWorkRows(place: Place, t: Dictionary): WorkRow[] {
+  const relevant =
+    place.category === 'remote_work' || place.also_in?.includes('remote_work') || place.work_info;
+  if (!relevant) return [];
+
+  const { outlets, quiet, laptops } = place.work_info ?? {};
+  const w = t.work;
+  const row = (id: WorkRow['id'], value: string | undefined): WorkRow => ({
+    id,
+    label: w.labels[id],
+    value: value ?? w.unknown,
+    known: value !== undefined,
+  });
+  const yesNo = (value: boolean | undefined) => (value === undefined ? undefined : value ? w.yes : w.no);
+
+  return [
+    row('wifi', yesNo(isConfirmed(place, 'wifi') ? place.wifi : undefined)),
+    row('outlets', yesNo(outlets)),
+    row('quiet', quiet && w.quiet[quiet]),
+    row('laptops', laptops && w.laptops[laptops]),
+  ];
+}
+
+/* ------------------------------------------------------------------ */
 /* Card chips — confirmed facts only                                   */
 /* ------------------------------------------------------------------ */
 

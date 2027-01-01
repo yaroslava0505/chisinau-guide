@@ -41,6 +41,43 @@ export const uk = {
     anyOption: '— не вказано —',
   },
 
+  work: {
+    title: 'Попрацювати з ноутбуком',
+    labels: { wifi: 'Wi-Fi', outlets: 'Розетки', quiet: 'Шум', laptops: 'Сидіти довго' },
+    yes: 'є',
+    no: 'немає',
+    unknown: 'не перевіряли',
+    quiet: { quiet: 'тихо', zone: 'є тиха зона', noisy: 'під час програм гучно' },
+    laptops: {
+      desks: 'так, робочі місця',
+      welcome: 'з ноутбуком раді',
+      discouraged: 'з ноутбуком не заохочують',
+    },
+  },
+
+  holidays: {
+    names: {
+      newYear: 'Новий рік',
+      orthodoxChristmas: 'Різдво за старим стилем',
+      womensDay: '8 Березня',
+      easter: 'Великдень',
+      memorialEaster: 'Поминальний понеділок',
+      labourDay: 'День праці',
+      victoryDay: '9 травня',
+      childrensDay: 'День захисту дітей',
+      independenceDay: 'День Незалежності',
+      languageDay: 'День румунської мови',
+      cityDay: 'День міста',
+      christmas: 'Різдво',
+    },
+    usualCount: (n: number) => `${n} працюють у цей час за звичайним графіком`,
+    todayNote: (name: string) =>
+      `Сьогодні вихідний — ${name}. Багато закладів зачинені або працюють коротше, тому перед виходом краще зателефонувати.`,
+    placeNote: (name: string) =>
+      `Сьогодні вихідний (${name}), графік може бути іншим — краще уточнити.`,
+    usuallyUntil: (time: string) => `Зазвичай до ${time} · сьогодні свято`,
+  },
+
   nav: {
     all: 'Місця',
     map: 'Карта',
@@ -77,7 +114,7 @@ export const uk = {
   today: {
     heading: 'Що можна зробити сьогодні в Кишиневі',
     openNowCount: (n: number) => `${n} відкрито зараз`,
-    eventsToday: (n: number) => `${n} подій сьогодні`,
+    eventsToday: (n: number) => `Сьогодні подій: ${n}`,
     noData: 'Даних про графік поки немає',
     title: 'Куди піти сьогодні?',
     subtitle: 'Швидка добірка на зараз — за графіком роботи та афішею',

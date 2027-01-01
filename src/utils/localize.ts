@@ -42,6 +42,7 @@ export function localizeEvent(event: CityEvent, locale: Locale): CityEvent {
     category: translation.category || event.category,
     price: translation.price || event.price,
     date: translation.date || event.date,
+    time: translation.time || event.time,
     location_name: translation.location_name || event.location_name,
     address: translation.address || event.address,
     tags: translation.tags ?? event.tags,
@@ -62,8 +63,8 @@ export function localizeArticle(article: Article, locale: Locale): Article {
     seoTitle: translation.seoTitle || translation.title || article.seoTitle,
     excerpt: translation.excerpt || article.excerpt,
     body: translation.body && translation.body.length > 0 ? translation.body : article.body,
-    keywords:
-      translation.keywords && translation.keywords.length > 0 ? translation.keywords : article.keywords,
+    // No Ukrainian fallback: search terms in the wrong language help nobody.
+    keywords: translation.keywords,
     imageCaption: translation.imageCaption || article.imageCaption,
     gallery: article.gallery?.map((image, index) => ({
       ...image,

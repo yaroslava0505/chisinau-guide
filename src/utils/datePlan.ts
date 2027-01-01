@@ -1,3 +1,4 @@
+import { cityNow } from './cityTime';
 import type { CityEvent, Place } from '../types';
 import { isPastEvent, sortEvents } from './events';
 
@@ -54,7 +55,7 @@ export function dateActivities(places: Place[], limit = 4): Place[] {
 }
 
 /** Upcoming evening events: concerts, theatre, cinema, exhibitions. */
-export function dateEvents(events: CityEvent[], limit = 4, now: Date = new Date()): CityEvent[] {
+export function dateEvents(events: CityEvent[], limit = 4, now: Date = cityNow()): CityEvent[] {
   const types = ['concert', 'theatre', 'cinema', 'exhibition', 'festival'];
   return sortEvents(
     events.filter((event) => types.includes(event.event_type) && !isPastEvent(event, now)),

@@ -42,6 +42,43 @@ export const ro: Dictionary = {
     anyOption: '— nespecificat —',
   },
 
+  work: {
+    title: 'De lucru cu laptopul',
+    labels: { wifi: 'Wi-Fi', outlets: 'Prize', quiet: 'Zgomot', laptops: 'Ședere lungă' },
+    yes: 'da',
+    no: 'nu',
+    unknown: 'neverificat',
+    quiet: { quiet: 'liniște', zone: 'există o zonă liniștită', noisy: 'gălăgie în timpul programelor' },
+    laptops: {
+      desks: 'da, locuri de lucru',
+      welcome: 'laptopurile sunt binevenite',
+      discouraged: 'laptopurile nu sunt încurajate',
+    },
+  },
+
+  holidays: {
+    names: {
+      newYear: 'Anul Nou',
+      orthodoxChristmas: 'Crăciunul pe stil vechi',
+      womensDay: '8 Martie',
+      easter: 'Paștele',
+      memorialEaster: 'Paștele Blajinilor',
+      labourDay: 'Ziua Muncii',
+      victoryDay: '9 Mai',
+      childrensDay: 'Ziua Copilului',
+      independenceDay: 'Ziua Independenței',
+      languageDay: 'Ziua Limbii Române',
+      cityDay: 'Hramul orașului',
+      christmas: 'Crăciunul',
+    },
+    usualCount: (n: number) => `${n} lucrează la această oră conform programului obișnuit`,
+    todayNote: (name: string) =>
+      `Astăzi e zi liberă — ${name}. Multe localuri sunt închise sau au program redus, așa că e mai bine să suni înainte.`,
+    placeNote: (name: string) =>
+      `Astăzi e zi liberă (${name}), programul poate fi altul — e mai bine să verifici.`,
+    usuallyUntil: (time: string) => `De obicei până la ${time} · azi e sărbătoare`,
+  },
+
   nav: {
     all: 'Locuri',
     map: 'Hartă',
@@ -78,7 +115,7 @@ export const ro: Dictionary = {
   today: {
     heading: 'Ce poți face azi în Chișinău',
     openNowCount: (n: number) => `${n} deschise acum`,
-    eventsToday: (n: number) => `${n} evenimente azi`,
+    eventsToday: (n: number) => `Evenimente azi: ${n}`,
     noData: 'Încă nu avem date despre program',
     title: 'Unde mergem azi?',
     subtitle: 'O selecție rapidă pentru acum — după program și afiș',

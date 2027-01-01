@@ -1,5 +1,6 @@
 import type { CityEvent, EventWhen } from '../types';
 import type { Dictionary } from '../i18n/dictionaries/uk';
+import { cityNow } from './cityTime';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -26,7 +27,7 @@ export function toIsoDate(date: Date): string {
  * For a weekly event, the next occurrence on or after `from`.
  * For a one-off event, its own start date.
  */
-export function nextOccurrence(event: CityEvent, from: Date = new Date()): Date | null {
+export function nextOccurrence(event: CityEvent, from: Date = cityNow()): Date | null {
   const start = parseIsoDate(event.date_iso);
   if (!start) return null;
   if (!event.recurring_weekly) return start;
@@ -47,7 +48,7 @@ function occurrenceEnd(event: CityEvent, occurrence: Date): Date {
 }
 
 /** Saturday and Sunday of the current (or upcoming) weekend. */
-export function weekendRange(from: Date = new Date()): { start: Date; end: Date } {
+export function weekendRange(from: Date = cityNow()): { start: Date; end: Date } {
   const today = startOfDay(from);
   const weekday = (today.getDay() + 6) % 7; // Monday = 0
   const daysUntilSaturday = weekday <= 5 ? 5 - weekday : 0;
@@ -56,7 +57,7 @@ export function weekendRange(from: Date = new Date()): { start: Date; end: Date 
   return { start, end };
 }
 
-export function matchesWhen(event: CityEvent, when: EventWhen, now: Date = new Date()): boolean {
+export function matchesWhen(event: CityEvent, when: EventWhen, now: Date = cityNow()): boolean {
   if (when === 'all') return true;
 
   const occurrence = nextOccurrence(event, now);
@@ -85,7 +86,7 @@ export function matchesWhen(event: CityEvent, when: EventWhen, now: Date = new D
 }
 
 /** Upcoming first; past one-off events sink to the bottom. */
-export function sortEvents(events: CityEvent[], now: Date = new Date()): CityEvent[] {
+export function sortEvents(events: CityEvent[], now: Date = cityNow()): CityEvent[] {
   const today = startOfDay(now);
   return [...events].sort((a, b) => {
     const dateA = nextOccurrence(a, now);
@@ -99,7 +100,7 @@ export function sortEvents(events: CityEvent[], now: Date = new Date()): CityEve
   });
 }
 
-export function isPastEvent(event: CityEvent, now: Date = new Date()): boolean {
+export function isPastEvent(event: CityEvent, now: Date = cityNow()): boolean {
   const occurrence = nextOccurrence(event, now);
   if (!occurrence) return false;
   return occurrenceEnd(event, occurrence) < startOfDay(now);
@@ -114,7 +115,7 @@ export function isPastEvent(event: CityEvent, now: Date = new Date()): boolean {
  * "removed from the afisha" cannot drift apart between the app, the
  * prerendered HTML and the sitemap.
  */
-export function upcomingEvents(events: CityEvent[], now: Date = new Date()): CityEvent[] {
+export function upcomingEvents(events: CityEvent[], now: Date = cityNow()): CityEvent[] {
   return events.filter((event) => !isPastEvent(event, now));
 }
 
@@ -130,7 +131,7 @@ export function formatDate(date: Date, t: Dictionary, withYear = false): string 
 }
 
 /** Display label for an event's next occurrence — "today", "tomorrow" or a date. */
-export function occurrenceLabel(event: CityEvent, t: Dictionary, now: Date = new Date()): string {
+export function occurrenceLabel(event: CityEvent, t: Dictionary, now: Date = cityNow()): string {
   const occurrence = nextOccurrence(event, now);
   if (!occurrence) return event.date;
 
@@ -152,7 +153,7 @@ export function occurrenceLabel(event: CityEvent, t: Dictionary, now: Date = new
  * Weekly repeats are left out — they are always "on" and would crowd out
  * one-off events. Ordered by the day each one becomes relevant.
  */
-export function featuredEvents(events: CityEvent[], now: Date = new Date(), max = 6): CityEvent[] {
+export function featuredEvents(events: CityEvent[], now: Date = cityNow(), max = 6): CityEvent[] {
   const today = startOfDay(now);
   const weekEnd = new Date(today.getTime() + 7 * DAY_MS);
 
@@ -193,7 +194,7 @@ export function featuredEvents(events: CityEvent[], now: Date = new Date(), max 
 }
 
 /** "until 17 January" label for a show that has already started, else null. */
-export function runningUntil(event: CityEvent, now: Date = new Date()): Date | null {
+export function runningUntil(event: CityEvent, now: Date = cityNow()): Date | null {
   const start = parseIsoDate(event.date_iso);
   const end = event.end_date_iso ? parseIsoDate(event.end_date_iso) : null;
   if (!start || !end || event.recurring_weekly) return null;

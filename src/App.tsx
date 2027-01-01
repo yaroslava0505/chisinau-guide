@@ -30,7 +30,7 @@ import {
   websiteJsonLd,
 } from './utils/seo';
 import { getEventImage, getPlaceImage } from './utils/illustrations';
-import { INITIAL_FILTERS, countActiveFilters, filterPlaces } from './utils/filters';
+import { INITIAL_FILTERS, countActiveFilters, filterPlaces, usefulAmenityFilters } from './utils/filters';
 import { analyzeQuery } from './utils/search';
 import { localizeArticles, localizeEvents, localizePlaces } from './utils/localize';
 import { isPastEvent } from './utils/events';
@@ -179,6 +179,10 @@ function Guide() {
   const filteredPlaces = useMemo(
     () => filterPlaces(places, activeCategory, filters),
     [places, activeCategory, filters],
+  );
+  const availableFilters = useMemo(
+    () => usefulAmenityFilters(places, activeCategory),
+    [places, activeCategory],
   );
 
   // Guides written about the category being browsed, shown under its feed.
@@ -755,6 +759,7 @@ function Guide() {
               onUpdateFilter={updateFilter}
               onResetFilters={resetFilters}
               totalFilteredCount={filteredPlaces.length}
+              available={availableFilters}
             />
 
             {!isBrowsingHome && (

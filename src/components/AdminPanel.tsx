@@ -129,7 +129,7 @@ const Field: React.FC<{ label: string; children: React.ReactNode; className?: st
   </label>
 );
 
-const Toggle: React.FC<{ label: string; checked: boolean; onChange: (value: boolean) => void }> = ({
+const Toggle: React.FC<{ label: string; checked?: boolean; onChange: (value: boolean) => void }> = ({
   label,
   checked,
   onChange,
@@ -137,7 +137,7 @@ const Toggle: React.FC<{ label: string; checked: boolean; onChange: (value: bool
   <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-zinc-700">
     <input
       type="checkbox"
-      checked={checked}
+      checked={checked ?? false}
       onChange={(event) => onChange(event.target.checked)}
       className="w-4 h-4 rounded border-zinc-300 text-zinc-900 focus:ring-zinc-900"
     />

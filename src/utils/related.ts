@@ -1,3 +1,4 @@
+import { cityNow } from './cityTime';
 import type { Article, CityEvent } from '../types';
 import { isPastEvent, sortEvents } from './events';
 
@@ -12,7 +13,7 @@ export function relatedEvents(
   events: CityEvent[],
   current?: CityEvent,
   limit = 3,
-  now: Date = new Date(),
+  now: Date = cityNow(),
 ): CityEvent[] {
   const upcoming = events.filter((event) => event.slug !== current?.slug && !isPastEvent(event, now));
 

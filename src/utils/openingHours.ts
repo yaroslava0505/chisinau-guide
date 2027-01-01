@@ -7,6 +7,10 @@
  * inventing information that is not in the data.
  */
 
+import type { Place } from '../types';
+import { cityNow } from './cityTime';
+import { publicHoliday, type HolidayId } from './holidays';
+
 export type OpenState = 'open' | 'closed' | 'unknown';
 
 const TIME_RANGE = /(\d{1,2}):(\d{2})\s*[–—-]\s*(\d{1,2}):(\d{2})/;
@@ -166,7 +170,7 @@ function currentShift(week: (DayHours | null)[], now: Date): DayHours | null {
  * Returns `unknown` when the string cannot be understood, so callers can
  * avoid claiming a venue is closed when the data simply does not say.
  */
-export function getOpenState(raw: string | undefined, now: Date = new Date()): OpenState {
+export function getOpenState(raw: string | undefined, now: Date = cityNow()): OpenState {
   const parsed = parseOpeningHours(raw);
   if (!parsed) return 'unknown';
   if (parsed.alwaysOpen) return 'open';
@@ -238,7 +242,7 @@ function formatDays(days: number[], names: string[]): string {
  * Returns null when it is closed, always open, or the schedule is unknown —
  * the caller then says so rather than inventing a time.
  */
-export function getOpenUntil(raw: string | undefined, now: Date = new Date()): string | null {
+export function getOpenUntil(raw: string | undefined, now: Date = cityNow()): string | null {
   const parsed = parseOpeningHours(raw);
   if (!parsed || parsed.alwaysOpen) return null;
 
@@ -248,4 +252,101 @@ export function getOpenUntil(raw: string | undefined, now: Date = new Date()): s
   const close = shift.closeMinutes;
   const hours = Math.floor(close / 60) % 24;
   return `${String(hours).padStart(2, '0')}:${String(close % 60).padStart(2, '0')}`;
+}
+
+/* ------------------------------------------------------------------ */
+/* A place today: announced exceptions and public holidays             */
+/* ------------------------------------------------------------------ */
+
+const isoDay = (date: Date): string =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+export interface TodayStatus {
+  /**
+   * `usual` — what the regular schedule says, on a public holiday, when the
+   * venue has not announced anything. It is neither "open" nor "closed".
+   */
+  state: OpenState | 'usual';
+  /** Closing time, when it is open (or would usually be). */
+  until: string | null;
+  holiday: HolidayId | null;
+}
+
+/** What can honestly be said about a place at this moment. */
+export function getTodayStatus(
+  place: Pick<Place, 'opening_hours' | 'special_hours'>,
+  now: Date = cityNow(),
+): TodayStatus {
+  const holiday = publicHoliday(now);
+  const announced = place.special_hours?.[isoDay(now)];
+
+  if (announced !== undefined) {
+    return {
+      state: announced === '' ? 'closed' : getOpenState(announced, now),
+      until: getOpenUntil(announced, now),
+      holiday,
+    };
+  }
+
+  const state = getOpenState(place.opening_hours, now);
+  const until = getOpenUntil(place.opening_hours, now);
+  // A place that never closes keeps its word; anything else is a guess today.
+  if (holiday && state === 'open' && !isAlwaysOpen(place.opening_hours)) {
+    return { state: 'usual', until, holiday };
+  }
+  return { state, until, holiday };
+}
+
+/* ------------------------------------------------------------------ */
+/* Schema.org                                                          */
+/* ------------------------------------------------------------------ */
+
+const SCHEMA_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+const schemaTime = (minutes: number): string =>
+  // Google reads 23:59 as "until midnight"; 24:00 is not a valid schema.org time.
+  minutes === 24 * 60
+    ? '23:59'
+    : `${String(Math.floor(minutes / 60) % 24).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+
+/**
+ * The schedule as `OpeningHoursSpecification`. The catalogue's own string
+ * (`09:00 – 21:00 (Ср-Пн)`) is for people; search engines cannot read it.
+ */
+export function openingHoursSchema(raw: string | undefined): Record<string, unknown>[] {
+  const parsed = parseOpeningHours(raw);
+  if (!parsed) return [];
+  if (parsed.alwaysOpen) {
+    return [{ '@type': 'OpeningHoursSpecification', dayOfWeek: SCHEMA_DAYS, opens: '00:00', closes: '23:59' }];
+  }
+
+  const groups = new Map<string, string[]>();
+  parsed.week.forEach((hours, day) => {
+    if (!hours) return;
+    const key = `${schemaTime(hours.openMinutes)}|${schemaTime(hours.closeMinutes)}`;
+    groups.set(key, [...(groups.get(key) ?? []), SCHEMA_DAYS[day]]);
+  });
+  return [...groups].map(([key, dayOfWeek]) => {
+    const [opens, closes] = key.split('|');
+    return { '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes };
+  });
+}
+
+/** Announced one-day exceptions, in the form Google documents for them. */
+export function specialHoursSchema(special: Place['special_hours']): Record<string, unknown>[] {
+  return Object.entries(special ?? {}).flatMap(([date, hours]) => {
+    const range = hours === '' ? null : hours.match(TIME_RANGE);
+    if (hours !== '' && !range) return [];
+    const { openMinutes, closeMinutes } = range ? toDayHours(range) : { openMinutes: 0, closeMinutes: 0 };
+    return [
+      {
+        '@type': 'OpeningHoursSpecification',
+        validFrom: date,
+        validThrough: date,
+        // Opening and closing at 00:00 is the documented way to say "closed".
+        opens: schemaTime(openMinutes),
+        closes: schemaTime(closeMinutes),
+      },
+    ];
+  });
 }

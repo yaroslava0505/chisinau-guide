@@ -4,6 +4,7 @@ import { nextOccurrence, toIsoDate } from './events';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, type Locale } from '../i18n/types';
 import { getDictionary } from '../i18n';
 import { categoryCopy } from '../i18n/labels';
+import { openingHoursSchema, specialHoursSchema } from './openingHours';
 import { getCategoryIllustration, getEventImage, getPlaceImage } from './illustrations';
 
 const SCHEMA_SCRIPT_ID = 'schema-structured-data';
@@ -128,7 +129,7 @@ export function placeJsonLd(place: Place, canonical: string, locale: Locale = DE
       '@type': 'PostalAddress',
       streetAddress: place.address,
       addressLocality: 'Chișinău',
-      addressRegion: place.district,
+      addressRegion: 'Chișinău',
       addressCountry: 'MD',
     },
     geo: {
@@ -141,7 +142,10 @@ export function placeJsonLd(place: Place, canonical: string, locale: Locale = DE
   // Only emit contact and price data that actually exists on the record.
   if (place.phone) data.telephone = place.phone;
   if (place.website) data.sameAs = [place.website];
-  if (place.opening_hours) data.openingHours = place.opening_hours;
+  const hours = openingHoursSchema(place.opening_hours);
+  if (hours.length > 0) data.openingHoursSpecification = hours;
+  const special = specialHoursSchema(place.special_hours);
+  if (special.length > 0) data.specialOpeningHoursSpecification = special;
   if (isBusiness && place.price_level) data.priceRange = '$'.repeat(place.price_level);
 
   // NOTE: no aggregateRating is emitted. The catalogue has no user reviews,

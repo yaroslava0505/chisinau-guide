@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import type { CategoryId, District, FilterState } from '../types';
 import { DISTRICT_IDS } from '../data/chisinauPlaces';
-import { countActiveFilters } from '../utils/filters';
+import { countActiveFilters, type AmenityFilter } from '../utils/filters';
 import { useT } from '../i18n';
 import type { Dictionary } from '../i18n/dictionaries/uk';
 import {
@@ -39,6 +39,8 @@ interface CategoryFiltersProps {
   onUpdateFilter: <K extends keyof FilterState>(key: K, value: FilterState[K]) => void;
   onResetFilters: () => void;
   totalFilteredCount: number;
+  /** Yes/no filters with at least one match here; the rest are not offered. */
+  available: Set<AmenityFilter>;
 }
 
 type ControlsProps = Omit<CategoryFiltersProps, 'totalFilteredCount' | 'onResetFilters'> & {
@@ -53,8 +55,9 @@ type ControlsProps = Omit<CategoryFiltersProps, 'totalFilteredCount' | 'onResetF
  * stores those numbers, so offering the control would return nothing and imply
  * knowledge the guide does not have.
  */
-const FilterControls: React.FC<ControlsProps> = ({ activeCategory, filters, onUpdateFilter, t }) => {
+const FilterControls: React.FC<ControlsProps> = ({ activeCategory, filters, onUpdateFilter, available, t }) => {
   const f = t.filters;
+  const offered = (key: AmenityFilter) => available.has(key) || filters[key];
   const chip = f.chips;
 
   const district = (
@@ -89,48 +92,60 @@ const FilterControls: React.FC<ControlsProps> = ({ activeCategory, filters, onUp
       >
         {chip.openNow}
       </ToggleChip>
-      <ToggleChip
-        active={filters.aroundTheClock}
-        onClick={() => onUpdateFilter('aroundTheClock', !filters.aroundTheClock)}
-        icon={Moon}
-      >
-        {chip.aroundTheClock}
-      </ToggleChip>
-      <ToggleChip
-        active={filters.hasWifi}
-        onClick={() => onUpdateFilter('hasWifi', !filters.hasWifi)}
-        icon={Wifi}
-      >
-        {chip.wifi}
-      </ToggleChip>
-      <ToggleChip
-        active={filters.hasTerrace}
-        onClick={() => onUpdateFilter('hasTerrace', !filters.hasTerrace)}
-        icon={Trees}
-      >
-        {chip.terrace}
-      </ToggleChip>
-      <ToggleChip
-        active={filters.hasAirConditioning}
-        onClick={() => onUpdateFilter('hasAirConditioning', !filters.hasAirConditioning)}
-        icon={Wind}
-      >
-        {chip.airConditioning}
-      </ToggleChip>
-      <ToggleChip
-        active={filters.wheelchair}
-        onClick={() => onUpdateFilter('wheelchair', !filters.wheelchair)}
-        icon={Accessibility}
-      >
-        {chip.wheelchair}
-      </ToggleChip>
-      <ToggleChip
-        active={filters.freeOnly}
-        onClick={() => onUpdateFilter('freeOnly', !filters.freeOnly)}
-        icon={Ticket}
-      >
-        {chip.free}
-      </ToggleChip>
+      {offered('aroundTheClock') && (
+        <ToggleChip
+          active={filters.aroundTheClock}
+          onClick={() => onUpdateFilter('aroundTheClock', !filters.aroundTheClock)}
+          icon={Moon}
+        >
+          {chip.aroundTheClock}
+        </ToggleChip>
+      )}
+      {offered('hasWifi') && (
+        <ToggleChip
+          active={filters.hasWifi}
+          onClick={() => onUpdateFilter('hasWifi', !filters.hasWifi)}
+          icon={Wifi}
+        >
+          {f.wifi}
+        </ToggleChip>
+      )}
+      {offered('hasTerrace') && (
+        <ToggleChip
+          active={filters.hasTerrace}
+          onClick={() => onUpdateFilter('hasTerrace', !filters.hasTerrace)}
+          icon={Trees}
+        >
+          {chip.terrace}
+        </ToggleChip>
+      )}
+      {offered('hasAirConditioning') && (
+        <ToggleChip
+          active={filters.hasAirConditioning}
+          onClick={() => onUpdateFilter('hasAirConditioning', !filters.hasAirConditioning)}
+          icon={Wind}
+        >
+          {chip.airConditioning}
+        </ToggleChip>
+      )}
+      {offered('wheelchair') && (
+        <ToggleChip
+          active={filters.wheelchair}
+          onClick={() => onUpdateFilter('wheelchair', !filters.wheelchair)}
+          icon={Accessibility}
+        >
+          {chip.wheelchair}
+        </ToggleChip>
+      )}
+      {offered('freeOnly') && (
+        <ToggleChip
+          active={filters.freeOnly}
+          onClick={() => onUpdateFilter('freeOnly', !filters.freeOnly)}
+          icon={Ticket}
+        >
+          {chip.free}
+        </ToggleChip>
+      )}
     </div>
   );
 
@@ -235,7 +250,7 @@ export const CategoryFilters: React.FC<CategoryFiltersProps> = (props) => {
   const label = activeCategory === 'all' ? t.filters.allCategories : categoryName(t, activeCategory);
   const resultsLabel = t.common.places(totalFilteredCount);
   const title = `${t.filters.title} · ${label}`;
-  const controls = { activeCategory, filters, onUpdateFilter, t };
+  const controls = { activeCategory, filters, onUpdateFilter, available: props.available, t };
 
   return (
     <>
