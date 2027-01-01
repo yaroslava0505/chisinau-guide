@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Compass, MapPin } from 'lucide-react';
-import type { Article, CategoryId, CityEvent, FilterState, Place, ScenarioId } from './types';
+import type { Article, CategoryId, CityEvent, FilterState, Place } from './types';
 import {
   clearLegacyStorage,
   clearStoredFavorites,
@@ -35,7 +35,7 @@ import { analyzeQuery } from './utils/search';
 import { localizeArticles, localizeEvents, localizePlaces } from './utils/localize';
 import { isPastEvent } from './utils/events';
 import { relatedArticles as pickRelatedArticles, relatedEvents as pickRelatedEvents } from './utils/related';
-import { CATEGORY_META, SCENARIOS } from './data/taxonomy';
+import { CATEGORY_META } from './data/taxonomy';
 import { DISTRICT_IDS } from './data/chisinauPlaces';
 import { INITIAL_ARTICLES } from './data/articles';
 import {
@@ -59,7 +59,6 @@ import {
 import { categoryCopy, categoryName, districtLabel } from './i18n/labels';
 import { Navbar } from './components/Navbar';
 import { EventPosters } from './components/EventPosters';
-import { ScenarioChips } from './components/ScenarioChips';
 import { CafesSection } from './components/CafesSection';
 import { TodaySection } from './components/TodaySection';
 import { CategoryFilters } from './components/CategoryFilters';
@@ -67,12 +66,11 @@ import { PlaceCard } from './components/PlaceCard';
 import { PlaceDetailModal } from './components/PlaceDetailModal';
 import { EventsSection } from './components/EventsSection';
 import { FavoritesView } from './components/FavoritesView';
-import { AiPlanner } from './components/AiPlanner';
 import { AddPlaceForm } from './components/AddPlaceForm';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { ContactsPage } from './components/ContactsPage';
 import { BusinessPage } from './components/BusinessPage';
-import { AdSlot, AD_SLOTS } from './components/ui/AdSlot';
+import { AdSlot, AD_SLOTS, withAd } from './components/ui/AdSlot';
 import { DatePage } from './components/DatePage';
 import { ArticlesSection } from './components/ArticlesSection';
 import { ArticleDetailPage } from './components/ArticleDetailPage';
@@ -113,7 +111,6 @@ function Guide() {
   const [sourceEvents, setSourceEvents] = useState<CityEvent[]>(getStoredEvents);
   const [favorites, setFavorites] = useState<string[]>(getStoredFavorites);
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTERS);
-  const [activeScenario, setActiveScenario] = useState<ScenarioId | null>(null);
 
   const { route, locale, query } = useRoute();
   const { t } = useLocale();
@@ -388,19 +385,16 @@ function Guide() {
   const updateFilter = useCallback(
     <K extends keyof FilterState>(key: K, value: FilterState[K]) => {
       setFilters((current) => ({ ...current, [key]: value }));
-      if (key !== 'searchQuery') setActiveScenario(null);
     },
     [],
   );
 
   const resetFilters = useCallback(() => {
     setFilters((current) => ({ ...INITIAL_FILTERS, searchQuery: current.searchQuery }));
-    setActiveScenario(null);
   }, []);
 
   const selectCategory = useCallback(
     (category: CategoryId) => {
-      setActiveScenario(null);
       setFilters(INITIAL_FILTERS);
       navigate(categoryPath(category, locale));
     },
@@ -457,26 +451,11 @@ function Guide() {
       const trimmed = rawQuery.trim();
       const intent = analyzeQuery(trimmed);
 
-      setActiveScenario(null);
       setFilters({ ...INITIAL_FILTERS, ...intent.filters, searchQuery: trimmed });
 
       navigate(categoryPath(intent.category ?? 'all', locale), {
         query: { q: trimmed || undefined },
       });
-    },
-    [locale],
-  );
-
-  const selectScenario = useCallback(
-    (id: ScenarioId) => {
-      const scenario = SCENARIOS.find((item) => item.id === id);
-      if (!scenario) return;
-
-      setActiveScenario(id);
-      setFilters({ ...INITIAL_FILTERS, ...scenario.filters });
-      // "A date" is a whole evening — dinner, an event, a walk — so it gets a
-      // page of its own instead of one category's feed.
-      navigate(id === 'date' ? withLocale('/date', locale) : categoryPath(scenario.category, locale));
     },
     [locale],
   );
@@ -637,8 +616,12 @@ function Guide() {
         </main>
       ) : isArticlesActive ? (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 flex-1">
-          <ArticlesSection articles={articles} onSelectArticle={selectArticle} variant="page" />
-          <AdSlot compact slot={AD_SLOTS.article} className="max-w-3xl mx-auto pt-10" />
+          <ArticlesSection
+            articles={articles}
+            onSelectArticle={selectArticle}
+            variant="page"
+            ad={<AdSlot key="ad" slot={AD_SLOTS.article} className="col-span-full" />}
+          />
         </main>
       ) : isArticleActive ? (
         selectedArticle ? (
@@ -685,8 +668,12 @@ function Guide() {
         )
       ) : route.view === 'events' ? (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 flex-1 space-y-10">
-          <EventsSection events={events} onSelectEvent={selectEvent} variant="page" />
-          <AdSlot slot={AD_SLOTS.events} className="max-w-3xl mx-auto" />
+          <EventsSection
+            events={events}
+            onSelectEvent={selectEvent}
+            variant="page"
+            ad={<AdSlot key="ad" slot={AD_SLOTS.events} className="col-span-full" />}
+          />
         </main>
       ) : route.view === 'notfound' ? (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 py-20 text-center">
@@ -715,16 +702,7 @@ function Guide() {
           {isBrowsingHome && <EventPosters events={events} onSelectEvent={selectEvent} />}
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 sm:space-y-14">
-            {isBrowsingHome && (
-              <AiPlanner
-                places={places}
-                favorites={favorites}
-                onToggleFavorite={toggleFavoriteFromCard}
-                onSelectPlace={selectPlace}
-              >
-                <ScenarioChips onScenarioSelect={selectScenario} activeScenario={activeScenario} />
-              </AiPlanner>
-            )}
+            {isBrowsingHome && <AdSlot slot={AD_SLOTS.home} houseFallback />}
 
             {isBrowsingHome && (
               <TodaySection
@@ -810,23 +788,26 @@ function Guide() {
                     </button>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {filteredPlaces.map((place) => (
-                      <PlaceCard
-                        key={place.id}
-                        place={place}
-                        isFavorite={favorites.includes(place.id)}
-                        onToggleFavorite={toggleFavoriteFromCard}
-                        onSelectPlace={selectPlace}
-                      />
-                    ))}
+                  <div className="grid grid-flow-row-dense grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {withAd(
+                      filteredPlaces.map((place) => (
+                        <PlaceCard
+                          key={place.id}
+                          place={place}
+                          isFavorite={favorites.includes(place.id)}
+                          onToggleFavorite={toggleFavoriteFromCard}
+                          onSelectPlace={selectPlace}
+                        />
+                      )),
+                      <AdSlot
+                        key={`ad-${activeCategory}`}
+                        slot={AD_SLOTS.home}
+                        className="col-span-full"
+                      />,
+                    )}
                   </div>
                 )}
               </section>
-            )}
-
-            {!isBrowsingHome && filteredPlaces.length > 0 && (
-              <AdSlot compact slot={AD_SLOTS.home} className="max-w-3xl" />
             )}
 
             {/* The guide that matches this category, at the end of its feed. */}
@@ -913,6 +894,19 @@ function Guide() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={withLocale('/date', locale)}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                      event.preventDefault();
+                      navigate(withLocale('/date', locale));
+                    }}
+                    className="inline-block py-2 hover:text-zinc-900 transition-colors"
+                  >
+                    {t.scenarios.date.label}
+                  </a>
+                </li>
               </ul>
             </nav>
 

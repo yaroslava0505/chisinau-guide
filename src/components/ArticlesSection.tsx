@@ -1,4 +1,5 @@
 import React from 'react';
+import { withAd } from './ui/AdSlot';
 import { ArrowRight } from 'lucide-react';
 import type { Article } from '../types';
 import { ArticleCard } from './ArticleCard';
@@ -15,6 +16,8 @@ interface ArticlesSectionProps {
   /** Overrides the section heading — used for the per-category block. */
   heading?: string;
   subheading?: string;
+  /** Shown in the grid after the first row of cards. */
+  ad?: React.ReactNode;
 }
 
 export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
@@ -25,6 +28,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
   onOpenAllArticles,
   heading,
   subheading,
+  ad,
 }) => {
   const t = useT();
   const isPage = variant === 'page';
@@ -64,10 +68,13 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
         )}
       </div>
 
-      <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((article) => (
-          <ArticleCard key={article.id} article={article} onSelectArticle={onSelectArticle} />
-        ))}
+      <div className="grid grid-flow-row-dense gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {withAd(
+          visible.map((article) => (
+            <ArticleCard key={article.id} article={article} onSelectArticle={onSelectArticle} />
+          )),
+          ad,
+        )}
       </div>
     </section>
   );

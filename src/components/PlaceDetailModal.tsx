@@ -300,6 +300,8 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
           )}
         </header>
 
+        <AdSlot key={place.id} compact />
+
         {/* Why here */}
         {reasons.length > 0 && (
           <section className="bg-zinc-50 rounded-2xl p-5 border border-zinc-200/70">
@@ -524,8 +526,6 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
             </p>
           </div>
         </section>
-
-        <AdSlot compact />
 
         <PlaceComments placeId={place.id} />
       </div>

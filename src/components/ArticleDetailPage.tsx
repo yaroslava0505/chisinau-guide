@@ -17,7 +17,7 @@ const ArticleMap = lazy(() =>
   import('./ui/ArticleMap').then((module) => ({ default: module.ArticleMap })),
 );
 import { occurrenceLabel } from '../utils/events';
-import { parseArticleBlock, parseInline } from '../utils/articleBlocks';
+import { adPosition, parseArticleBlock, parseInline } from '../utils/articleBlocks';
 
 const Inline: React.FC<{ text: string }> = ({ text }) => (
   <>
@@ -148,6 +148,17 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
   const bodyAboveMap = article.body.slice(0, mapSplit);
   const bodyBelowMap = article.body.slice(mapSplit);
 
+  // One ad early in the text, where it is actually seen. A second one at the
+  // end only when there is a good stretch of reading between the two.
+  const adAt = adPosition(article.body, mapPoints.length > 0 ? mapSplit : -1);
+  const adAtEnd = adAt < 0 || article.body.length - adAt >= 10;
+  const block = (raw: string, index: number) => (
+    <React.Fragment key={index}>
+      {index === adAt && <AdSlot key={article.slug} className="py-4" />}
+      <BodyBlock raw={raw} index={index} />
+    </React.Fragment>
+  );
+
   const relatedEvent = article.eventSlug
     ? events.find((event) => event.slug === article.eventSlug)
     : undefined;
@@ -255,9 +266,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
       )}
 
       <div className="space-y-4 text-base text-zinc-700 leading-relaxed">
-        {bodyAboveMap.map((paragraph, index) => (
-          <BodyBlock key={index} raw={paragraph} index={index} />
-        ))}
+        {bodyAboveMap.map((paragraph, index) => block(paragraph, index))}
       </div>
 
       {mapPoints.length > 0 && (
@@ -268,9 +277,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
 
       {bodyBelowMap.length > 0 && (
         <div className="space-y-4 text-base text-zinc-700 leading-relaxed">
-          {bodyBelowMap.map((paragraph, index) => (
-            <BodyBlock key={index} raw={paragraph} index={mapSplit + index} />
-          ))}
+          {bodyBelowMap.map((paragraph, index) => block(paragraph, mapSplit + index))}
         </div>
       )}
 
@@ -280,7 +287,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
 
       {article.partner && <PartnerCallout partner={article.partner} />}
 
-      <AdSlot />
+      {adAtEnd && <AdSlot key={article.slug} />}
 
       {relatedPlaces.length > 0 && (
         <section className="space-y-5 pt-2">

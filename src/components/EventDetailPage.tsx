@@ -7,7 +7,7 @@ import { useT } from '../i18n';
 import { getEventImage } from '../utils/illustrations';
 import { ArticleCard } from './ArticleCard';
 import { EventCard } from './EventsSection';
-import { AdSlot } from './ui/AdSlot';
+import { AdSlot, AD_SLOTS } from './ui/AdSlot';
 
 interface EventDetailPageProps {
   event: CityEvent;
@@ -148,6 +148,8 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
         )}
       </div>
 
+      <AdSlot key={event.slug} slot={AD_SLOTS.events} className="max-w-3xl" />
+
       {relatedArticles.length > 0 && (
         // The full write-up lives on the event's own page too, so the page that
         // people land on from search carries the whole text, not a teaser.
@@ -164,8 +166,6 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
           )}
         </section>
       )}
-
-      <AdSlot compact className="max-w-3xl" />
 
       {otherEvents.length > 0 && (
         <section className="space-y-4">

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { withAd } from './ui/AdSlot';
 import { ArrowRight, Calendar, Clock, ImageOff, MapPin, Ticket } from 'lucide-react';
 import type { CityEvent, EventType, EventWhen } from '../types';
 import { isPastEvent, matchesWhen, occurrenceLabel, sortEvents, upcomingEvents, whenOptions } from '../utils/events';
@@ -16,6 +17,8 @@ interface EventsSectionProps {
   /** Number of cards shown in the home teaser. */
   limit?: number;
   onOpenAllEvents?: () => void;
+  /** Shown in the grid after the first row of cards. */
+  ad?: React.ReactNode;
 }
 
 export const EventCard: React.FC<{ event: CityEvent; t: Dictionary; onSelectEvent: (event: CityEvent) => void }> = ({
@@ -144,6 +147,7 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
   variant = 'home',
   limit = 2,
   onOpenAllEvents,
+  ad,
 }) => {
   const t = useT();
   const [when, setWhen] = useState<EventWhen>('all');
@@ -221,10 +225,13 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
           <p className="text-sm text-zinc-500 mt-1.5">{t.events.emptyText}</p>
         </div>
       ) : (
-        <div className={`grid gap-6 ${isPage ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'}`}>
-          {visible.map((event) => (
-            <EventCard key={event.id} event={event} t={t} onSelectEvent={onSelectEvent} />
-          ))}
+        <div className={`grid grid-flow-row-dense gap-6 ${isPage ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'}`}>
+          {withAd(
+            visible.map((event) => (
+              <EventCard key={event.id} event={event} t={t} onSelectEvent={onSelectEvent} />
+            )),
+            ad,
+          )}
         </div>
       )}
     </section>

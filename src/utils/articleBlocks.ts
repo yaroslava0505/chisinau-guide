@@ -57,6 +57,20 @@ export function parseArticleBody(body: string[]): ArticleBlock[] {
   return body.map((raw, index) => parseArticleBlock(raw, index));
 }
 
+/**
+ * Where an ad goes inside an article: after the opening paragraphs, never
+ * between a heading (or a line ending in a colon) and what it introduces, and
+ * not right next to the map. Returns -1 when the piece is too short.
+ */
+export function adPosition(body: string[], mapAt = -1): number {
+  for (let i = 2; i < body.length; i += 1) {
+    const before = body[i - 1].trim();
+    if (i === mapAt || before.startsWith('#') || before.endsWith(':')) continue;
+    return i;
+  }
+  return -1;
+}
+
 /** Splits text into plain runs and internal links. */
 export function parseInline(text: string): InlinePart[] {
   const parts: InlinePart[] = [];
