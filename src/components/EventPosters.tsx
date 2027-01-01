@@ -8,8 +8,10 @@ import { useT } from '../i18n';
 /** How long one poster stays on screen before the strip moves on. */
 const SLIDE_MS = 6500;
 
+/* On phones the controls are one thin line: bare chevrons 28px tall, with the
+   tap area stretched to 44px by ::before. The circles start at md. */
 const ARROW =
-  'flex h-11 w-11 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900 transition hover:border-zinc-900 active:scale-95';
+  "relative flex h-7 w-11 items-center justify-center text-zinc-900 transition before:absolute before:-inset-y-2 before:inset-x-0 before:content-[''] active:scale-95 md:h-11 md:rounded-full md:border md:border-zinc-200 md:bg-white md:before:hidden md:hover:border-zinc-900";
 
 interface EventPostersProps {
   events: CityEvent[];
@@ -154,8 +156,8 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
       </div>
 
       {many && (
-        <div className="pointer-events-none relative mx-auto mt-3 max-w-7xl px-4 sm:px-6 md:absolute md:inset-x-0 md:bottom-3 md:mt-0 lg:px-8">
-          <div className="pointer-events-auto flex w-full items-center justify-between gap-3 md:w-fit md:justify-start">
+        <div className="pointer-events-none relative mx-auto mt-2 max-w-7xl px-4 pb-2 sm:px-6 md:pb-0 md:absolute md:inset-x-0 md:bottom-3 md:mt-0 lg:px-8">
+          <div className="pointer-events-auto -mx-3 flex items-center justify-between gap-3 md:mx-0 md:w-fit md:justify-start">
             <button type="button" onClick={() => go(current - 1)} aria-label={copy.prev} className={ARROW}>
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -169,7 +171,7 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                     onClick={() => go(i)}
                     aria-label={copy.goTo(i + 1, total)}
                     aria-current={active}
-                    className={`relative h-1.5 overflow-hidden rounded-full bg-zinc-300 transition-all duration-500 ${
+                    className={`relative h-[3px] overflow-hidden rounded-full bg-zinc-300 md:h-1.5 transition-all duration-500 ${
                       active ? 'w-10' : 'w-4 hover:bg-zinc-400'
                     }`}
                   >
