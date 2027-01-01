@@ -61,18 +61,11 @@
   .poster-fade {
     /* The photo starts between two pixels; without this a hairline shows. */
     clip-path: inset(0 0 0 2px);
-    /* Ease both ends of each fade so the photo meets the page without a seam. */
+    /* The headline overlaps the first 14% of the image. */
+    --fade-x: linear-gradient(to right,
+      transparent 14%, #00000026 17%, #00000080 20%, #000000d9 23%, #000 26%,
+      #000 92%, #000000d9 94%, #00000080 96%, #00000026 98%, transparent);
     --fade-y: linear-gradient(to bottom,
-      #000 38%, #000000f9 44%, #000000e7 50%, #000000cb 56%,
-      #000000a7 62%, #00000080 68%, #00000058 74%, #00000034 80%,
-      #00000018 86%, #00000006 92%, transparent 98%);
-    /* Keep the focal point clear while fading both sides on every desktop. */
-    --poster-sides: linear-gradient(to right,
-      transparent 1%, #00000008 7%, #00000020 13%, #00000049 19%,
-      #00000080 25%, #000000b7 31%, #000000df 37%, #000000f7 43%,
-      #000 49%, #000 61%, #000000f7 66%, #000000df 71%,
-      #000000b7 76%, #00000080 81%, #00000049 86%, #00000020 91%,
-      #00000008 96%, transparent 99%);
-    --fade-x: var(--poster-sides);
+      #000 84%, #000000d9 88%, #00000080 92%, #00000026 96%, transparent);
   }
 }
