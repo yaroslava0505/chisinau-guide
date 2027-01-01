@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import type { Place } from '../types';
 import { collectSitemapPaths, generateRobotsTxt, generateSitemapXml } from '../utils/seo';
 import { INITIAL_ARTICLES } from '../data/articles';
+import { loadAllArticles } from '../data/longTexts';
 import { INITIAL_EVENTS } from '../data/chisinauPlaces';
 import { upcomingEvents } from '../utils/events';
 import { useT } from '../i18n';
@@ -25,9 +26,15 @@ export const SeoModal: React.FC<SeoModalProps> = ({ places, onClose }) => {
   const [tab, setTab] = useState<Tab>('overview');
   const [copied, setCopied] = useState(false);
 
-  const sitemapXml = generateSitemapXml(places, INITIAL_ARTICLES, UPCOMING_EVENTS);
+  // The sitemap lists the gallery photos, which only the full records carry.
+  const [articles, setArticles] = useState(INITIAL_ARTICLES);
+  useEffect(() => {
+    loadAllArticles().then(setArticles, () => {});
+  }, []);
+
+  const sitemapXml = generateSitemapXml(places, articles, UPCOMING_EVENTS);
   const robotsTxt = generateRobotsTxt();
-  const urlCount = collectSitemapPaths(places, INITIAL_ARTICLES, UPCOMING_EVENTS).length;
+  const urlCount = collectSitemapPaths(places, articles, UPCOMING_EVENTS).length;
 
   const copy = async (text: string) => {
     try {

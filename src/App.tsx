@@ -33,6 +33,7 @@ import {
 import { getEventImage, getPlaceImage } from './utils/illustrations';
 import { INITIAL_FILTERS, countActiveFilters, filterPlaces, usefulAmenityFilters } from './utils/filters';
 import { analyzeQuery } from './utils/search';
+import { articleSlugsFor, useFullArticles } from './utils/fullArticles';
 import { localizeArticles, localizeEvents, localizePlaces } from './utils/localize';
 import { isPastEvent, sortEvents, upcomingEvents } from './utils/events';
 import { addSavedEvents, clearSavedEvents, useSavedEvents } from './utils/savedEvents';
@@ -122,6 +123,7 @@ function Guide() {
   const places = useMemo(() => localizePlaces(sourcePlaces, locale), [sourcePlaces, locale]);
   const events = useMemo(() => localizeEvents(sourceEvents, locale), [sourceEvents, locale]);
   // Static editorial content — no admin CRUD, so no source/persisted state needed.
+  // In the browser these come without their texts; see `fullArticles` below.
   const articles = useMemo(() => localizeArticles(INITIAL_ARTICLES, locale), [locale]);
 
   // Rewrite old `#category=` / `#place=` links, and honour a previously
@@ -167,11 +169,16 @@ function Guide() {
     [route, places],
   );
 
-  const selectedArticle = useMemo(
-    () =>
-      route.view === 'article' ? articles.find((article) => article.slug === route.slug) ?? null : null,
-    [route, articles],
+  // The article (or the articles about the event) on this page, text included.
+  // `null` while the text is on its way, an empty list when there is none.
+  const fullSources = useFullArticles(articleSlugsFor(route, INITIAL_ARTICLES));
+  const fullKey = fullSources?.map((article) => article.slug).join(' ') ?? null;
+  const fullArticles = useMemo(
+    () => fullSources && localizeArticles(fullSources, locale),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [fullKey, locale],
   );
+  const selectedArticle = route.view === 'article' ? fullArticles?.[0] ?? null : null;
 
   const selectedEvent = useMemo(
     () => (route.view === 'event' ? events.find((event) => event.slug === route.slug) ?? null : null),
@@ -676,6 +683,12 @@ function Guide() {
               onOpenCategory={() => selectCategory(selectedArticle.category)}
             />
           </main>
+        ) : fullArticles === null ? (
+          // Same grey blocks as before the app starts (.boot-block, index.html).
+          <main aria-busy="true" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 min-h-screen pt-8">
+            <div className="boot-block h-8 w-3/4 max-w-2xl" />
+            <div className="boot-block mt-6 h-[300px] max-w-3xl" />
+          </main>
         ) : (
           <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 py-20 text-center">
             <h1 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 font-['Outfit',sans-serif]">
@@ -688,7 +701,7 @@ function Guide() {
           <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1">
             <EventDetailPage
               event={selectedEvent}
-              relatedArticles={articles.filter((article) => article.eventSlug === selectedEvent.slug)}
+              relatedArticles={fullArticles ?? articles.filter((article) => article.eventSlug === selectedEvent.slug)}
               otherEvents={pickRelatedEvents(events, selectedEvent)}
               onBackToEvents={() => navigate(withLocale('/events', locale))}
               onSelectArticle={selectArticle}

@@ -15,7 +15,7 @@
  *
  * Only facts already present on a record are rendered. Nothing is inferred.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,7 +25,9 @@ import { INITIAL_ARTICLES } from '../src/data/articles';
 import { getDictionary } from '../src/i18n';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, type Locale } from '../src/i18n/types';
 import { categoryCopy, districtLabel } from '../src/i18n/labels';
-import { absoluteUrl, withLocale } from '../src/router';
+import { absoluteUrl, parsePath, withLocale } from '../src/router';
+import { articleSlugsFor } from '../src/utils/fullArticles';
+import { articleChunk, placeChunk } from './splitContent';
 import { localizeArticles, localizeEvents, localizePlaces } from '../src/utils/localize';
 import {
   articleJsonLd,
@@ -637,6 +639,31 @@ function pagesForLocale(locale: Locale): PageContent[] {
 
 const template = readFileSync(join(distDir, 'index.html'), 'utf8');
 
+const assets = readdirSync(join(distDir, 'assets'));
+
+/**
+ * The page's own text is a separate file (see splitContent.ts). Naming it in
+ * the HTML lets the browser fetch it together with the app, not after it.
+ */
+function textPreloads(path: string): string {
+  const route = parsePath(path);
+  const chunks =
+    route.view === 'place'
+      ? [placeChunk(route.slug)]
+      : articleSlugsFor(route, INITIAL_ARTICLES).map(articleChunk);
+
+  return chunks
+    .map((chunk) => {
+      // Vite's hash is 8 characters, so `article-a` cannot match `article-a-b`.
+      const file = assets.find(
+        (name) => name.startsWith(`${chunk}-`) && name.length === chunk.length + '-12345678.js'.length,
+      );
+      if (!file) throw new Error(`No text file for ${path}: ${chunk}`);
+      return `    <link rel="modulepreload" crossorigin href="/assets/${file}">\n`;
+    })
+    .join('');
+}
+
 function render(page: PageContent, locale: Locale): string {
   const t = getDictionary(locale);
   const meta = LOCALE_META[locale];
@@ -656,7 +683,7 @@ function render(page: PageContent, locale: Locale): string {
     )}" />`,
   ].join('\n    ');
 
-  let html = template;
+  let html = template.replace('</head>', () => `${textPreloads(page.path)}  </head>`);
 
   html = html.replace('<html lang="uk"', `<html lang="${meta.htmlLang}"`);
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(fullTitle)}</title>`);

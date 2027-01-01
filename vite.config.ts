@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {chunkName, splitContent} from './scripts/splitContent';
 
 /**
  * Public origin used for canonical URLs, hreflang and the sitemap.
@@ -18,7 +19,20 @@ process.env.SITE_URL = SITE_URL;
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [splitContent(), react(), tailwindcss()],
+    build: {
+      rollupOptions: {
+        output: {
+          chunkFileNames: (chunk) => `assets/${chunkName(chunk.facadeModuleId) ?? '[name]'}-[hash].js`,
+          // Separate files so that a change in the code does not make returning
+          // readers download React and the whole catalogue again.
+          manualChunks: (id) => {
+            if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react';
+            if (id.endsWith('/src/data/chisinauPlaces.ts')) return 'catalogue';
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

@@ -17,11 +17,8 @@ import {
   Share2,
   Sparkles,
 } from 'lucide-react';
-import L from 'leaflet';
-// This modal renders its own mini-map eagerly (not behind the /map route's
-// lazy chunk), so it needs Leaflet's stylesheet bundled locally here too —
-// see the matching import in InteractiveMap.tsx.
-import 'leaflet/dist/leaflet.css';
+import type { Map as LeafletMap } from 'leaflet';
+import { loadPlaceDetails } from '../data/longTexts';
 import type { Place } from '../types';
 import { getConfirmedAmenities, getRatingItems, getWhyHere, getWorkRows } from '../utils/placeMetrics';
 import { formatOpeningHours, getTodayStatus } from '../utils/openingHours';
@@ -79,7 +76,7 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
   const [copiedLink, setCopiedLink] = useState(false);
   const [details, setDetails] = useState<Record<Locale, string> | null>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
-  const leafletMapRef = useRef<L.Map | null>(null);
+  const leafletMapRef = useRef<LeafletMap | null>(null);
 
   const ratings = getRatingItems(place, t);
   const reasons = getWhyHere(place, t);
@@ -96,13 +93,13 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
     setCopiedLink(false);
   }, [place.id]);
 
-  // The longer text is a separate chunk: nobody browsing the lists needs it.
+  // The longer text is a separate file per place: nobody browsing the lists needs it.
   useEffect(() => {
     let cancelled = false;
     setDetails(null);
-    import('../data/placeDetails')
-      .then(({ PLACE_DETAILS }) => {
-        if (!cancelled) setDetails(PLACE_DETAILS[place.slug] ?? null);
+    loadPlaceDetails(place.slug)
+      .then((text) => {
+        if (!cancelled) setDetails(text ?? null);
       })
       .catch(() => {
         // Offline or a stale tab after a deploy: the short description stays.
@@ -112,10 +109,13 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
     };
   }, [place.slug]);
 
-  // Mini map with a single marker for the place.
+  // Mini map with a single marker for the place. Leaflet and its styles load
+  // with the first card opened, not with the home page.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!mapContainerRef.current || leafletMapRef.current) return;
+    let cancelled = false;
+    const draw = async () => {
+      const [{ default: L }] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
+      if (cancelled || !mapContainerRef.current || leafletMapRef.current) return;
 
       const map = L.map(mapContainerRef.current, {
         center: [place.latitude, place.longitude],
@@ -136,9 +136,15 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
 
       L.marker([place.latitude, place.longitude], { icon }).addTo(map);
       leafletMapRef.current = map;
+    };
+    const timer = setTimeout(() => {
+      draw().catch(() => {
+        // Offline: the address and the route button still work without the map.
+      });
     }, 120);
 
     return () => {
+      cancelled = true;
       clearTimeout(timer);
       leafletMapRef.current?.remove();
       leafletMapRef.current = null;
