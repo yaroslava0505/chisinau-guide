@@ -150,7 +150,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
       <p className="text-[11px] uppercase tracking-wider text-zinc-400">{t.ads.label}</p>
 
       {/* Both share one grid cell, so swapping the card for an ad moves nothing. */}
-      <div className={`grid ${houseFallback ? 'min-h-[280px]' : ''}`}>
+      <div className={`grid grid-cols-1 ${houseFallback ? 'min-h-[280px]' : ''}`}>
         {showHouse && (
           <div
             className={`[grid-area:1/1] min-w-0 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-center md:justify-between gap-5 ${compact ? 'min-h-[110px]' : 'min-h-[180px]'}`}
@@ -183,7 +183,9 @@ export const AdSlot: React.FC<AdSlotProps> = ({
             data-ad-client={CLIENT}
             data-ad-slot={slot}
             data-ad-format={compact ? 'horizontal' : 'auto'}
-            data-full-width-responsive="true"
+            // Edge-to-edge ads are taller than the card they replace, and the
+            // page would jump under the reader's thumb.
+            data-full-width-responsive={houseFallback ? 'false' : 'true'}
           />
         )}
       </div>
