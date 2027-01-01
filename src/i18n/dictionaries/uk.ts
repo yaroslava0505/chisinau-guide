@@ -65,6 +65,7 @@ export const uk = {
     laptops: {
       desks: 'так, робочі місця',
       welcome: 'з ноутбуком раді',
+      ok: 'так, можна',
       discouraged: 'з ноутбуком не заохочують',
     },
   },

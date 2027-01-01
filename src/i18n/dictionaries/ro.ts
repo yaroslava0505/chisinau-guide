@@ -66,6 +66,7 @@ export const ro: Dictionary = {
     laptops: {
       desks: 'da, locuri de lucru',
       welcome: 'laptopurile sunt binevenite',
+      ok: 'da, se poate',
       discouraged: 'laptopurile nu sunt încurajate',
     },
   },

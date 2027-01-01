@@ -150,8 +150,11 @@ export interface WorkInfo {
   outlets?: boolean;
   /** `zone` — there is a separate quiet room or area. */
   quiet?: 'quiet' | 'zone' | 'noisy';
-  /** `desks` — the venue rents out workplaces, so staying all day is the point. */
-  laptops?: 'desks' | 'welcome' | 'discouraged';
+  /**
+   * `desks` — the venue rents out workplaces, so staying all day is the point.
+   * `ok` — nobody hurries you; says nothing about laptops in particular.
+   */
+  laptops?: 'desks' | 'welcome' | 'ok' | 'discouraged';
 }
 
 export interface Place {

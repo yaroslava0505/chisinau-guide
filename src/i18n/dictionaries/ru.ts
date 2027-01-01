@@ -60,6 +60,7 @@ export const ru: Dictionary = {
     laptops: {
       desks: 'да, рабочие места',
       welcome: 'с ноутбуком рады',
+      ok: 'да, можно',
       discouraged: 'с ноутбуком не поощряют',
     },
   },

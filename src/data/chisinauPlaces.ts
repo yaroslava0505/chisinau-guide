@@ -5894,7 +5894,7 @@ export const INITIAL_PLACES: Place[] = [
     delivery: true,
     banquet: true,
     big_table: true,
-    work_info: { quiet: 'zone' },
+    work_info: { quiet: 'zone', laptops: 'ok' },
     venue_type: 'restaurant',
     cuisine: 'pizza',
     tags: ['піца', 'суші', 'паста', 'салати', 'гриль', 'з дітьми', 'дитяча кімната', 'тиха зона', 'день народження', 'окремі зали', 'банкет', 'сніданки', 'доставка', 'ришканівка'],
