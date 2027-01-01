@@ -43,7 +43,7 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
     <section
       aria-roledescription="carousel"
       aria-label={copy.title}
-      className="group/posters relative mx-auto max-w-[1216px] md:mt-6 bg-zinc-950 text-white overflow-hidden select-none touch-pan-y"
+      className="poster-edge group/posters relative mx-auto max-w-[1312px] bg-zinc-950 text-white overflow-hidden select-none touch-pan-y"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -84,7 +84,7 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                 type="button"
                 tabIndex={active ? 0 : -1}
                 onClick={() => onSelectEvent(event)}
-                className="relative flex h-full min-h-[530px] md:min-h-[clamp(480px,43vw,600px)] w-full flex-col justify-center text-left cursor-pointer"
+                className="relative flex h-full min-h-[530px] md:min-h-[clamp(540px,46vw,640px)] w-full flex-col justify-center text-left cursor-pointer"
               >
                 <span
                   className={`poster-art absolute inset-0 overflow-hidden transition-opacity duration-1000 motion-reduce:transition-none ${
@@ -107,7 +107,7 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                 </span>
 
                 <span
-                  className={`relative block w-full px-[52px] py-20 md:px-[8%] transition-all motion-reduce:transition-none ${
+                  className={`relative block w-full px-[52px] pt-20 pb-36 md:px-[max(10%,128px)] md:pt-24 md:pb-40 transition-all motion-reduce:transition-none ${
                     active ? 'opacity-100 translate-y-0 duration-700 delay-300' : 'opacity-0 translate-y-3 duration-200'
                   }`}
                 >
@@ -133,7 +133,7 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                 </span>
 
                 <span
-                  className={`absolute bottom-10 left-[8%] max-w-[62%] inline-flex items-center gap-1 text-[10px] text-white/80 transition-opacity duration-700 ${
+                  className={`absolute bottom-28 left-[52px] max-w-[62%] md:left-[max(10%,128px)] inline-flex items-center gap-1 text-[10px] text-white/80 transition-opacity duration-700 ${
                     active ? 'opacity-100' : 'opacity-0'
                   }`}
                 >
@@ -153,14 +153,14 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
       </div>
 
       {many && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-between">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-between md:px-14">
             <button type="button" onClick={() => go(current - 1)} aria-label={copy.prev} className={ARROW}>
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </button>
-            <span className="absolute bottom-10 right-[8%] text-xs tracking-widest tabular-nums">
+            <span className="absolute bottom-28 right-[52px] text-xs md:right-[max(10%,128px)] tracking-widest tabular-nums">
               {String(current + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </span>
-            <div className="pointer-events-auto absolute inset-x-0 bottom-0 mx-auto flex w-fit justify-center gap-1.5">
+            <div className="pointer-events-auto absolute inset-x-0 bottom-16 mx-auto flex w-fit justify-center gap-1.5">
               {slides.map((event, i) => {
                 const active = i === current;
                 return (
