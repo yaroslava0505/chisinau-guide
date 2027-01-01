@@ -62,12 +62,22 @@
   .poster-fade {
     /* The photo starts between two pixels; without this a hairline shows. */
     clip-path: inset(0 0 0 2px);
-    --fade-y: linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 0.75) 68%, rgb(0 0 0 / 0.25) 86%, transparent);
-    --fade-x: linear-gradient(to right, transparent, rgb(0 0 0 / 0.04) 10%, rgb(0 0 0 / 0.14) 20%, rgb(0 0 0 / 0.32) 30%, rgb(0 0 0 / 0.56) 41%, rgb(0 0 0 / 0.8) 53%, rgb(0 0 0 / 0.95) 64%, #000 74%);
+    /* Ease both ends of each fade so the photo meets the page without a seam. */
+    --fade-y: linear-gradient(to bottom,
+      #000 38%, #000000f9 44%, #000000e7 50%, #000000cb 56%,
+      #000000a7 62%, #00000080 68%, #00000058 74%, #00000034 80%,
+      #00000018 86%, #00000006 92%, transparent 98%);
+    --left-fade: transparent 1%, #00000006 8%, #00000018 15%,
+      #00000034 22%, #00000058 29%, #00000080 36%, #000000a7 43%,
+      #000000cb 50%, #000000e7 57%, #000000f9 64%, #000 71%;
+    --fade-x: linear-gradient(to right, var(--left-fade));
   }
 }
 @media (width >= 96rem) {
   .poster-fade {
-    --fade-x: linear-gradient(to right, transparent, rgb(0 0 0 / 0.04) 10%, rgb(0 0 0 / 0.14) 20%, rgb(0 0 0 / 0.32) 30%, rgb(0 0 0 / 0.56) 41%, rgb(0 0 0 / 0.8) 53%, rgb(0 0 0 / 0.95) 64%, #000 74%, #000 80%, transparent);
+    --fade-x: linear-gradient(to right, var(--left-fade),
+      #000000f9 74%, #000000e7 77%, #000000cb 80%, #000000a7 83%,
+      #00000080 86%, #00000058 89%, #00000034 92%, #00000018 95%,
+      #00000006 98%, transparent);
   }
 }
