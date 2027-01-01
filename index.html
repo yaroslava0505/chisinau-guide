@@ -17,6 +17,24 @@
       src="https://cloud.umami.is/script.js"
       data-website-id="76ce5a3f-6fa4-4da5-8c00-503c1b8c2522"
     ></script>
+    <!-- While the app loads, readers see its header and grey blocks (.boot), not
+         the plain text page that prerender.ts puts in #root for crawlers. The
+         class is set by script, so without JavaScript the text stays visible;
+         if the app has not started after 15 s, the text is shown after all. -->
+    <style>
+      .boot { display: none; }
+      .booting .boot { display: block; }
+      .booting .static-page { display: none; }
+      .boot-block { background: #ececee; border-radius: 12px; animation: boot 1.4s ease-in-out infinite alternate; }
+      @keyframes boot { to { opacity: 0.45; } }
+      @media (prefers-reduced-motion: reduce) { .boot-block { animation: none; } }
+    </style>
+    <script>
+      (function (root) {
+        root.classList.add('booting');
+        setTimeout(function () { root.classList.remove('booting'); }, 15000);
+      })(document.documentElement);
+    </script>
     <title>Кишинів Гід — куди піти сьогодні</title>
 
     <!-- Favicons -->

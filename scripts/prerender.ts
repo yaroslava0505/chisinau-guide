@@ -699,7 +699,25 @@ function render(page: PageContent, locale: Locale): string {
     `${jsonLdScript(page.jsonLd, SCHEMA_SCRIPT_ID)}\n    ${jsonLdScript(breadcrumbJsonLd(page.path, locale, page.heading), BREADCRUMB_SCRIPT_ID)}`,
   );
 
-  const content = `<main>
+  // The classes of the real header (Navbar.tsx), so nothing jumps when React
+  // replaces this. Shown and hidden by the .booting rules in index.html.
+  const boot = `<div class="boot" aria-hidden="true">
+    <div class="bg-white border-b border-zinc-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center h-[76px] sm:h-[84px] gap-2 sm:gap-3 font-['Manrope',sans-serif]">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-zinc-900 text-[23px] sm:size-14 sm:rounded-[15px] sm:text-[33px] font-extrabold leading-none tracking-tight text-white">CH</span>
+          <span class="block text-base font-extrabold leading-[1.1] tracking-tight text-zinc-900 sm:text-[30px]">${esc(siteName)}</span>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="boot-block" style="height:300px;margin-top:24px"></div>
+      <div class="boot-block" style="height:26px;width:70%;max-width:460px;margin-top:20px"></div>
+      <div class="boot-block" style="height:16px;width:45%;max-width:300px;margin-top:12px"></div>
+    </div>
+  </div>`;
+
+  const content = `${boot}<main class="static-page">
     <h1>${esc(page.heading)}</h1>
     ${page.subtitle ? `<p>${esc(page.subtitle)}</p>` : ''}
     ${page.body}
