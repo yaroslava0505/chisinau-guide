@@ -515,6 +515,18 @@ export function collectSitemapPaths(
   ];
 }
 
+/**
+ * A bare `&` from an image URL's query string makes the whole file invalid
+ * XML, and Google then reads no pages from it at all.
+ */
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 export function generateSitemapXml(
   places: Place[],
   articles: Article[] = [],
@@ -546,7 +558,7 @@ export function generateSitemapXml(
       ...(article?.gallery ?? []).map((photo) => absoluteUrl(photo.src)),
     ];
     const image = imageUrls
-      .map((url) => `\n    <image:image><image:loc>${url}</image:loc></image:image>`)
+      .map((url) => `\n    <image:image><image:loc>${escapeXml(url)}</image:loc></image:image>`)
       .join('');
 
     // Every language of a page is its own URL, each declaring the full set.

@@ -152,7 +152,9 @@ Cloudflare Pages збирає сам, десь хвилина. **Перевір�
 npm run indexnow -- /articles/<slug> /ru/articles/<slug> /ro/articles/<slug>
 ```
 
-IndexNow — це Bing, Yandex, Seznam, Naver. Google туди не входить: нові
+IndexNow — це Bing, Yandex, Seznam, Naver. Яндексу скрипт надсилає ще й
+напряму: у Молдові ним шукають, тож у виводі має бути рядок
+«Yandex → HTTP 200» або «202». Google туди не входить: нові
 статті подавати вручну через Search Console → «Проверка URL» →
 «Запросить индексирование», в її Chrome. Ліміт ~10 URL на добу.
 

@@ -23,7 +23,15 @@ import { SITE_ORIGIN } from '../src/router';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const KEY = '88e8b8106ac6aaccd484380128ba79a8';
 const KEY_LOCATION = `${SITE_ORIGIN}/${KEY}.txt`;
-const ENDPOINT = 'https://api.indexnow.org/IndexNow';
+/**
+ * The shared endpoint passes submissions on to every participant. Yandex is
+ * also told directly: a good share of Moldova searches there, and its own
+ * answer shows the submission arrived instead of leaving that to trust.
+ */
+const ENDPOINTS = [
+  { name: 'IndexNow', url: 'https://api.indexnow.org/IndexNow' },
+  { name: 'Yandex', url: 'https://yandex.com/indexnow' },
+];
 
 /** IndexNow caps a single submission at 10 000 URLs. */
 const MAX_URLS = 10_000;
@@ -59,24 +67,34 @@ async function main() {
     process.exit(1);
   }
 
-  const response = await fetch(ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({
-      host: new URL(SITE_ORIGIN).host,
-      key: KEY,
-      keyLocation: KEY_LOCATION,
-      urlList,
-    }),
+  const payload = JSON.stringify({
+    host: new URL(SITE_ORIGIN).host,
+    key: KEY,
+    keyLocation: KEY_LOCATION,
+    urlList,
   });
 
-  const body = await response.text();
-  console.log(`IndexNow → HTTP ${response.status} ${response.statusText}`);
-  console.log(`Submitted ${urlList.length} URLs for ${new URL(SITE_ORIGIN).host}`);
-  if (body.trim()) console.log(body.trim());
-
-  // 200 = accepted, 202 = accepted, key validation pending.
-  if (![200, 202].includes(response.status)) process.exit(1);
+  console.log(`Submitting ${urlList.length} URLs for ${new URL(SITE_ORIGIN).host}`);
+  let failed = false;
+  for (const { name, url } of ENDPOINTS) {
+    // One engine being down must not keep the others from hearing about it.
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: payload,
+        signal: AbortSignal.timeout(20_000),
+      });
+      const body = (await response.text()).trim();
+      console.log(`${name} → HTTP ${response.status} ${response.statusText}${body ? ` ${body.slice(0, 200)}` : ''}`);
+      // 200 = accepted, 202 = accepted, key validation pending.
+      if (![200, 202].includes(response.status)) failed = true;
+    } catch (err) {
+      console.error(`${name} → ${(err as Error).message}`);
+      failed = true;
+    }
+  }
+  if (failed) process.exit(1);
 }
 
 main().catch((err) => {
