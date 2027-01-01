@@ -45,12 +45,12 @@
 }
 
 /* The event photo has no frame: its edges fade into the page background.
-   Phones keep the picture clear and fade only its last third, along an S-curve
-   so no edge shows; the title starts where the picture has ended; from md up the left edge fades too, and on screens
+   On phones the picture runs on behind the text and fades there, over a fixed
+   142px, so no empty white band is left between the picture and the title; from md up the left edge fades too, and on screens
    wider than the photo reaches, the right one as well. */
 .poster-fade {
   --fade-x: linear-gradient(#000, #000);
-  --fade-y: linear-gradient(to bottom, #000 62%, rgb(0 0 0 / 0.97) 66%, rgb(0 0 0 / 0.89) 70%, rgb(0 0 0 / 0.76) 74%, rgb(0 0 0 / 0.59) 78%, rgb(0 0 0 / 0.41) 82%, rgb(0 0 0 / 0.24) 86%, rgb(0 0 0 / 0.11) 90%, rgb(0 0 0 / 0.03) 95%, transparent);
+  --fade-y: linear-gradient(to top, transparent, rgb(0 0 0 / 0.02) 14px, rgb(0 0 0 / 0.07) 28px, rgb(0 0 0 / 0.15) 42px, rgb(0 0 0 / 0.26) 56px, rgb(0 0 0 / 0.41) 70px, rgb(0 0 0 / 0.58) 84px, rgb(0 0 0 / 0.75) 98px, rgb(0 0 0 / 0.89) 112px, rgb(0 0 0 / 0.97) 126px, #000 142px);
   -webkit-mask-image: var(--fade-x), var(--fade-y);
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-composite: source-in;
