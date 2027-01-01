@@ -4848,6 +4848,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://chisinau-guide.com/ru/food/salat-kiev</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chisinau-guide.com/ru/food/salat-kiev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/food/salat-kiev"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/food/salat-kiev"/>
+    <image:image><image:loc>https://chisinau-guide.com/images/places/salat-kiev-og.jpg</image:loc></image:image>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chisinau-guide.com/ro/food/salat-kiev</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chisinau-guide.com/ru/food/salat-kiev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/food/salat-kiev"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/food/salat-kiev"/>
+    <image:image><image:loc>https://chisinau-guide.com/images/places/salat-kiev-og.jpg</image:loc></image:image>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chisinau-guide.com/food/salat-kiev</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chisinau-guide.com/ru/food/salat-kiev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/food/salat-kiev"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chisinau-guide.com/food/salat-kiev"/>
+    <image:image><image:loc>https://chisinau-guide.com/images/places/salat-kiev-og.jpg</image:loc></image:image>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://chisinau-guide.com/ru/food/don-cezar-riscanu</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://chisinau-guide.com/ru/food/don-cezar-riscanu"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://chisinau-guide.com/ro/food/don-cezar-riscanu"/>

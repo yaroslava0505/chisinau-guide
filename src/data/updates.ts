@@ -18,6 +18,15 @@ export interface GuideUpdate {
 export const GUIDE_UPDATES: GuideUpdate[] = [
   {
     date: '2027-01-01',
+    path: '/food/salat-kiev',
+    text: {
+      uk: 'Новий заклад: Salat на Ришканівці, з дитячою кімнатою й тихою зоною — ми там були',
+      ru: 'Новое заведение: Salat на Рышкановке, с детской комнатой и тихой зоной — мы там были',
+      ro: 'Local nou: Salat din Rîșcani, cu cameră de joacă și zonă liniștită — am fost acolo',
+    },
+  },
+  {
+    date: '2027-01-01',
     path: '/articles/sarbatori-7-8-ianuarie-2027-chisinau',
     text: {
       uk: 'Свята 7–8 січня: що зачинено, що відкрито і чого ще не оголосили',
