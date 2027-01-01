@@ -300,7 +300,7 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
           )}
         </header>
 
-        <AdSlot key={place.id} compact />
+        <AdSlot key={place.id} size="compact" />
 
         {/* Why here */}
         {reasons.length > 0 && (

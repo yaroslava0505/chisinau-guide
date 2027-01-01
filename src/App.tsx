@@ -574,7 +574,7 @@ function Guide() {
           {/* An empty favourites page is one short line of text: nothing to
               hang an ad on, and Google counts that as a thin page. */}
           {favoritePlaces.length > 0 && (
-            <AdSlot compact slot={AD_SLOTS.home} className="max-w-3xl mx-auto pb-8" />
+            <AdSlot size="compact" slot={AD_SLOTS.home} className="max-w-3xl mx-auto pb-8" />
           )}
         </main>
       ) : isMapActive ? (
@@ -587,7 +587,7 @@ function Guide() {
               onToggleFavorite={toggleFavorite}
             />
           </Suspense>
-          <AdSlot compact slot={AD_SLOTS.home} className="max-w-3xl mx-auto pt-6" />
+          <AdSlot size="compact" slot={AD_SLOTS.home} className="max-w-3xl mx-auto pt-6" />
         </main>
       ) : isPrivacyActive ? (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1">
@@ -608,7 +608,7 @@ function Guide() {
             onSelectEvent={selectEvent}
             onOpenEvents={() => navigate(withLocale('/events', locale))}
           />
-          <AdSlot compact slot={AD_SLOTS.home} className="max-w-3xl mx-auto pb-8" />
+          <AdSlot size="compact" slot={AD_SLOTS.home} className="max-w-3xl mx-auto pb-8" />
         </main>
       ) : isBusinessActive ? (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1">
@@ -620,7 +620,7 @@ function Guide() {
             articles={articles}
             onSelectArticle={selectArticle}
             variant="page"
-            ad={<AdSlot key="ad" slot={AD_SLOTS.article} className="col-span-full" />}
+            ad={<AdSlot key="ad" size="wide" slot={AD_SLOTS.article} className="col-span-full" />}
           />
         </main>
       ) : isArticleActive ? (
@@ -672,7 +672,7 @@ function Guide() {
             events={events}
             onSelectEvent={selectEvent}
             variant="page"
-            ad={<AdSlot key="ad" slot={AD_SLOTS.events} className="col-span-full" />}
+            ad={<AdSlot key="ad" size="wide" slot={AD_SLOTS.events} className="col-span-full" />}
           />
         </main>
       ) : route.view === 'notfound' ? (
@@ -702,7 +702,7 @@ function Guide() {
           {isBrowsingHome && <EventPosters events={events} onSelectEvent={selectEvent} />}
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 sm:space-y-14">
-            {isBrowsingHome && <AdSlot slot={AD_SLOTS.home} houseFallback />}
+            {isBrowsingHome && <AdSlot size="wide" slot={AD_SLOTS.home} houseFallback />}
 
             {isBrowsingHome && (
               <TodaySection
@@ -736,7 +736,7 @@ function Guide() {
               />
             )}
 
-            {isBrowsingHome && <AdSlot slot={AD_SLOTS.home} className="max-w-3xl" />}
+            {isBrowsingHome && <AdSlot size="wide" slot={AD_SLOTS.home} />}
 
             {!isHome && copy && (
               <header className="max-w-3xl">
@@ -801,6 +801,7 @@ function Guide() {
                       )),
                       <AdSlot
                         key={`ad-${activeCategory}`}
+                        size="wide"
                         slot={AD_SLOTS.home}
                         className="col-span-full"
                       />,

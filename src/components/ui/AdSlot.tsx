@@ -25,15 +25,37 @@ export const AD_SLOTS = {
   home: '6605426352',
 } as const;
 
+/**
+ * Exact boxes in the standard sizes advertisers actually draw for. A free-form
+ * "fill the width" request used to come back 1200×280 with a shorter banner
+ * inside it, leaving a strip of nothing underneath.
+ *
+ *            phone / tablet   desktop
+ *   wide     336×280          970×250   — across a grid of cards
+ *   column   336×280          728×90    — inside a column of text
+ *   compact  320×100          728×90    — among the facts of a place
+ *
+ * `frame` holds the height (the ad plus 26px of padding and border). The ad
+ * itself cannot: below the fold Google squeezes it to zero until it has an
+ * answer, and the text underneath would jump when it opens up again.
+ */
+const SIZES = {
+  wide: {
+    ad: 'w-[min(100%,336px)] h-[280px] min-[1060px]:w-[970px] min-[1060px]:h-[250px]',
+    frame: 'min-h-[306px] min-[1060px]:min-h-[276px]',
+  },
+  column: {
+    ad: 'w-[min(100%,336px)] h-[280px] lg:w-[728px] lg:h-[90px]',
+    frame: 'min-h-[306px] lg:min-h-[116px]',
+  },
+  compact: { ad: 'w-full h-[100px]', frame: 'min-h-[126px]' },
+} as const;
+
 interface AdSlotProps {
   /** AdSense slot id for this placement; falls back to the in-house card. */
   slot?: string;
-  /**
-   * A short banner instead of the tall rectangle. For pages where the ad sits
-   * among the content rather than at the end of a read: it has to be visible
-   * without pushing what the reader came for off the screen.
-   */
-  compact?: boolean;
+  /** Which box to ask Google for — see SIZES. */
+  size?: keyof typeof SIZES;
   /** The guide's own card holds the spot until — and unless — Google fills it. */
   houseFallback?: boolean;
   className?: string;
@@ -48,7 +70,7 @@ const adsLibrary = () =>
 
 export const AdSlot: React.FC<AdSlotProps> = ({
   slot = DEFAULT_SLOT,
-  compact = false,
+  size = 'column',
   houseFallback = false,
   className = '',
 }) => {
@@ -150,10 +172,10 @@ export const AdSlot: React.FC<AdSlotProps> = ({
       <p className="text-[11px] uppercase tracking-wider text-zinc-400">{t.ads.label}</p>
 
       {/* Both share one grid cell, so swapping the card for an ad moves nothing. */}
-      <div className={`grid grid-cols-1 ${houseFallback ? 'min-h-[280px]' : ''}`}>
+      <div className={`grid grid-cols-1 items-center rounded-3xl border border-zinc-200 bg-white py-3 ${SIZES[size].frame}`}>
         {showHouse && (
           <div
-            className={`[grid-area:1/1] min-w-0 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-center md:justify-between gap-5 ${compact ? 'min-h-[110px]' : 'min-h-[180px]'}`}
+            className="[grid-area:1/1] min-w-0 px-6 py-3 sm:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5"
           >
             <div className="space-y-2 max-w-2xl">
               <p className="text-2xl sm:text-3xl font-extrabold text-zinc-900 font-['Outfit',sans-serif] leading-tight">{t.ads.ownTitle}</p>
@@ -177,15 +199,14 @@ export const AdSlot: React.FC<AdSlotProps> = ({
         {useAdsense && (
           <ins
             ref={insRef}
-            className={`adsbygoogle [grid-area:1/1] min-w-0 block w-full ${
+            className={`adsbygoogle [grid-area:1/1] block mx-auto max-w-full text-center ${SIZES[size].ad} ${
               houseFallback && !filled ? 'pointer-events-none' : ''
-            } ${compact ? 'min-h-[110px]' : 'min-h-[280px]'}`}
+            }`}
             data-ad-client={CLIENT}
             data-ad-slot={slot}
-            data-ad-format={compact ? 'horizontal' : 'auto'}
-            // Edge-to-edge ads are taller than the card they replace, and the
-            // page would jump under the reader's thumb.
-            data-full-width-responsive={houseFallback ? 'false' : 'true'}
+            // The box keeps its size on phones too: an edge-to-edge ad is taller
+            // than what was reserved, and the page would jump under the thumb.
+            data-full-width-responsive="false"
           />
         )}
       </div>
