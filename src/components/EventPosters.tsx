@@ -89,7 +89,7 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                 className="relative flex h-full w-full flex-col justify-start text-left cursor-pointer"
               >
                 <span
-                  className={`poster-fade relative block h-[230px] w-full overflow-hidden transition-opacity duration-1000 motion-reduce:transition-none sm:h-[280px] md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[66%] md:max-w-[1100px] 2xl:right-[calc(50%-48rem)] ${
+                  className={`poster-fade relative block min-h-[300px] w-full flex-1 overflow-hidden transition-opacity duration-1000 motion-reduce:transition-none sm:min-h-[360px] md:absolute md:inset-y-0 md:right-0 md:min-h-0 md:w-[66%] md:max-w-[1100px] 2xl:right-[calc(50%-48rem)] ${
                     active ? 'opacity-100' : 'opacity-0'
                   }`}
                 >
@@ -102,7 +102,7 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                     loading={i === 0 ? 'eager' : 'lazy'}
                     draggable={false}
                     style={{ objectPosition: event.image_focus }}
-                    className={`h-full w-full object-cover transition-transform ease-out duration-[8000ms] motion-reduce:transition-none ${
+                    className={`absolute inset-0 h-full w-full object-cover transition-transform ease-out duration-[8000ms] motion-reduce:transition-none ${
                       active ? 'scale-100' : 'scale-105'
                     }`}
                   />
@@ -113,7 +113,7 @@ export const EventPosters: React.FC<EventPostersProps> = ({ events, onSelectEven
                     active ? 'opacity-100 translate-y-0 duration-700 delay-300' : 'opacity-0 translate-y-3 duration-200'
                   }`}
                 >
-                  <span className="-mt-6 block md:mt-0 md:w-[44%] md:max-w-lg">
+                  <span className="-mt-[5.5rem] block md:mt-0 md:w-[44%] md:max-w-lg">
                     <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-bold text-zinc-900">
                       <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                       {until ? `${copy.until} ${formatDate(until, t)}` : occurrenceLabel(event, t)}

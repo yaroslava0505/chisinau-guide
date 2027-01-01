@@ -45,11 +45,12 @@
 }
 
 /* The event photo has no frame: its edges fade into the page background.
-   Phones fade the bottom; from md up the left edge fades too, and on screens
+   Phones fade the lower two thirds along an S-curve, so no edge shows, and the
+   text starts inside the faded part; from md up the left edge fades too, and on screens
    wider than the photo reaches, the right one as well. */
 .poster-fade {
   --fade-x: linear-gradient(#000, #000);
-  --fade-y: linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 0.75) 68%, rgb(0 0 0 / 0.25) 86%, transparent);
+  --fade-y: linear-gradient(to bottom, #000 34%, rgb(0 0 0 / 0.97) 40%, rgb(0 0 0 / 0.88) 47%, rgb(0 0 0 / 0.73) 54%, rgb(0 0 0 / 0.54) 61%, rgb(0 0 0 / 0.35) 68%, rgb(0 0 0 / 0.19) 75%, rgb(0 0 0 / 0.08) 82%, rgb(0 0 0 / 0.02) 90%, transparent 97%);
   -webkit-mask-image: var(--fade-x), var(--fade-y);
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-composite: source-in;
@@ -61,6 +62,7 @@
   .poster-fade {
     /* The photo starts between two pixels; without this a hairline shows. */
     clip-path: inset(0 0 0 2px);
+    --fade-y: linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 0.75) 68%, rgb(0 0 0 / 0.25) 86%, transparent);
     --fade-x: linear-gradient(to right, transparent, rgb(0 0 0 / 0.04) 10%, rgb(0 0 0 / 0.14) 20%, rgb(0 0 0 / 0.32) 30%, rgb(0 0 0 / 0.56) 41%, rgb(0 0 0 / 0.8) 53%, rgb(0 0 0 / 0.95) 64%, #000 74%);
   }
 }
