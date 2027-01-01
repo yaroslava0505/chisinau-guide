@@ -70,7 +70,6 @@ import { PlaceDetailModal } from './components/PlaceDetailModal';
 import { EventsSection } from './components/EventsSection';
 import { FavoritesView } from './components/FavoritesView';
 import { SavedStrip } from './components/SavedStrip';
-import { UpdatesSection } from './components/UpdatesSection';
 import { AddPlaceForm } from './components/AddPlaceForm';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { ContactsPage } from './components/ContactsPage';
@@ -776,8 +775,6 @@ function Guide() {
                 onOpenCafes={() => navigate(categoryPath('cafes', locale))}
               />
             )}
-
-            {isBrowsingHome && <UpdatesSection />}
 
             {isBrowsingHome && <AdSlot size="wide" slot={AD_SLOTS.home} />}
 

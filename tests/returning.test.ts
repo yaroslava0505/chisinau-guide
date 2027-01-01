@@ -1,8 +1,5 @@
-/** What brings a reader back: shared lists, the calendar feed, the updates block. */
-import { INITIAL_ARTICLES } from '../src/data/articles';
+/** What brings a reader back: shared lists, the calendar feed. */
 import { INITIAL_EVENTS, INITIAL_PLACES } from '../src/data/chisinauPlaces';
-import { GUIDE_UPDATES, recentUpdates } from '../src/data/updates';
-import { parsePath } from '../src/router';
 import { buildCalendar, cityTimeToUtc } from '../src/utils/calendar';
 import { localizeEvents } from '../src/utils/localize';
 import { parseSharedList, sharedListQuery } from '../src/utils/sharedList';
@@ -34,19 +31,6 @@ for (const locale of ['uk', 'ru', 'ro'] as const) {
     lines.find((line) => line && !/^( |[A-Z-]+[:;])/.test(line)));
   check('дати справжні', !/Invalid|NaN|undefined/.test(ics));
 }
-
-const articleSlugs = new Set(INITIAL_ARTICLES.map((article) => article.slug));
-for (const update of GUIDE_UPDATES) {
-  const route = parsePath(update.path);
-  const exists =
-    route.view === 'article' ? articleSlugs.has(route.slug)
-    : route.view === 'place' ? INITIAL_PLACES.some((place) => place.slug === route.slug && place.category === route.category)
-    : route.view === 'event' ? INITIAL_EVENTS.some((event) => event.slug === route.slug)
-    : route.view !== 'notfound';
-  check('оновлення веде на наявну сторінку', exists, update.path);
-  check('оновлення перекладене', Boolean(update.text.uk && update.text.ru && update.text.ro), update.path);
-}
-check('старі оновлення не показуються', recentUpdates(new Date(2030, 0, 1)).length === 0);
 
 console.log(failed === 0 ? '\nReturning-reader cases pass.' : `\n${failed} failing case(s).`);
 process.exit(failed === 0 ? 0 : 1);

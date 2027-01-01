@@ -51,11 +51,6 @@ export const ro: Dictionary = {
     feedName: 'Afișul Chișinăului',
   },
 
-  updates: {
-    title: (month: number) =>
-      `Actualizat în ${['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'][month]}`,
-  },
-
   work: {
     title: 'De lucru cu laptopul',
     labels: { wifi: 'Wi-Fi', outlets: 'Prize', quiet: 'Zgomot', laptops: 'Ședere lungă' },
