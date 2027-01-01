@@ -306,6 +306,7 @@ export const ru: Dictionary = {
     practical: 'Практическая информация',
     priceLevel: 'Ценовой уровень',
     website: 'Сайт',
+    googleReviews: 'Отзывы на Google Maps',
     source: 'Источник данных',
     onMap: 'На карте',
     priceRange: 'Ориентировочные цены',

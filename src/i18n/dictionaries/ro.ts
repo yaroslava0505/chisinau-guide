@@ -312,6 +312,7 @@ export const ro: Dictionary = {
     practical: 'Informații practice',
     priceLevel: 'Nivel de preț',
     website: 'Site',
+    googleReviews: 'Recenzii pe Google Maps',
     source: 'Sursa datelor',
     onMap: 'Pe hartă',
     priceRange: 'Prețuri orientative',

@@ -7,6 +7,7 @@ import {
   DollarSign,
   ExternalLink,
   Globe,
+  Star,
   Heart,
   Instagram,
   MapPin,
@@ -56,6 +57,16 @@ const ratingBarColor = (score: number) => {
 
 const instagramUrl = (handle: string) =>
   `https://instagram.com/${handle.replace(/^@/, '').trim()}`;
+
+/**
+ * Opens the venue on Google Maps, where its reviews are. Searched by name and
+ * address, since bare coordinates land on a pin without a venue. We only link:
+ * Google's ratings and reviews may not be copied into the catalogue.
+ */
+const googleReviewsUrl = (place: Place) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${place.name}, ${place.address}, Chișinău`,
+  )}`;
 
 export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
   place,
@@ -451,28 +462,30 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
               <span>{place.address}</span>
             </p>
 
-            <p className="flex items-start gap-3 text-sm text-zinc-700">
-              <Clock className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>
-                {formatOpeningHours(place.opening_hours, t.common)}
-                {(openState === 'open' || openState === 'closed') && (
-                  <span className={`ml-2 font-semibold ${openState === 'open' ? 'text-emerald-700' : 'text-zinc-500'}`}>
-                    · {openStateLabel}
-                    {openState === 'open' && holiday && openUntil && ` (${t.common.openUntil(openUntil)})`}
-                  </span>
-                )}
-                {openState === 'usual' && holiday && (
-                  <span className="block mt-1 text-zinc-500">
-                    {t.holidays.placeNote(t.holidays.names[holiday])}
-                  </span>
-                )}
-                {place.all_night_service && (
-                  <span className="block font-semibold text-emerald-700">
-                    {place.all_night_service} 24/7
-                  </span>
-                )}
-              </span>
-            </p>
+            {(place.opening_hours || place.all_night_service) && (
+              <p className="flex items-start gap-3 text-sm text-zinc-700">
+                <Clock className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>
+                  {formatOpeningHours(place.opening_hours, t.common)}
+                  {(openState === 'open' || openState === 'closed') && (
+                    <span className={`ml-2 font-semibold ${openState === 'open' ? 'text-emerald-700' : 'text-zinc-500'}`}>
+                      · {openStateLabel}
+                      {openState === 'open' && holiday && openUntil && ` (${t.common.openUntil(openUntil)})`}
+                    </span>
+                  )}
+                  {openState === 'usual' && holiday && (
+                    <span className="block mt-1 text-zinc-500">
+                      {t.holidays.placeNote(t.holidays.names[holiday])}
+                    </span>
+                  )}
+                  {place.all_night_service && (
+                    <span className="block font-semibold text-emerald-700">
+                      {place.all_night_service} 24/7
+                    </span>
+                  )}
+                </span>
+              </p>
+            )}
 
             <p className="flex items-start gap-3 text-sm text-zinc-700">
               <DollarSign className="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" aria-hidden="true" />
@@ -491,7 +504,9 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
             {place.phone && (
               <p className="flex items-start gap-3 text-sm text-zinc-700">
                 <Phone className="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{place.phone}</span>
+                <a href={`tel:${place.phone.replace(/[^\d+]/g, '')}`} className="underline-offset-2 hover:underline">
+                  {place.phone}
+                </a>
               </p>
             )}
 
@@ -539,6 +554,17 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
                   <ExternalLink className="w-3 h-3 text-zinc-400" aria-hidden="true" />
                 </a>
               )}
+
+              <a
+                href={googleReviewsUrl(place)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-zinc-200 text-xs font-semibold text-zinc-800 hover:border-zinc-400 transition-colors"
+              >
+                <Star className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
+                {t.detail.googleReviews}
+                <ExternalLink className="w-3 h-3 text-zinc-400" aria-hidden="true" />
+              </a>
             </div>
           </div>
 

@@ -311,6 +311,7 @@ export const uk = {
     practical: 'Практична інформація',
     priceLevel: 'Ціновий рівень',
     website: 'Сайт',
+    googleReviews: 'Відгуки на Google Maps',
     source: 'Джерело даних',
     onMap: 'На карті',
     priceRange: 'Орієнтовні ціни',

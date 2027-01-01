@@ -18,6 +18,15 @@ export interface GuideUpdate {
 export const GUIDE_UPDATES: GuideUpdate[] = [
   {
     date: '2027-01-01',
+    path: '/food',
+    text: {
+      uk: 'У картках кафе й ресторанів додалися телефони, Instagram і ціни — із сайтів закладів та OpenStreetMap',
+      ru: 'В карточках кафе и ресторанов появились телефоны, Instagram и цены — с сайтов заведений и OpenStreetMap',
+      ro: 'Fișele localurilor au primit telefoane, Instagram și prețuri — de pe site-urile lor și din OpenStreetMap',
+    },
+  },
+  {
+    date: '2027-01-01',
     path: '/food/salat-kiev',
     text: {
       uk: 'Новий заклад: Salat на Ришканівці, з дитячою кімнатою й тихою зоною — ми там були',
